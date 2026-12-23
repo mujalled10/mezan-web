@@ -16,6 +16,10 @@
         try {
           var u = typeof input === 'string' ? input : (input && input.url) || '';
           var base = location.origin;
+          /* /__mzimg هو بروكسي الصور الأصلي في أندرويد — غير موجود على الويب، فلا نرسل طلبًا يرجع 404 */
+          if (u.indexOf('/__mzimg') === 0 || u.indexOf(base + '/__mzimg') === 0) {
+            return Promise.reject(new TypeError('mzimg proxy is Android-only'));
+          }
           if (u === '/catalog-manifest.json' || u.indexOf('/catalog-manifest.json?') === 0 ||
               u === base + '/catalog-manifest.json' || u.indexOf(base + '/catalog-manifest.json?') === 0) {
             var q = u.indexOf('?') >= 0 ? u.slice(u.indexOf('?')) : '';
