@@ -6,6 +6,27 @@
   /* Live CORS-enabled catalog endpoint (Cloudflare Pages, 58k+ products). */
   window.MEZAN_WEB_CATALOG_URL = 'https://mezan-catalog.pages.dev/catalog-manifest.json';
 
+
+  /* Rewrite root-absolute catalog checks (from app layers) to the live CORS endpoint. */
+  try {
+    if (typeof window.fetch === 'function' && !window.__mzWebFetch) {
+      window.__mzWebFetch = 1;
+      var _fetch = window.fetch.bind(window);
+      window.fetch = function (input, init) {
+        try {
+          var u = typeof input === 'string' ? input : (input && input.url) || '';
+          var base = location.origin;
+          if (u === '/catalog-manifest.json' || u.indexOf('/catalog-manifest.json?') === 0 ||
+              u === base + '/catalog-manifest.json' || u.indexOf(base + '/catalog-manifest.json?') === 0) {
+            var q = u.indexOf('?') >= 0 ? u.slice(u.indexOf('?')) : '';
+            return _fetch(window.MEZAN_WEB_CATALOG_URL + q, init);
+          }
+        } catch (e) {}
+        return _fetch(input, init);
+      };
+    }
+  } catch (e) {}
+
   /* Haptics: map native bridge to navigator.vibrate when available. */
   try {
     if (!window.MizanHaptic) {
