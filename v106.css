@@ -1,0 +1,645 @@
+/* =====================================================================
+   ميزان 2.12.17 (v106)
+   ---------------------------------------------------------------------
+   (١) بطاقة «أيقونة التطبيق» في الإعدادات (خمس أيقونات).
+   (٢) الوضع النهاري: شريط سفلي زجاجي فاتح، بطاقة «السعر المعتاد» فاتحة
+       عالية التباين، صفوف المتاجر بلا شريط أخضر متدلٍ، زر «+» نظيف.
+   (٣) الشريط الجانبي: شعارات بوضوح (الدانوب/إكسترا)، أيقونات SVG داخل
+       مربعات زجاجية، مسافات وعناوين مرتبة.
+   (٤) الجزيرة: سحب صف «منتجاتي» للحذف، وزر ✕ أوضح ومتوهج.
+   (٥) أيقونة «عائلة ميزان والسلة»: مربع نظيف متمركز بلا خط أبيض.
+   ===================================================================== */
+
+/* =====================================================================
+   (١) بطاقة «أيقونة التطبيق»
+   ===================================================================== */
+html body #mz106IconCard.mz106-card { padding-bottom: 12px !important; }
+html body #mz106IconCard .mz106-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 9px !important;
+  margin: 6px 0 2px !important;
+}
+html body #mz106IconCard .mz106-ic {
+  display: grid !important;
+  justify-items: center !important;
+  gap: 7px !important;
+  padding: 9px 5px 8px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(206, 226, 216, .16) !important;
+  background: rgba(255, 255, 255, .035) !important;
+  cursor: pointer !important;
+  transition: transform .14s ease, border-color .18s ease, background .18s ease !important;
+}
+html body #mz106IconCard .mz106-ic:active { transform: scale(.97) !important; }
+html body #mz106IconCard .mz106-shot {
+  position: relative !important;
+  width: 58px !important;
+  height: 58px !important;
+  display: block !important;
+  border-radius: 15px !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .95) !important;
+  background: transparent !important;
+}
+html body #mz106IconCard .mz106-shot img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+}
+html body #mz106IconCard .mz106-ic b {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  color: #E9FFF4 !important;
+  text-align: center !important;
+  line-height: 1.25 !important;
+}
+html body #mz106IconCard .mz106-tick {
+  position: absolute !important;
+  inset-inline-end: 3px !important;
+  bottom: 3px !important;
+  width: 17px !important;
+  height: 17px !important;
+  border-radius: 50% !important;
+  background: #14B468 !important;
+  color: #FFFFFF !important;
+  display: none !important;
+  place-items: center !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 0 0 2px rgba(9, 32, 22, .55) !important;
+}
+html body #mz106IconCard .mz106-tick svg {
+  width: 11px !important; height: 11px !important;
+  fill: none !important; stroke: currentColor !important; stroke-width: 2.8 !important;
+  stroke-linecap: round !important; stroke-linejoin: round !important;
+}
+html body #mz106IconCard .mz106-ic.on .mz106-tick { display: grid !important; }
+html body #mz106IconCard .mz106-ic.on {
+  border-color: rgba(77, 255, 142, .5) !important;
+  background: rgba(77, 255, 142, .10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+}
+html body #mz106IconCard .mz106-lk {
+  position: absolute !important;
+  inset: 0 !important;
+  display: none !important;
+  place-items: center !important;
+  background: rgba(3, 14, 10, .5) !important;
+  color: #EAFFF4 !important;
+  backdrop-filter: blur(1px) !important;
+}
+html body #mz106IconCard .mz106-lk svg { width: 20px !important; height: 20px !important; fill: none !important; stroke: currentColor !important; stroke-width: 1.9 !important; stroke-linecap: round !important; stroke-linejoin: round !important; }
+html body #mz106IconCard .mz106-ic.lock .mz106-lk { display: grid !important; }
+html body #mz106IconCard .mz106-ic.lock .mz106-shot img { filter: saturate(.85) brightness(.92) !important; }
+html body #mz106IconCard .mz106-foot {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px 10px !important;
+  margin-top: 9px !important;
+  font-size: 10.5px !important;
+  color: rgba(220, 238, 230, .62) !important;
+}
+html body #mz106IconCard .mz106-now b { color: #8BFFC4 !important; font-weight: 800 !important; }
+html body #mz106IconCard .mz106-hint { flex: 1 1 100%; opacity: .8 !important; }
+html[data-brand="lavender"] body #mz106IconCard .mz106-ic b { color: #F1E9FF !important; }
+html[data-brand="lavender"] body #mz106IconCard .mz106-ic.on {
+  border-color: rgba(195, 169, 255, .55) !important;
+  background: rgba(195, 169, 255, .14) !important;
+}
+html[data-brand="lavender"] body #mz106IconCard .mz106-now b { color: #CDB6FF !important; }
+html[data-brand="lavender"] body #mz106IconCard .mz106-tick { background: #7C58E8 !important; }
+
+/* الوضع النهاري */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #mz106IconCard .mz106-ic {
+  border-color: rgba(16, 92, 62, .14) !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 8px 18px -16px rgba(9, 52, 34, .4) !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #mz106IconCard .mz106-ic b { color: #11372A !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #mz106IconCard .mz106-ic.on {
+  border-color: rgba(14, 150, 96, .55) !important;
+  background: #ECFBF2 !important;
+  box-shadow: 0 10px 20px -16px rgba(14, 150, 96, .5) !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #mz106IconCard .mz106-now b { color: #0B7A4B !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #mz106IconCard .mz106-foot { color: #5A7568 !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #mz106IconCard .mz106-ic {
+  border-color: rgba(96, 66, 178, .14) !important;
+  background: #FFFFFF !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #mz106IconCard .mz106-ic b { color: #2A1B4E !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #mz106IconCard .mz106-ic.on {
+  border-color: rgba(124, 88, 232, .5) !important;
+  background: #F4EFFF !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #mz106IconCard .mz106-now b { color: #6D4EE0 !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #mz106IconCard .mz106-foot { color: #6B5C8C !important; }
+
+/* =====================================================================
+   (٢) الوضع النهاري — الشريط السفلي زجاج فاتح
+   ===================================================================== */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav.navin,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav.navin.navin {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .96) 0%, rgba(250, 253, 251, .94) 100%) !important;
+  background-color: rgba(255, 255, 255, .94) !important;
+  border: 1px solid rgba(16, 92, 62, .10) !important;
+  box-shadow:
+    0 18px 30px -22px rgba(9, 52, 34, .38),
+    0 2px 8px rgba(9, 52, 34, .07),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -10px 18px -18px rgba(16, 140, 90, .18) !important;
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav.navin::after { background: none !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.sc { color: rgba(17, 52, 39, .55) !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni svg,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.sc svg { stroke: currentColor !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni.on,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni.active,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni[aria-current="page"] { color: #0B7A4B !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni.on svg { stroke: #0B7A4B !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav .mzNavInd {
+  background: linear-gradient(180deg, rgba(16, 148, 94, .16), rgba(16, 148, 94, .07)) !important;
+  border: 1px solid rgba(16, 148, 94, .20) !important;
+  box-shadow: 0 6px 14px -12px rgba(11, 122, 75, .6) !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.sc .cb {
+  background: linear-gradient(155deg, #34E08F 0%, #12B66D 52%, #0A8F55 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 18px -10px rgba(12, 150, 92, .65), inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.sc .cb svg { stroke: #FFFFFF !important; color: #FFFFFF !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #mz2120NavSkirt { display: none !important; }
+
+html[data-mzlight="1"][data-brand="lavender"] body #nav.navin,
+html[data-mzlight="1"][data-brand="lavender"] body #nav.navin.navin {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .96) 0%, rgba(250, 247, 255, .94) 100%) !important;
+  background-color: rgba(255, 255, 255, .94) !important;
+  border: 1px solid rgba(96, 66, 178, .12) !important;
+  box-shadow:
+    0 18px 30px -22px rgba(52, 32, 96, .32),
+    0 2px 8px rgba(52, 32, 96, .06),
+    inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav.navin::after { background: none !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni,
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.sc { color: rgba(46, 32, 76, .55) !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni.on,
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni.active,
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni[aria-current="page"] { color: #6D4EE0 !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni.on svg { stroke: #6D4EE0 !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #nav .mzNavInd {
+  background: linear-gradient(180deg, rgba(124, 88, 232, .16), rgba(124, 88, 232, .07)) !important;
+  border: 1px solid rgba(124, 88, 232, .22) !important;
+  box-shadow: none !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.sc .cb {
+  background: linear-gradient(155deg, #A98CFF 0%, #7C58E8 52%, #5B3FC4 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 18px -10px rgba(91, 63, 196, .55), inset 0 1px 0 rgba(255, 255, 255, .4) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.sc .cb svg { stroke: #FFFFFF !important; color: #FFFFFF !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #mz2120NavSkirt { display: none !important; }
+
+/* بطاقة «السعر المعتاد في البقالات» — نهاري فاتح عالي التباين */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .best.mz2126-best,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .aisheet .best.mz2126-best {
+  background:
+    radial-gradient(130% 120% at 92% 0%, rgba(52, 200, 132, .14), rgba(52, 200, 132, 0) 60%),
+    linear-gradient(168deg, #FFFFFF 0%, #F5FCF8 58%, #EAF8F0 100%) !important;
+  border: 1px solid rgba(14, 122, 78, .16) !important;
+  color: #0B2B1E !important;
+  -webkit-text-fill-color: #0B2B1E !important;
+  box-shadow: 0 18px 34px -26px rgba(9, 62, 40, .35), inset 0 1px 0 #FFFFFF !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .best.mz2126-best .k span:first-child,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .aisheet .best.mz2126-best .k span:first-child {
+  color: #0E5A3D !important; -webkit-text-fill-color: #0E5A3D !important; font-weight: 800 !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .best.mz2126-best .v b,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .aisheet .best.mz2126-best .v b {
+  color: #0A6742 !important; -webkit-text-fill-color: #0A6742 !important; font-weight: 900 !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .best.mz2126-best .v span,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .aisheet .best.mz2126-best .v span {
+  color: #2F6A54 !important; -webkit-text-fill-color: #2F6A54 !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .best.mz2126-best .f,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .aisheet .best.mz2126-best .f {
+  color: #446B5A !important; -webkit-text-fill-color: #446B5A !important; opacity: 1 !important; font-weight: 600 !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .best.mz2126-best .pill,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .aisheet .best.mz2126-best .pill {
+  background: rgba(14, 122, 78, .09) !important;
+  border: 1px solid rgba(14, 122, 78, .18) !important;
+  color: #0A6742 !important;
+  -webkit-text-fill-color: #0A6742 !important;
+  font-weight: 800 !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .mz2126-src-gemini { background: rgba(14, 122, 78, .10) !important; }
+
+/* صفوف المتاجر — نهاري: بلا شريط أخضر متدلٍ وبلا توهج */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .sr .mzbar,
+html[data-mzlight="1"][data-brand="lavender"] body #view .sr .mzbar,
+html[data-mzlight="1"] body .aisheet .sr .mzbar { display: none !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .sr,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .aisheet .sr {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(16, 92, 62, .10) !important;
+  box-shadow: 0 10px 22px -20px rgba(9, 52, 34, .35) !important;
+  color: #14352A !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .sr .p,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .aisheet .sr .p {
+  color: #0A6742 !important; -webkit-text-fill-color: #0A6742 !important; font-weight: 900 !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .sr .t b,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .aisheet .sr .t b { color: #14352A !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .sr small,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .aisheet .sr small { color: #5A7568 !important; }
+
+/* زر «+» في سعر البقالة: دائرة واحدة بـ+ واحدة */
+html body .bqaddbtn .bqplus,
+html body .bqplus {
+  font-size: 0 !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  background: linear-gradient(155deg, #34E08F 0%, #12B66D 55%, #0A8F55 100%) !important;
+  box-shadow: 0 6px 14px -8px rgba(12, 150, 92, .6) !important;
+  border: none !important;
+  flex: none !important;
+}
+html body .bqplus::before {
+  content: "+" !important;
+  font: 800 17px/1 system-ui, "Thmanyah Sans", sans-serif !important;
+  color: #FFFFFF !important;
+  display: block !important;
+  transform: translateY(-.5px) !important;
+}
+html[data-brand="lavender"] body .bqplus {
+  background: linear-gradient(155deg, #B9A2FF 0%, #7C58E8 55%, #5B3FC4 100%) !important;
+  box-shadow: 0 6px 14px -8px rgba(91, 63, 196, .55) !important;
+}
+/* بطاقة سعر البقالة في النهاري: خفيفة ونظيفة */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view #bqCard {
+  background: linear-gradient(170deg, #FFFFFF, #F3FBF7) !important;
+  border: 1px dashed rgba(14, 122, 78, .26) !important;
+  box-shadow: 0 10px 22px -22px rgba(9, 52, 34, .32) !important;
+}
+
+/* بقية الوضع النهاري: عناوين وفواصل أوضح */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view h2.title,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view h3 { color: #123528 !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .sub,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view small { color: #5A7568 !important; }
+
+/* =====================================================================
+   (٣) الشريط الجانبي
+   ===================================================================== */
+/* شعارات بوضوح: الدانوب/إكسترا على خلفية داكنة */
+html body #drawer .mz105-slogo.is-dark {
+  background: #0E1626 !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .55) !important;
+}
+html body #drawer .mz105-slogo.is-dark img { border-radius: 10px !important; }
+html body #drawer .mz105-slogo[data-mz105-store="إكسترا"] { background: #14171C !important; }
+html body #drawer .mz105-slogo[data-mz105-store="الدانوب"] { background: #0C2540 !important; }
+
+/* أيقونات SVG في مربعات زجاجية */
+html body #drawer #mz105Quick .mz106-de {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+  display: grid !important;
+  place-items: center !important;
+  background: linear-gradient(155deg, rgba(77, 255, 142, .16), rgba(20, 150, 96, .08)) !important;
+  border: 1px solid rgba(120, 255, 190, .16) !important;
+  color: #7CFFBC !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+  font-size: 0 !important;
+}
+html body #drawer #mz105Quick .mz106-de svg {
+  width: 21px !important; height: 21px !important;
+  fill: none !important; stroke: currentColor !important;
+  stroke-width: 1.8 !important; stroke-linecap: round !important; stroke-linejoin: round !important;
+}
+html body #drawer #mz105Quick .mz106-de-bell { color: #FFD166 !important; background: linear-gradient(155deg, rgba(255, 209, 102, .18), rgba(184, 134, 11, .08)) !important; border-color: rgba(255, 209, 102, .22) !important; }
+html body #drawer #mz105Quick .mz106-de-heart { color: #FF8FA3 !important; background: linear-gradient(155deg, rgba(255, 143, 163, .18), rgba(190, 40, 70, .08)) !important; border-color: rgba(255, 143, 163, .22) !important; }
+html body #drawer #mz105Quick .mz106-de-search { color: #7FD3FF !important; background: linear-gradient(155deg, rgba(127, 211, 255, .18), rgba(20, 110, 170, .08)) !important; border-color: rgba(127, 211, 255, .22) !important; }
+html body #drawer #mz105Quick .mz106-de-store { color: #9CFFD0 !important; }
+html body #drawer #mz105Quick .mz106-de-box { color: #FFC08A !important; background: linear-gradient(155deg, rgba(255, 192, 138, .18), rgba(180, 90, 20, .08)) !important; border-color: rgba(255, 192, 138, .22) !important; }
+html body #drawer #mz105Quick .mz106-de-share { color: #C7B3FF !important; background: linear-gradient(155deg, rgba(199, 179, 255, .18), rgba(90, 60, 180, .10)) !important; border-color: rgba(199, 179, 255, .22) !important; }
+html body #drawer #mz105Quick .mz106-de-gear { color: #BFD6CF !important; }
+html[data-brand="lavender"] body #drawer #mz105Quick .mz106-de {
+  background: linear-gradient(155deg, rgba(199, 179, 255, .16), rgba(90, 60, 180, .08)) !important;
+  border-color: rgba(199, 179, 255, .20) !important;
+  color: #D6C6FF !important;
+}
+html[data-mzlight="1"] body #drawer #mz105Quick .mz106-de {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(16, 92, 62, .12) !important;
+  box-shadow: 0 6px 14px -12px rgba(9, 52, 34, .35) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #drawer #mz105Quick .mz106-de { border-color: rgba(96, 66, 178, .14) !important; }
+
+/* تنظيم المسافات والعناوين في الدرج */
+html body #drawer #mz105Quick { display: grid !important; gap: 7px !important; }
+html body #drawer #mz105Quick .mz105-h {
+  margin: 12px 2px 2px !important;
+  font-size: 11.5px !important;
+  letter-spacing: .2px !important;
+  color: rgba(200, 226, 214, .62) !important;
+  font-weight: 800 !important;
+}
+html[data-brand="lavender"] body #drawer #mz105Quick .mz105-h { color: rgba(214, 198, 255, .66) !important; }
+html[data-mzlight="1"] body #drawer #mz105Quick .mz105-h { color: #55706A !important; }
+html body #drawer #mz105Quick .mz105-q {
+  min-height: 60px !important;
+  border-radius: 18px !important;
+  padding: 9px 12px !important;
+  gap: 11px !important;
+  background: rgba(255, 255, 255, .045) !important;
+  border: 1px solid rgba(206, 226, 216, .10) !important;
+}
+html[data-brand="lavender"] body #drawer #mz105Quick .mz105-q { border-color: rgba(206, 186, 255, .12) !important; }
+html[data-mzlight="1"] body #drawer #mz105Quick .mz105-q {
+  background: #FFFFFF !important;
+  border-color: rgba(16, 92, 62, .10) !important;
+  box-shadow: 0 8px 18px -18px rgba(9, 52, 34, .3) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #drawer #mz105Quick .mz105-q { border-color: rgba(96, 66, 178, .12) !important; }
+html body #drawer #mz105Quick .mz105-q .dt b { font-size: 13px !important; font-weight: 800 !important; }
+html body #drawer #mz105Quick .mz105-q .dt small { font-size: 11px !important; opacity: .78 !important; }
+html body #drawer #mz105Quick .mz105-qn {
+  min-width: 24px !important;
+  height: 24px !important;
+  border-radius: 999px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  background: rgba(77, 255, 142, .14) !important;
+  color: #8BFFC4 !important;
+  font-weight: 800 !important;
+  font-size: 11.5px !important;
+}
+html[data-brand="lavender"] body #drawer #mz105Quick .mz105-qn { background: rgba(199, 179, 255, .16) !important; color: #D6C6FF !important; }
+html[data-mzlight="1"] body #drawer #mz105Quick .mz105-qn { background: rgba(16, 148, 94, .12) !important; color: #0B7A4B !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #drawer #mz105Quick .mz105-qn { background: rgba(124, 88, 232, .12) !important; color: #6D4EE0 !important; }
+
+/* =====================================================================
+   (٤) الجزيرة: سحب الصف للحذف + زر ✕ متوهج
+   ===================================================================== */
+html body #mz2130island .mz31-mine { display: grid !important; gap: 6px !important; }
+html body #mz2130island .mz31-mine .mz31-pr { touch-action: pan-y !important; }
+html body #mz2130island .mz106-sw {
+  position: relative !important;
+  display: block !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  transform: translateZ(0);
+}
+html body #mz2130island .mz106-sw .mz106-sw-del {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 14px !important;
+  border-radius: 14px !important;
+  color: #FFFFFF !important;
+  background: linear-gradient(90deg, rgba(226, 60, 72, .10) 0%, rgba(214, 48, 62, .92) 62%, rgba(190, 32, 46, .98) 100%) !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  opacity: .35;
+  transition: opacity .16s ease !important;
+}
+html body #mz2130island .mz106-sw .mz106-sw-del svg { width: 20px !important; height: 20px !important; }
+html body #mz2130island .mz106-sw .mz106-sw-del b { margin-inline-start: auto !important; }
+html body #mz2130island .mz106-sw.x .mz106-sw-del { opacity: 1; }
+html body #mz2130island .mz106-sw .mz31-pr {
+  position: relative !important;
+  z-index: 2 !important;
+  transform: translate3d(var(--mz106dx, 0px), 0, 0) !important;
+  transition: transform .26s cubic-bezier(.22, 1, .3, 1) !important;
+  background: rgba(9, 34, 24, .92) !important;
+  will-change: transform;
+}
+html body #mz2130island .mz106-sw.x .mz31-pr,
+html body #mz2130island .mz106-sw.armed .mz31-pr { transition: none !important; }
+html body #mz2130island .mz106-sw.gone .mz31-pr { transition: transform .18s cubic-bezier(.4, 0, 1, 1) !important; opacity: .9; }
+html body #mz2130island .mz106-sw.collapse {
+  max-height: 0 !important;
+  margin-block: 0 !important;
+  opacity: 0;
+  transition: max-height .2s ease, opacity .16s ease, margin .2s ease !important;
+}
+html[data-brand="lavender"] body #mz2130island .mz106-sw .mz31-pr { background: rgba(28, 18, 46, .94) !important; }
+
+/* زر إغلاق الجزيرة ✕ — أوضح وأكبر مع توهج ناعم */
+html body #mz2130island .mz31-x {
+  width: 30px !important;
+  height: 30px !important;
+  inset-inline-end: 6px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #EAFFF5 !important;
+  background: rgba(255, 255, 255, .14) !important;
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+  box-shadow: 0 0 0 3px rgba(77, 255, 142, .10), 0 6px 16px -8px rgba(0, 0, 0, .55) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+html body #mz2130island[data-open="1"] .mz31-x {
+  box-shadow: 0 0 0 4px rgba(77, 255, 142, .14), 0 0 14px rgba(77, 255, 142, .38), 0 8px 18px -10px rgba(0, 0, 0, .6) !important;
+}
+html body #mz2130island .mz31-x:active { transform: translate3d(0, -50%, 0) scale(.86) !important; background: rgba(255, 255, 255, .26) !important; }
+html[data-brand="lavender"] body #mz2130island .mz31-x {
+  color: #F4ECFF !important;
+  border-color: rgba(214, 194, 255, .34) !important;
+  box-shadow: 0 0 0 3px rgba(199, 179, 255, .12), 0 6px 16px -8px rgba(0, 0, 0, .55) !important;
+}
+html[data-brand="lavender"] body #mz2130island[data-open="1"] .mz31-x {
+  box-shadow: 0 0 0 4px rgba(199, 179, 255, .16), 0 0 14px rgba(186, 156, 255, .42), 0 8px 18px -10px rgba(0, 0, 0, .6) !important;
+}
+html[data-mzlight="1"] body #mz2130island .mz31-x {
+  color: #0B3B27 !important;
+  background: rgba(255, 255, 255, .92) !important;
+  border: 1px solid rgba(16, 92, 62, .16) !important;
+  box-shadow: 0 0 0 3px rgba(16, 148, 94, .12), 0 8px 18px -12px rgba(9, 52, 34, .45) !important;
+}
+html[data-mzlight="1"] body #mz2130island[data-open="1"] .mz31-x {
+  box-shadow: 0 0 0 4px rgba(16, 148, 94, .16), 0 0 14px rgba(16, 148, 94, .32), 0 8px 18px -12px rgba(9, 52, 34, .45) !important;
+}
+
+/* =====================================================================
+   (٥) أيقونة «عائلة ميزان والسلة» — مربع نظيف بلا خط أبيض
+   ===================================================================== */
+html body .famhome .fh,
+html body #drawer .dfam .de,
+html body .famhero .fhava,
+html body .famhub .fhava,
+html body #famPanel .fhava,
+html body .mz2120-chat-ava {
+  position: relative !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  border-radius: 13px !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: linear-gradient(150deg, #1E8A5F 0%, #0C4230 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  border-bottom-color: rgba(255, 255, 255, .10) !important;
+  box-shadow: 0 8px 16px -14px rgba(0, 0, 0, .8) !important;
+  filter: none !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+html body .famhero .fhava, html body .famhub .fhava, html body #famPanel .fhava, html body .mz2120-chat-ava {
+  width: 52px !important; height: 52px !important; min-width: 52px !important; border-radius: 16px !important;
+}
+html body .famhome .fh img.mz-fam-ico,
+html body #drawer .dfam .de img.mz-fam-ico,
+html body .famhero .fhava img.mz2128-famimg,
+html body .famhub .fhava img.mz2128-famimg,
+html body #famPanel .fhava img.mz2128-famimg,
+html body .mz2120-chat-ava img.mz2128-famimg {
+  width: 76% !important;
+  height: 76% !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: auto !important;
+  filter: none !important;
+}
+html[data-brand="lavender"] body .famhome .fh,
+html[data-brand="lavender"] body #drawer .dfam .de,
+html[data-brand="lavender"] body .famhero .fhava,
+html[data-brand="lavender"] body .famhub .fhava,
+html[data-brand="lavender"] body #famPanel .fhava,
+html[data-brand="lavender"] body .mz2120-chat-ava {
+  background: linear-gradient(150deg, #7A5AE6 0%, #3B2570 100%) !important;
+  border-color: rgba(214, 194, 255, .16) !important;
+  border-bottom-color: rgba(214, 194, 255, .16) !important;
+}
+html[data-mzlight="1"] body .famhome .fh,
+html[data-mzlight="1"] body #drawer .dfam .de,
+html[data-mzlight="1"] body .famhero .fhava,
+html[data-mzlight="1"] body .famhub .fhava,
+html[data-mzlight="1"] body #famPanel .fhava,
+html[data-mzlight="1"] body .mz2120-chat-ava {
+  background: linear-gradient(150deg, #EAFBF2 0%, #D3F3E2 100%) !important;
+  border-color: rgba(16, 92, 62, .12) !important;
+  border-bottom-color: rgba(16, 92, 62, .12) !important;
+  box-shadow: 0 8px 16px -16px rgba(9, 52, 34, .4) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body .famhome .fh,
+html[data-mzlight="1"][data-brand="lavender"] body #drawer .dfam .de,
+html[data-mzlight="1"][data-brand="lavender"] body .famhero .fhava,
+html[data-mzlight="1"][data-brand="lavender"] body .famhub .fhava,
+html[data-mzlight="1"][data-brand="lavender"] body #famPanel .fhava,
+html[data-mzlight="1"][data-brand="lavender"] body .mz2120-chat-ava {
+  background: linear-gradient(150deg, #F4EEFF 0%, #E3D8FF 100%) !important;
+  border-color: rgba(96, 66, 178, .14) !important;
+  border-bottom-color: rgba(96, 66, 178, .14) !important;
+}
+
+/* ---- الوضع النهاري: ألوان أيقونات الشريط السفلي (كانت باهتة) ---- */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni .pl svg,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.sc .cb svg {
+  color: rgba(19, 58, 43, .72) !important;
+  stroke: rgba(19, 58, 43, .72) !important;
+  -webkit-text-fill-color: rgba(19, 58, 43, .72) !important;
+  filter: none !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni.on .pl svg,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni.active .pl svg {
+  color: #0B7A4B !important;
+  stroke: #0B7A4B !important;
+  -webkit-text-fill-color: #0B7A4B !important;
+  filter: none !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni .pl svg {
+  color: rgba(52, 34, 88, .70) !important;
+  stroke: rgba(52, 34, 88, .70) !important;
+  -webkit-text-fill-color: rgba(52, 34, 88, .70) !important;
+  filter: none !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni.on .pl svg,
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni.active .pl svg {
+  color: #6D4EE0 !important;
+  stroke: #6D4EE0 !important;
+  -webkit-text-fill-color: #6D4EE0 !important;
+  filter: none !important;
+}
+
+/* تنبيه «السعر تقريبي» في النهاري: نص كهرماني بلا كبسولة رمادية */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .best.mz2126-best .mz2128-approx,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .aisheet .best.mz2126-best .mz2128-approx {
+  background: rgba(245, 158, 11, .10) !important;
+  border: 1px solid rgba(217, 138, 8, .22) !important;
+  color: #8A5A00 !important;
+  -webkit-text-fill-color: #8A5A00 !important;
+  font-weight: 700 !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #view .best.mz2126-best .mz2128-approx svg { color: #B57900 !important; }
+
+/* ---- تحسين شريط الحذف عند السحب ---- */
+html body #mz2130island .mz106-sw {
+  max-height: none !important;
+  transition: height .2s ease, margin .2s ease, opacity .16s ease !important;
+}
+html body #mz2130island .mz106-sw .mz106-sw-del {
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding: 0 16px !important;
+  background: linear-gradient(270deg, rgba(198, 38, 54, .96) 0%, rgba(214, 55, 70, .92) 48%, rgba(226, 90, 100, .16) 100%) !important;
+  font-weight: 700 !important;
+  letter-spacing: .1px !important;
+}
+html body #mz2130island .mz106-sw .mz106-sw-del b { margin: 0 !important; font-size: 12px !important; }
+html body #mz2130island .mz106-sw.armed .mz106-sw-del { opacity: 1 !important; }
+html body #mz2130island .mz106-sw .mz31-pr { margin: 0 !important; }
+html body #mz2130island .mz106-sw { line-height: 0 !important; }
+
+/* ---- الوضع النهاري: كبسولات نوع العبوة (كرتون/حبة) بنصّ مقروء ---- */
+html[data-mzlight="1"] body #view .packb,
+html[data-mzlight="1"] body #view .packb *,
+html[data-mzlight="1"] body #view .bcpack,
+html[data-mzlight="1"] body #view .bcpack * {
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-mzlight="1"] body #view .packb.single,
+html[data-mzlight="1"] body #view .bcpack.single {
+  color: #0B6B43 !important;
+  background: rgba(14, 150, 96, .12) !important;
+  border-color: rgba(14, 150, 96, .22) !important;
+  box-shadow: none !important;
+}
+html[data-mzlight="1"] body #view .packb.carton {
+  color: #8A5A00 !important;
+  background: rgba(245, 158, 11, .14) !important;
+  border-color: rgba(217, 138, 8, .26) !important;
+  box-shadow: none !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #view .packb.single,
+html[data-mzlight="1"][data-brand="lavender"] body #view .bcpack.single {
+  color: #5B3FA8 !important;
+  background: rgba(124, 88, 232, .12) !important;
+  border-color: rgba(124, 88, 232, .24) !important;
+}
+/* أي كبسولة صغيرة فاتحة الخلفية في النهاري: نصّ داكن (كان أبيض غير مرئي) */
+html[data-mzlight="1"] body #view .pill,
+html[data-mzlight="1"] body #view .pill * {
+  -webkit-text-fill-color: currentColor !important;
+}

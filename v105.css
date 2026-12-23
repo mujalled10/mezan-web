@@ -1,0 +1,1002 @@
+/* ===========================================================================
+   ميزان v105 — 2.12.16-exact-port
+   ---------------------------------------------------------------------------
+   طبقة فوق v104 (تُلحق بها في mezan-unified.css بعد v104.css):
+     1) الشريط السفلي الكلاسيكي المحسّن: 5 تبويبات + زر المسح الدائري البارز
+        في المنتصف — بلا نبضة لانهائية (.cb::after) وبلا backdrop-filter،
+        توهج/حدود ناعمة خفيفة في الزمردي واللافندر والنهاري.
+     2) لوحة «ذكّرني» — لا تغيير (ورقة v104).
+     3) سجل البحث: يلتصق تحت حقل البحث، z-index تحت النوافذ (لا يطفو فوقها).
+     4) الدرج v105: اختصارات عملية + شعارات متاجر بلا أسماء + إخفاء الأقسام واللغة.
+     5) الجزيرة: أرقام ملوّنة + إحصائيات العميل + حالة استماع صوتي متحركة.
+     6) شاشة المسح: إطار واحد رفيع + خط مسح رفيع حاد + بلا ضباب أخضر + بلا زر ▶.
+     7) حلقة صورة الحساب (ذهب/أزرق/أخضر) + سطر الترحيب.
+     8) بطاقات أكواد برو (تفعيل / توليد) وشارة برو.
+     9) حركة ليزر المسح وعدسة التصوير في الرئيسية (تبقى تعمل؛ تتوقف في الخمول العميق).
+   =========================================================================== */
+
+/* ===========================================================================
+   1) الشريط السفلي — الكلاسيك المحسّن v105
+   =========================================================================== */
+html body #app > nav.nav,
+html body .nav {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 12px) !important;
+  transform: translate3d(-50%, 0, 0) !important;
+  width: min(calc(100vw - 28px), 392px) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 60 !important;
+  pointer-events: none !important;
+  opacity: 1;
+  transition: opacity 230ms ease, transform 300ms var(--mz104-spring), visibility 0s linear 0s !important;
+}
+html body #nav.navin,
+html body #nav.navin.navin {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  height: 66px !important;
+  min-height: 66px !important;
+  max-height: 66px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  gap: 0 !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(180deg, rgba(110, 255, 190, .13) 0%, rgba(110, 255, 190, 0) 26%) no-repeat,
+    radial-gradient(120% 150% at 50% 128%, rgba(40, 205, 132, .18), rgba(40, 205, 132, 0) 64%) no-repeat,
+    linear-gradient(160deg, rgba(22, 76, 54, .82) 0%, rgba(8, 27, 20, .91) 48%, rgba(4, 15, 11, .95) 100%) !important;
+  background-color: rgba(6, 22, 16, .90) !important;
+  border: 1px solid rgba(120, 255, 192, .20) !important;
+  box-shadow:
+    0 16px 30px -20px rgba(0, 0, 0, .88),
+    0 2px 7px rgba(0, 0, 0, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .13),
+    inset 0 -14px 22px -20px rgba(53, 242, 154, .28) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  direction: rtl !important;
+  transition: background-color 200ms ease !important;
+  will-change: auto !important;
+}
+/* اللافندر (ليلي/نهاري) */
+html[data-brand="lavender"] body #nav.navin,
+html[data-brand="lavender"] body #nav.navin.navin {
+  background:
+    linear-gradient(180deg, rgba(214, 194, 255, .14) 0%, rgba(214, 194, 255, 0) 26%) no-repeat,
+    radial-gradient(120% 150% at 50% 128%, rgba(140, 100, 250, .18), rgba(140, 100, 250, 0) 64%) no-repeat,
+    linear-gradient(160deg, rgba(62, 44, 108, .82) 0%, rgba(21, 14, 36, .91) 48%, rgba(9, 6, 18, .95) 100%) !important;
+  background-color: rgba(16, 12, 30, .90) !important;
+  border-color: rgba(214, 194, 255, .22) !important;
+  box-shadow:
+    0 16px 30px -20px rgba(0, 0, 0, .88),
+    0 2px 7px rgba(0, 0, 0, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    inset 0 -14px 22px -20px rgba(176, 148, 255, .28) !important;
+}
+/* النهاري — زجاج داكن أنيق فوق الخلفية الفاتحة (نفس هوية الجزيرة) */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav.navin,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav.navin.navin {
+  background:
+    linear-gradient(180deg, rgba(110, 255, 190, .12) 0%, rgba(110, 255, 190, 0) 26%) no-repeat,
+    radial-gradient(120% 150% at 50% 128%, rgba(40, 205, 132, .16), rgba(40, 205, 132, 0) 64%) no-repeat,
+    linear-gradient(160deg, rgba(18, 66, 47, .86) 0%, rgba(7, 26, 19, .93) 48%, rgba(4, 14, 11, .96) 100%) !important;
+  background-color: rgba(6, 24, 17, .93) !important;
+  border-color: rgba(120, 255, 192, .24) !important;
+  box-shadow:
+    0 16px 30px -22px rgba(4, 30, 20, .55),
+    0 2px 7px rgba(0, 0, 0, .16),
+    inset 0 1px 0 rgba(255, 255, 255, .15),
+    inset 0 -14px 22px -20px rgba(53, 242, 154, .26) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav.navin,
+html[data-mzlight="1"][data-brand="lavender"] body #nav.navin.navin {
+  background:
+    linear-gradient(180deg, rgba(214, 194, 255, .13) 0%, rgba(214, 194, 255, 0) 26%) no-repeat,
+    radial-gradient(120% 150% at 50% 128%, rgba(140, 100, 250, .16), rgba(140, 100, 250, 0) 64%) no-repeat,
+    linear-gradient(160deg, rgba(56, 40, 98, .86) 0%, rgba(20, 13, 34, .93) 48%, rgba(8, 6, 18, .96) 100%) !important;
+  background-color: rgba(16, 12, 30, .93) !important;
+  border-color: rgba(214, 194, 255, .26) !important;
+}
+
+/* إخفاء الشريط في دردشة العائلة */
+html.mz2120-chat-open body #app > nav.nav,
+html.mz2120-chat-open body .nav {
+  display: block !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate3d(-50%, 26px, 0) !important;
+  transition: opacity 220ms ease, transform 260ms var(--mz104-spring), visibility 0s linear 260ms !important;
+}
+/* لوحة المفاتيح: ينسحب الشريط بهدوء */
+html.mz104-kb body #app > nav.nav,
+html.mz104-kb body .nav {
+  transform: translate3d(-50%, 120%, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: transform 200ms ease, opacity 160ms ease !important;
+}
+
+/* المؤشّر النشط خلف التبويبات (.ni) — كبسولة زجاجية تنزلق بـSpring من JS */
+html body #nav.navin .mzNavInd {
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  width: 46px;
+  height: 44px;
+  margin: 0 !important;
+  box-sizing: border-box;
+  border-radius: 15px;
+  background:
+    linear-gradient(180deg, rgba(190, 255, 226, .18) 0%, rgba(110, 240, 180, .06) 100%);
+  border: 1px solid rgba(160, 255, 215, .24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    0 0 12px -6px rgba(64, 240, 160, .50);
+  transform: translate3d(0px, -50%, 0);
+  transition: opacity 170ms ease !important;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 1;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+html body #nav.navin .mzNavInd.mz-off { opacity: 0 !important; }
+html[data-brand="lavender"] body #nav.navin .mzNavInd {
+  background: linear-gradient(180deg, rgba(214, 194, 255, .18) 0%, rgba(150, 116, 250, .06) 100%);
+  border-color: rgba(220, 202, 255, .26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    0 0 12px -6px rgba(176, 148, 255, .50);
+}
+
+/* ---- التبويبات: أيقونات فقط (التسميات للقارئ) ---- */
+html body #nav a.ni,
+html body #nav a.sc {
+  position: relative !important;
+  z-index: 2 !important;
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 56px !important;
+  max-height: 56px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: rgba(226, 248, 238, .58) !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent;
+  overflow: visible !important;
+  transform: none !important;
+  filter: none !important;
+  transition: color 190ms ease !important;
+}
+html body #nav a.ni > span,
+html body #nav a.ni > span:not(.cb),
+html body #nav a.sc > span,
+html body #nav a.sc > span:not(.cb) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  display: block !important;
+  opacity: 0 !important;
+}
+html body #nav a.ni > .pl,
+html body #nav a.ni .pl {
+  position: relative !important;
+  width: 44px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 999px !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  transform: none !important;
+  scale: 1;
+  transition: scale 340ms var(--mz104-spring), color 190ms ease !important;
+  will-change: scale;
+}
+html body #nav a.ni > .pl svg {
+  width: 22px !important;
+  height: 22px !important;
+  stroke-width: 1.8 !important;
+  color: inherit !important;
+  stroke: currentColor !important;
+  -webkit-text-fill-color: currentColor !important;
+  filter: none !important;
+  transition: filter 200ms ease !important;
+}
+/* النشط — لون زمردي/بنفسجي مضيء خفيف */
+html body #nav a.ni.on,
+html body #nav a.ni.active,
+html body #nav a.ni[aria-current="page"] {
+  color: #8CFBC6 !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html body #nav a.ni.on > .pl,
+html body #nav a.ni.active > .pl { scale: 1.04; background: none !important; box-shadow: none !important; }
+html body #nav a.ni.on .pl svg,
+html body #nav a.ni.active .pl svg {
+  color: #8CFBC6 !important;
+  stroke: #8CFBC6 !important;
+  -webkit-text-fill-color: #8CFBC6 !important;
+  filter: drop-shadow(0 0 6px rgba(74, 255, 165, .45)) !important;
+}
+html[data-brand="lavender"] body #nav a.ni,
+html[data-brand="lavender"] body #nav a.sc { color: rgba(242, 236, 255, .58) !important; }
+html[data-brand="lavender"] body #nav a.ni.on,
+html[data-brand="lavender"] body #nav a.ni.active { color: #DCC8FF !important; background: none !important; }
+html[data-brand="lavender"] body #nav a.ni.on .pl svg,
+html[data-brand="lavender"] body #nav a.ni.active .pl svg {
+  color: #DCC8FF !important; stroke: #DCC8FF !important; -webkit-text-fill-color: #DCC8FF !important;
+  filter: drop-shadow(0 0 6px rgba(196, 168, 255, .50)) !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni.on .pl svg { color: #8CFBC6 !important; stroke: #8CFBC6 !important; -webkit-text-fill-color: #8CFBC6 !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni.on .pl svg { color: #DCC8FF !important; stroke: #DCC8FF !important; -webkit-text-fill-color: #DCC8FF !important; }
+
+/* ---- زر المسح البارز في المنتصف: دائرة 54px بتدرّج وتوهّج ناعم ثابت ---- */
+html body #nav a.sc { flex: 0 0 66px !important; justify-content: center !important; padding: 0 !important; }
+html body #nav a.sc .cb,
+html body #nav a.sc > .cb {
+  position: relative !important;
+  width: 54px !important;
+  height: 54px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 32% 28%, #9DFFD5 0%, #34E596 46%, #0E9E66 100%) !important;
+  background-image: radial-gradient(circle at 32% 28%, #9DFFD5 0%, #34E596 46%, #0E9E66 100%) !important;
+  color: #03231A !important;
+  border: 1px solid rgba(190, 255, 228, .48) !important;
+  box-shadow:
+    0 8px 18px -10px rgba(0, 0, 0, .80),
+    0 0 16px -4px rgba(64, 240, 160, .55),
+    inset 0 1px 0 rgba(255, 255, 255, .50) !important;
+  transform: none !important;
+  scale: 1;
+  transition: scale 280ms var(--mz104-spring), box-shadow 200ms ease !important;
+  will-change: scale;
+}
+html body #nav a.sc .cb svg {
+  width: 25px !important;
+  height: 25px !important;
+  stroke-width: 2.05 !important;
+  color: #03231A !important;
+  stroke: #03231A !important;
+  -webkit-text-fill-color: #03231A !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+/* عند الوقوف على تبويب المسح: تبقى الدائرة كما هي (بس توهّج أنعم) */
+html body #nav a.sc.on .cb,
+html body #nav a.sc.active .cb {
+  background: radial-gradient(circle at 32% 28%, #9DFFD5 0%, #34E596 46%, #0E9E66 100%) !important;
+  background-image: radial-gradient(circle at 32% 28%, #9DFFD5 0%, #34E596 46%, #0E9E66 100%) !important;
+  color: #03231A !important;
+  border-color: rgba(190, 255, 228, .52) !important;
+  scale: 1 !important;
+  box-shadow:
+    0 8px 18px -10px rgba(0, 0, 0, .80),
+    0 0 20px -3px rgba(64, 240, 160, .68),
+    inset 0 1px 0 rgba(255, 255, 255, .52) !important;
+}
+html body #nav a.sc.on .cb svg,
+html body #nav a.sc.active .cb svg {
+  color: #03231A !important; stroke: #03231A !important; -webkit-text-fill-color: #03231A !important;
+  filter: none !important;
+}
+html[data-brand="lavender"] body #nav a.sc .cb,
+html[data-brand="lavender"] body #nav a.sc > .cb,
+html[data-brand="lavender"] body #nav a.sc.on .cb,
+html[data-brand="lavender"] body #nav a.sc.active .cb {
+  background: radial-gradient(circle at 32% 28%, #F3EAFF 0%, #C4A8FF 46%, #7C3AED 100%) !important;
+  background-image: radial-gradient(circle at 32% 28%, #F3EAFF 0%, #C4A8FF 46%, #7C3AED 100%) !important;
+  color: #190B30 !important;
+  border-color: rgba(238, 228, 255, .52) !important;
+  box-shadow:
+    0 8px 18px -10px rgba(0, 0, 0, .80),
+    0 0 16px -4px rgba(176, 148, 255, .60),
+    inset 0 1px 0 rgba(255, 255, 255, .50) !important;
+}
+html[data-brand="lavender"] body #nav a.sc .cb svg,
+html[data-brand="lavender"] body #nav a.sc.on .cb svg {
+  color: #190B30 !important; stroke: #190B30 !important; -webkit-text-fill-color: #190B30 !important;
+}
+
+/* ضغطة فورية (scale مستقلة) + ارتداد خفيف */
+html body #nav a.ni.mz104-press > .pl { scale: .86 !important; transition-duration: 90ms !important; }
+html body #nav a.sc.mz104-press > .cb { scale: .92 !important; transition-duration: 90ms !important; }
+html body #nav a.ni.mz104-bump > .pl { animation: mz105NavBump 380ms var(--mz104-spring) 1 both !important; }
+@keyframes mz105NavBump {
+  0% { scale: 1; }
+  40% { scale: 1.12; }
+  100% { scale: 1.04; }
+}
+html.mz-idle body #nav a.ni.mz104-bump > .pl { animation-play-state: paused !important; }
+
+/* لا نبضة لانهائية حول زر المسح في أي ثيم */
+html body #nav a.sc .cb::after,
+html body #nav a.sc .cb::before,
+html body nav.nav a.sc .cb::after,
+html body nav.nav a.sc .cb::before,
+html[data-brand="lavender"] #nav.navin a.sc .cb::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+
+/* ===========================================================================
+   3) سجل البحث v105 — تحت حقل البحث مباشرة وتحت النوافذ (لا يطفو فوقها)
+   =========================================================================== */
+html body #mz2129hist {
+  z-index: 55 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .05) !important;
+}
+html body #mz2129hist[hidden] { display: none !important; }
+
+/* ===========================================================================
+   4) الدرج v105 — اختصارات + شعارات متاجر بلا أسماء
+   =========================================================================== */
+html body #drawer .mz105-hide { display: none !important; }
+html body #drawer h3.mz105-h {
+  margin: 14px 2px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  opacity: .85;
+}
+html body #drawer .mz105-qwrap { display: grid; gap: 8px; }
+html body #drawer .mz105-qwrap h3.mz105-h:first-child { margin-top: 4px; }
+html body #drawer .draweritem.mz105-q { position: relative; z-index: 1; }
+html body #drawer .mz105-qn {
+  flex: none;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  font: 800 12px/1 var(--font-text, system-ui), sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #06210F;
+  background: linear-gradient(180deg, #9CFFC4, #3EE07D);
+  box-shadow: 0 0 10px -2px rgba(64, 240, 160, .5);
+}
+html[data-brand="lavender"] body #drawer .mz105-qn {
+  color: #1B1030;
+  background: linear-gradient(180deg, #E7DAFF, #B79CFF);
+  box-shadow: 0 0 10px -2px rgba(176, 148, 255, .55);
+}
+html body #drawer .mz105-qchev {
+  flex: none;
+  display: inline-flex;
+  color: var(--muted);
+  opacity: .8;
+}
+html body #drawer .mz105-slogos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 2px 2px 4px;
+}
+html body #drawer .mz105-slogo {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 4px 10px -6px rgba(0, 0, 0, .45);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease;
+}
+html body #drawer .mz105-slogo:active { transform: scale(.94); }
+html body #drawer .mz105-slogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+  pointer-events: none;
+}
+/* اللافندر: خلفية فاتحة هادئة للشعارات */
+html[data-brand="lavender"] body #drawer .mz105-slogo {
+  background: #FBF8FF;
+  border-color: rgba(196, 171, 255, .35);
+}
+/* شرائح الثيم السريع */
+html body #drawer .mz105-themes {
+  display: flex;
+  gap: 7px;
+  margin: 2px 0 8px;
+}
+html body #drawer .mz105-th {
+  flex: 1 1 0;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 14px;
+  font: 800 12px/1 var(--font-text, system-ui), sans-serif;
+  color: var(--mz-ink, #E7F5EC);
+  background: var(--mz-glass-soft, rgba(255, 255, 255, .07));
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, border-color 180ms ease, background 180ms ease;
+}
+html body #drawer .mz105-th:active { transform: scale(.96); }
+html body #drawer .mz105-thd {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex: none;
+  border: 1.5px solid rgba(255, 255, 255, .55);
+}
+html body #drawer .mz105-thd.em { background: radial-gradient(circle at 32% 30%, #9DFFD5, #0E9E66 75%); }
+html body #drawer .mz105-thd.lv { background: radial-gradient(circle at 32% 30%, #F3EAFF, #7C3AED 75%); }
+html body #drawer .mz105-thd.lt { background: radial-gradient(circle at 32% 30%, #FFFFFF, #E9E4D6 75%); }
+html body #drawer .mz105-th.on {
+  border-color: rgba(140, 251, 198, .60) !important;
+  background: linear-gradient(180deg, rgba(140, 251, 198, .20), rgba(60, 220, 140, .08)) !important;
+  box-shadow: 0 0 14px -6px rgba(64, 240, 160, .6), inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+}
+html[data-brand="lavender"] body #drawer .mz105-th.on {
+  border-color: rgba(214, 194, 255, .65) !important;
+  background: linear-gradient(180deg, rgba(214, 194, 255, .22), rgba(140, 100, 250, .10)) !important;
+  box-shadow: 0 0 14px -6px rgba(176, 148, 255, .65), inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+}
+html[data-mzlight="1"] body #drawer .mz105-h,
+html[data-mzlight="1"] body #drawer .mz105-th { color: #12301F; }
+html[data-mzlight="1"][data-brand="lavender"] body #drawer .mz105-th { color: #3A2758; }
+
+/* ===========================================================================
+   5) الجزيرة v105 — أرقام ملوّنة + إحصائيات العميل + حالة الاستماع
+   =========================================================================== */
+html body #mz2130island .mz-num {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.1px;
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html body #mz2130island .mz-num.em { color: #6BFFB8; text-shadow: 0 0 10px rgba(64, 240, 160, .40); }
+html body #mz2130island .mz-num.gold { color: #FFD98A; text-shadow: 0 0 10px rgba(255, 200, 100, .35); }
+html body #mz2130island .mz-num.sky { color: #8FE6FF; text-shadow: 0 0 10px rgba(120, 220, 255, .35); }
+html body #mz2130island .mz-num.violet { color: #D3BCFF; }
+html body #mz2130island .mz-u,
+html body #mz2130island .mz-cur { font-style: normal; font-size: 10.5px; opacity: .8; }
+html body #mz2130island .mz-lab { font-style: normal; font-weight: 800; opacity: .92; }
+html[data-brand="lavender"] body #mz2130island .mz-num.em { color: #B9FFE4; text-shadow: 0 0 10px rgba(190, 255, 230, .28); }
+html[data-brand="lavender"] body #mz2130island .mz-num.gold { color: #FFD98A; }
+html[data-brand="lavender"] body #mz2130island .mz-num.sky { color: #A5C8FF; }
+html[data-mzlight="1"] body #mz2130island .mz-num.em { color: #7DFFC0; }
+
+/* ألوان بطاقات إحصائيات الاستخدام */
+html body #mz2130island .mz31-stat[data-k="watch"] { --mz31-stat-c: #FFD98A; }
+html body #mz2130island .mz31-stat[data-k="share"] { --mz31-stat-c: #86E4FF; }
+html body #mz2130island .mz31-stat[data-k="search"] { --mz31-stat-c: #3EF09B; }
+html body #mz2130island .mz31-stat[data-k="saved"] { --mz31-stat-c: #C9B4FF; }
+html body #mz2130island .mz31-stat[data-k="watch"] b { color: #FFD98A; }
+html body #mz2130island .mz31-stat[data-k="share"] b { color: #86E4FF; }
+html body #mz2130island .mz31-stat[data-k="search"] b { color: #3EF09B; }
+html body #mz2130island .mz31-stat[data-k="saved"] b { color: #C9B4FF; }
+html[data-brand="lavender"] body #mz2130island .mz31-stat[data-k="search"] b { color: #7DFFC0; }
+html[data-brand="lavender"] body #mz2130island .mz31-stat[data-k="saved"] b { color: #DCC8FF; }
+html body #mz2130island .mz31-stat[data-k="watch"]::before { background: #FFD98A; }
+html body #mz2130island .mz31-stat[data-k="share"]::before { background: #86E4FF; }
+html body #mz2130island .mz31-stat[data-k="search"]::before { background: #3EF09B; }
+html body #mz2130island .mz31-stat[data-k="saved"]::before { background: #C9B4FF; }
+html body #mz2130island .mz31-note[data-k="sfoot"] {
+  color: rgba(230, 255, 244, .78);
+  border-color: rgba(140, 255, 200, .14);
+  background: linear-gradient(180deg, rgba(140, 255, 200, .05), rgba(140, 255, 200, .015));
+}
+
+/* «منتجاتي»: أسعار زمردية وشارات ملوّنة (هدف ذهبي · تغيّر سماوي · مراقَب أخضر) */
+html body #mz2130island .mz31-pr-p b { color: #6BFFB8 !important; }
+html body #mz2130island .mz31-pr-p i { color: rgba(107, 255, 184, .7) !important; }
+html body #mz2130island .mz31-pr-tx small i.bw { color: #8CFBC8 !important; }
+html body #mz2130island .mz31-pr-tx small i.bt { color: #FFD98A !important; }
+html body #mz2130island .mz31-pr-tx small i.bs2 { color: #9FD8FF !important; }
+html body #mz2130island .mz31-pr-tx small i.bc { color: #D3BCFF !important; }
+html[data-brand="lavender"] body #mz2130island .mz31-pr-p b { color: #B9FFE4 !important; }
+
+/* حالة الاستماع الصوتي: موجات ملوّنة متحركة + نبضة لطيفة واضحة */
+html body #mz2130island[data-mode="voice"] .mz31-wave { height: 16px; gap: 3px; }
+html body #mz2130island[data-mode="voice"] .mz31-wave i {
+  width: 3px;
+  height: 15px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #C9FFE4 0%, #3EF09B 55%, #7FB6FF 100%);
+  box-shadow: 0 0 8px rgba(62, 240, 155, .55);
+  animation: mz105VoiceWave .62s ease-in-out infinite !important;
+}
+html body #mz2130island[data-mode="voice"] .mz31-wave i:nth-child(2) { animation-delay: .09s !important; }
+html body #mz2130island[data-mode="voice"] .mz31-wave i:nth-child(3) { animation-delay: .18s !important; }
+html body #mz2130island[data-mode="voice"] .mz31-wave i:nth-child(4) { animation-delay: .27s !important; }
+html body #mz2130island[data-mode="voice"] .mz31-wave i:nth-child(5) { animation-delay: .36s !important; }
+@keyframes mz105VoiceWave {
+  0%, 100% { transform: scaleY(.32); }
+  50% { transform: scaleY(1); }
+}
+html body #mz2130island[data-mode="voice"] .mz31-dot {
+  background: #3EF09B !important;
+  box-shadow: 0 0 10px rgba(62, 240, 155, .9) !important;
+  animation: mz105VoiceDot .9s ease-in-out infinite !important;
+}
+@keyframes mz105VoiceDot {
+  0%, 100% { opacity: .55; transform: scale(.86); }
+  50% { opacity: 1; transform: scale(1.14); }
+}
+html[data-brand="lavender"] body #mz2130island[data-mode="voice"] .mz31-wave i {
+  background: linear-gradient(180deg, #F3EAFF 0%, #C4A8FF 55%, #8FB4FF 100%);
+  box-shadow: 0 0 8px rgba(196, 168, 255, .6);
+}
+html[data-brand="lavender"] body #mz2130island[data-mode="voice"] .mz31-dot {
+  background: #C4A8FF !important;
+  box-shadow: 0 0 10px rgba(196, 168, 255, .9) !important;
+}
+html body #mz2130island[data-mode="voice"] .mz31-tx { color: #EFFFF6; }
+
+/* ===========================================================================
+   6) شاشة المسح v105 — إطار واحد رفيع + خط رفيع حاد، بلا ضباب أخضر
+   =========================================================================== */
+html body #view .camwrap .frames::after { content: none !important; display: none !important; }
+html body #view .camwrap .frames::before {
+  inset: 17% 8% 19% 8% !important;
+  border: 2px solid rgba(255, 255, 255, .62) !important;
+  border-radius: 16px !important;
+  background: none !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .16), 0 0 14px -6px rgba(160, 255, 210, .45) !important;
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+html body #view .camwrap .scanline {
+  inset-inline: 10% !important;
+  height: 2px !important;
+  border-radius: 2px !important;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95) 18%, #B4FFDD 50%, rgba(255, 255, 255, .95) 82%, rgba(255, 255, 255, 0)) !important;
+  box-shadow: 0 0 6px 1px rgba(120, 240, 180, .40) !important;
+  opacity: .95;
+}
+html body #view .camwrap .scanline::after { content: none !important; display: none !important; }
+html body #view .camwrap.detected .scanline {
+  background: #8ff5c6 !important;
+  box-shadow: 0 0 8px 1px rgba(120, 240, 180, .55) !important;
+}
+html body #view .camwrap.detected::after { background: radial-gradient(circle at 50% 50%, rgba(143, 245, 198, .16), transparent 66%) !important; }
+html[data-brand="lavender"] body #view .camwrap .scanline {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95) 18%, #D9C8FF 50%, rgba(255, 255, 255, .95) 82%, rgba(255, 255, 255, 0)) !important;
+  box-shadow: 0 0 6px 1px rgba(190, 160, 255, .40) !important;
+}
+html[data-brand="lavender"] body #view .camwrap .frames::before {
+  border-color: rgba(255, 255, 255, .66) !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .16), 0 0 14px -6px rgba(196, 171, 255, .5) !important;
+}
+/* إخفاء زر التشغيل الأخضر الافتراضي لـ<video> عند بدء الكاميرا */
+html body #view .camwrap video {
+  background: transparent !important;
+  object-fit: cover;
+}
+html body #view video::-webkit-media-controls,
+html body #view video::-webkit-media-controls-enclosure,
+html body #view video::-webkit-media-controls-panel,
+html body #view video::-webkit-media-controls-start-playback-button,
+html body #view video::-webkit-media-controls-play-button,
+html body #view video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ===========================================================================
+   7) حلقة صورة الحساب (ذهبي/أزرق/أخضر) + سطر الترحيب
+   =========================================================================== */
+html body .welc .wav.ring-owner,
+html body .guest .gav.ring-owner,
+html body .guest .sh.ring-owner,
+html body #drawerUser .duav.ring-owner {
+  border-color: rgba(251, 191, 36, .92) !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, .92), 0 0 14px 1px rgba(251, 191, 36, .42) !important;
+}
+html body .welc .wav.ring-pro,
+html body .guest .gav.ring-pro,
+html body .guest .sh.ring-pro,
+html body #drawerUser .duav.ring-pro {
+  border-color: rgba(96, 165, 250, .92) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, .92), 0 0 14px 1px rgba(59, 130, 246, .48) !important;
+}
+html body .welc .wav.ring-fam,
+html body .guest .gav.ring-fam,
+html body .guest .sh.ring-fam,
+html body #drawerUser .duav.ring-fam {
+  border-color: rgba(16, 185, 129, .92) !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, .92), 0 0 14px 1px rgba(16, 185, 129, .40) !important;
+}
+html body .welc .wav.ring-free,
+html body .guest .gav.ring-free,
+html body .guest .sh.ring-free,
+html body #drawerUser .duav.ring-free {
+  border-color: rgba(255, 255, 255, .22) !important;
+  box-shadow: none !important;
+}
+/* السطر الترحيبي تحت الاسم والشارة */
+html body #welcomeBar .wtx .mz105-wsub {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: rgba(226, 248, 238, .72);
+  white-space: normal;
+  text-align: start;
+}
+html[data-brand="lavender"] body #welcomeBar .wtx .mz105-wsub { color: #D9CBF5; }
+html[data-mzlight="1"] body #welcomeBar .wtx .mz105-wsub { color: #3E5B4D; }
+html[data-mzlight="1"][data-brand="lavender"] body #welcomeBar .wtx .mz105-wsub { color: #5B4B78; }
+html body #welcomeBar .wtx .mz105-proseal { margin-inline-start: 5px; }
+html body #welcomeBar .wtx .mz105-proseal .bseal,
+html body #welcomeBar .wtx .mz105-proseal svg { width: 16px; height: 16px; }
+
+/* ===========================================================================
+   8) بطاقات أكواد برو v105 (تفعيل للعميل / توليد للمالك)
+   =========================================================================== */
+html body .mz105-pcard { margin-top: 10px; }
+html body .mz105-pmi {
+  display: grid;
+  place-items: center;
+  color: #6BB8FF;
+  font-size: 20px;
+  text-shadow: 0 0 10px rgba(80, 160, 255, .5);
+}
+html body .mz105-devrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: rgba(120, 170, 255, .09);
+  border: 1px solid rgba(120, 170, 255, .26);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+html body .mz105-devrow span { flex: 1; opacity: .85; }
+html body .mz105-devrow code {
+  font: 800 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .6px;
+  color: #9FD2FF;
+  background: rgba(0, 0, 0, .22);
+  padding: 5px 9px;
+  border-radius: 9px;
+}
+html body .mz105-devhint { margin: 0 2px 10px; font-size: 11px; line-height: 1.6; opacity: .68; }
+html body .mz105-pbtn {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #CDEBFF;
+  background: rgba(120, 170, 255, .14);
+  border: 1px solid rgba(120, 170, 255, .30);
+  cursor: pointer;
+}
+html body .mz105-pbtn:active { transform: scale(.95); }
+html body .mz105-prow { display: flex; gap: 8px; margin-top: 4px; }
+html body .mz105-prow input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border-radius: 14px;
+  padding: 0 12px;
+  font: 800 15px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .8px;
+  text-align: center;
+  color: inherit;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .16);
+}
+html body .mz105-pgo { flex: none; height: 46px; padding: 0 20px; border-radius: 14px; }
+html body .mz105-pactive {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  margin: 8px 0 8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(80, 160, 255, .10);
+  border: 1px solid rgba(96, 165, 250, .34);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #CDEBFF;
+}
+html body .mz105-pactive code {
+  font: 800 13.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .6px;
+  color: #FFFFFF;
+}
+html body .mz105-poff { height: 42px; font-size: 12.5px; }
+html body .mz105-pgenrow { display: flex; gap: 8px; margin: 4px 0 6px; }
+html body .mz105-pgenrow input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border-radius: 13px;
+  padding: 0 10px;
+  font: 800 12.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .4px;
+  text-align: center;
+  color: inherit;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .16);
+}
+html body .mz105-pgen { flex: none; height: 44px; padding: 0 14px; border-radius: 13px; font-size: 12.5px; }
+html body .mz105-pgenmsg { min-height: 18px; font-size: 11.5px; font-weight: 700; margin: 0 2px 4px; }
+html body .mz105-pgenmsg.ok { color: #7DFFC0; }
+html body .mz105-pgenmsg.bad { color: #FFB4B4; }
+html body .mz105-pcodes { display: grid; gap: 7px; margin: 4px 0 10px; }
+html body .mz105-pcode {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .10);
+}
+html body .mz105-pcode code {
+  flex: 1;
+  min-width: 0;
+  font: 800 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .6px;
+  color: #EAF7F1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: left;
+}
+html body .mz105-ptag {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font: 800 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .3px;
+}
+html body .mz105-ptag.bound { color: #06210F; background: #7DFFC0; }
+html body .mz105-ptag.open { color: #3A2500; background: #FFD98A; }
+html body .mz105-pdel {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #FFB4B4;
+  background: rgba(255, 90, 90, .10);
+  border: 1px solid rgba(255, 120, 120, .22);
+  font-size: 12px;
+  cursor: pointer;
+}
+html body .mz105-pcode .mz105-pbtn { height: 28px; padding: 0 10px; }
+
+/* ===========================================================================
+   9) حركة ليزر المسح وعدسة التصوير في الرئيسية (تبقى تعمل) + الخمول العميق
+   =========================================================================== */
+/* الحاكم يترك laserSweep/lensPulse يعملان (KEEP_RUNNING في mz-2129)،
+   وفي الخمول العميق (45 ثانية بلا تفاعل أو إخفاء التطبيق) تتوقفان. */
+html.mz105-deep body #view .hero .hb[data-go="#/scan"]::after,
+html.mz105-deep body #view .hero2 .hb[data-go="#/scan"]::after,
+html.mz105-deep body #view #photoBtn::before {
+  animation-play-state: paused !important;
+}
+html.mz105-deep body #mz2130island[data-mode="voice"] .mz31-wave i,
+html.mz105-deep body #mz2130island[data-mode="voice"] .mz31-dot {
+  animation-play-state: paused !important;
+}
+
+/* ===========================================================================
+   10) ورقة «ذكّرني عند انخفاض السعر» v105 (#26075 + #26086)
+   • مفاتيح التشغيل تتبع لون الثيم (بنفسجي في اللافندر) — كانت خضراء بسبب !important
+   • إطارات متصلة ناعمة بدل المتقطعة (dashed)
+   • إضاءة زر النسبة المطابق للسعر المستهدف
+   • شريط سفلي ثابت لزر «حفظ وتفعيل المراقبة» + حشو أخف
+   • شارة المتجر مع شعاره في بطاقة «السعر الحالي»
+   =========================================================================== */
+/* (1) التبديل بلون الثيم */
+html[data-brand="lavender"] body .mz104-wssw.on {
+  background: linear-gradient(180deg, #CDB4FF, #8B5CF6) !important;
+  border-color: rgba(238, 228, 255, .5) !important;
+  box-shadow: 0 0 12px -5px rgba(176, 148, 255, .75) !important;
+}
+html body .mz104-wssw.on {
+  box-shadow: 0 0 12px -5px rgba(64, 240, 160, .7) !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .mz104-wssw.on {
+  background: linear-gradient(180deg, #3BE69A, #17A86D) !important;
+  border-color: rgba(16, 140, 90, .5) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body .mz104-wssw.on {
+  background: linear-gradient(180deg, #CDB4FF, #8B5CF6) !important;
+  border-color: rgba(139, 92, 246, .55) !important;
+}
+/* (2) بطاقات متصلة ناعمة بدل المتقطعة */
+html body .mz104-wssub {
+  border: 1px solid var(--w-card-b) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .025)) !important;
+  border-radius: 16px !important;
+  padding: 9px 10px 10px !important;
+  gap: 8px !important;
+}
+html[data-brand="lavender"] body .mz104-wssub {
+  border-color: rgba(214, 194, 255, .18) !important;
+  background: linear-gradient(180deg, rgba(190, 165, 255, .09), rgba(140, 100, 250, .03)) !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .mz104-wssub {
+  border-color: rgba(10, 60, 40, .10) !important;
+  background: linear-gradient(180deg, rgba(10, 60, 40, .035), rgba(10, 60, 40, .015)) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body .mz104-wssub {
+  border-color: rgba(109, 63, 224, .16) !important;
+  background: linear-gradient(180deg, rgba(120, 86, 220, .06), rgba(120, 86, 220, .02)) !important;
+}
+/* (3) تمييز النسبة المختارة */
+html body .mz104-wssheet .mz104-wspct.on,
+html body .mz104-wssheet .mz104-wschip.mz104-wspct.on {
+  background: linear-gradient(180deg, #B9FFDD, #34E596) !important;
+  color: #04231A !important;
+  border-color: rgba(220, 255, 238, .85) !important;
+  box-shadow: 0 0 0 2px rgba(140, 251, 198, .55), 0 6px 16px -6px rgba(52, 229, 150, .75) !important;
+  transform: translateY(-1px);
+}
+html[data-brand="lavender"] body .mz104-wssheet .mz104-wspct.on,
+html[data-brand="lavender"] body .mz104-wssheet .mz104-wschip.mz104-wspct.on {
+  background: linear-gradient(180deg, #F3EAFF, #B79BFF) !important;
+  color: #190B30 !important;
+  border-color: rgba(238, 228, 255, .9) !important;
+  box-shadow: 0 0 0 2px rgba(196, 168, 255, .55), 0 6px 16px -6px rgba(139, 92, 246, .75) !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .mz104-wssheet .mz104-wspct.on {
+  color: #04231A !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body .mz104-wssheet .mz104-wspct.on { color: #190B30 !important; }
+
+/* (4) حشو أخف + شريط سفلي ثابت لزر الحفظ */
+html body .mz104-ws { gap: 9px !important; }
+html body .mz104-ws-head { gap: 9px !important; }
+html body .mz104-ws-htx h3 { font-size: 16.5px !important; }
+html body .mz104-ws-ic { width: 38px !important; height: 38px !important; border-radius: 13px !important; }
+html body .mz104-ws-ic svg { width: 20px; height: 20px; }
+html body .mz104-ws-price { padding: 8px 10px !important; border-radius: 16px !important; }
+html body .mz104-ws-price-tx b { font-size: 22px !important; }
+html body .mz104-ws-list { gap: 6px !important; }
+html body .mz104-wsrow { padding: 8px 10px !important; border-radius: 16px !important; gap: 9px !important; }
+html body .mz104-wsic { width: 30px !important; height: 30px !important; border-radius: 10px !important; }
+html body .mz104-wsrow-tx b { font-size: 13.5px !important; }
+html body .mz104-wsrow-tx small { font-size: 11px !important; }
+html body .mz104-wsfreq { padding: 8px 10px 9px !important; border-radius: 16px !important; }
+html body .mz104-wschip { padding: 6px 11px !important; font-size: 12px !important; }
+html body .mz104-wsinput { height: 42px !important; font-size: 16px !important; }
+html body .mz104-wsrange { height: 24px !important; }
+html body .mz104-wsnote { font-size: 10.5px !important; }
+html body .mz104-wshint { font-size: 11px !important; }
+html body #sheet.mz104-wssheet,
+html body .sheet.mz104-wssheet { padding-top: 12px !important; padding-bottom: calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 6px) !important; }
+
+html body .mz104-wsfoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: 2px -14px -6px;
+  padding: 9px 14px calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 10px);
+  background: linear-gradient(180deg, rgba(10, 26, 22, 0) 0%, rgba(10, 26, 22, .93) 22%, rgba(10, 26, 22, .985) 58%, rgba(10, 26, 22, .995) 100%);
+  border-radius: 18px 18px 0 0;
+}
+html[data-brand="lavender"] body .mz104-wsfoot {
+  background: linear-gradient(180deg, rgba(17, 12, 32, 0) 0%, rgba(17, 12, 32, .93) 22%, rgba(17, 12, 32, .985) 58%, rgba(17, 12, 32, .995) 100%);
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .mz104-wsfoot {
+  background: linear-gradient(180deg, rgba(244, 251, 247, 0) 0%, rgba(244, 251, 247, .94) 22%, rgba(244, 251, 247, .99) 58%, #F4FBF7 100%);
+}
+html[data-mzlight="1"][data-brand="lavender"] body .mz104-wsfoot {
+  background: linear-gradient(180deg, rgba(248, 244, 255, 0) 0%, rgba(248, 244, 255, .94) 22%, rgba(248, 244, 255, .99) 58%, #F8F4FF 100%);
+}
+html body .mz104-wsfoot .mz104-save { margin-top: 0 !important; height: 48px !important; border-radius: 16px !important; font-size: 15px !important; }
+html body .mz104-wsfoot .mz104-ws-remove { padding: 6px !important; }
+
+/* (5) شارة المتجر + شعاره في بطاقة «السعر الحالي» (#26086) */
+html body .mz104-ws .mz104-ws-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 3px;
+  padding: 3px 10px 3px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--w-ink) !important;
+}
+html body .mz104-ws .mz104-ws-store:empty { display: none; }
+html body .mz104-ws .mz104-ws-store b { font-size: 15px !important; font-weight: 800 !important; line-height: 1.2 !important; color: inherit !important; }
+html body .mz104-ws-slogo {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  object-fit: contain;
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .28);
+}
+html[data-brand="lavender"] body .mz104-ws .mz104-ws-store {
+  background: rgba(190, 165, 255, .13);
+  border-color: rgba(214, 194, 255, .26);
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .mz104-ws .mz104-ws-store {
+  background: rgba(10, 60, 40, .06);
+  border-color: rgba(10, 60, 40, .14);
+  box-shadow: inset 0 1px 0 #fff;
+}
+html[data-mzlight="1"][data-brand="lavender"] body .mz104-ws .mz104-ws-store {
+  background: rgba(109, 63, 224, .07);
+  border-color: rgba(109, 63, 224, .18);
+}

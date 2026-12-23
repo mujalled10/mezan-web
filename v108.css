@@ -1,0 +1,208 @@
+/* ===========================================================================
+   ميزان v108 — 2.12.19-exact-port
+   ---------------------------------------------------------------------------
+   طبقة فوق v107 (تُلحق بها في mezan-unified.css بعد v107.css):
+     1) الكبسولة المغلقة للجزيرة: تخطيط «جناحين» يمين ويسار فتحة الكاميرا،
+        بمنطقة أمان فارغة في المنتصف (--mz-isl-gap، افتراضياً 44px) فلا يدخل
+        أي حرف أو نقطة فوق الفتحة أبداً:
+          • الجناح الأيمن: نقطة الحالة + «مراقَب · اسم المنتج» مختصراً باختصار
+            واضح (قصّ بثلاث نقاط داخل الجناح).
+          • الجناح الأيسر: السعر بلون زمردي واضح (#34D399 ليلاً / #059669
+            نهاراً داخل كبسولة خفيفة) + «+1» إن وُجد، في كبسولة خفيفة أنيقة.
+        والكبسولة أوسع قليلاً (حتى 338px) فتظهر الكلمات والسعر بلا قصّ قبيح.
+     2) سحب صفوف «منتجاتي» للحذف (mz107-sw):
+          • الخلفية الحمراء مخفية تماماً (opacity:0; visibility:hidden) ولا
+            تظهر إلا أثناء السحب الفعلي (.x) — فلا مستطيل أحمر متبقٍ في أي حال.
+          • الغلاف يُفكّ عند الإلغاء ولا يبقى في القائمة.
+          • منع تحديد النص/قائمة Android أثناء السحب (user-select:none).
+     3) تقوية وضوح أرقام الكبسولة (إلغاء قصّ التدرّج القديم الذي جعل السعر
+        باهتاً) لكل الأوضاع (watch/cart/idle/catalog).
+   =========================================================================== */
+
+/* ===========================================================================
+   1) الكبسولة المغلقة — جناحان حول فتحة الكاميرا
+   =========================================================================== */
+html body #mz2130island {
+  --mz31-capw: min(340px, 86vw);
+}
+
+/* المِنطقة الوسطى الآمنة: عرض العمود الأوسط = ثغرة الفتحة + مسافة الانزياح
+   (dx) لكل جهة، فبعد انزياح الجناحين يبقى في المنتصف فارغٌ بعرض الفتحة تماماً */
+html body #mz2130island[data-open="0"] .mz31-head {
+  grid-template-columns: 1fr calc(var(--mz-isl-gap, 44px) + 2 * var(--mz31-dx, 42px)) 1fr !important;
+  column-gap: 0 !important;
+  padding: 0 14px !important;
+}
+html body #mz2130island[data-open="0"] .mz31-head .mz31-side {
+  overflow: hidden !important;
+  min-width: 0 !important;
+  gap: 5px !important;
+  max-width: 100% !important;
+}
+/* الجناح الأيمن (الأول في RTL): يبدأ من الحافة اليمنى ولا يتجاوز منطقة الأمان */
+html body #mz2130island[data-open="0"] .mz31-head > .mz31-side:first-of-type {
+  justify-content: flex-start !important;
+}
+/* الجناح الأيسر: السعر في أقصى اليسار ملتصقاً بالحافة.
+   (كانت قاعدة v103 تستعمل nth-of-type(2) فتصيب .mz31-gap لا الجناح الثاني،
+   فيبقى الجناح الأيسر غير منزاح ويدخل 9px إلى منطقة الفتحة — أُصححت هنا) */
+html body #mz2130island[data-open="0"] .mz31-head > .mz31-side:nth-of-type(2),
+html body #mz2130island[data-open="0"] .mz31-head > .mz31-gap + .mz31-side {
+  justify-content: flex-end !important;
+  transform: translate3d(var(--mz31-dx, 42px), 0, 0) !important;
+}
+/* العنوان: يقصّ بثلاث نقاط داخل الجناح (لا يتعدّى حدوده أبداً) */
+html body #mz2130island[data-open="0"] .mz31-tx {
+  max-width: 100% !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font: 700 12.5px/1 var(--font-text, system-ui), sans-serif !important;
+  letter-spacing: 0 !important;
+}
+html[data-brand="lavender"] body #mz2130island[data-open="0"] .mz31-tx { color: #F6F1FF !important; }
+html body #mz2130island[data-open="0"] .mz31-dot { margin: 0 1px; }
+
+/* ---- السعر: كبسولة زمردية خفيفة واضحة اللون (لا تدرّج نصّي باهت) ---- */
+html body #mz2130island .mz31-meta {
+  display: inline-block !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(52, 211, 153, .55) !important;
+  background: linear-gradient(180deg, rgba(52, 211, 153, .22) 0%, rgba(16, 185, 129, .10) 100%) !important;
+  box-shadow:
+    0 0 14px -6px rgba(52, 211, 163, .75),
+    inset 0 1px 0 rgba(255, 255, 255, .14) !important;
+  -webkit-background-clip: padding-box !important;
+  background-clip: padding-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: #EAFFF4 !important;
+  font: 800 12.5px/1 var(--font-text, system-ui), sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  box-sizing: border-box !important;
+  vertical-align: middle;
+}
+html body #mz2130island[data-open="0"] .mz31-side > .mz31-meta { flex: 0 1 auto !important; }
+/* السعر: زمردي مشرق ليلاً */
+html body #mz2130island .mz31-meta .mz-num.em {
+  color: #34D399 !important;
+  -webkit-text-fill-color: #34D399 !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 10px rgba(52, 211, 153, .35) !important;
+}
+html body #mz2130island .mz31-meta .mz-cur {
+  color: #6EE7B7 !important;
+  -webkit-text-fill-color: #6EE7B7 !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  margin-inline-start: 2px;
+}
+html body #mz2130island .mz31-meta .mz-num.violet {
+  color: #C4B5FD !important;
+  -webkit-text-fill-color: #C4B5FD !important;
+  font-size: 11.5px !important;
+  margin-inline-start: 4px;
+}
+html body #mz2130island .mz31-meta .mz-num.gold {
+  color: #FFD98A !important;
+  -webkit-text-fill-color: #FFD98A !important;
+  font-size: 11.5px !important;
+  margin-inline-start: 4px;
+}
+html body #mz2130island .mz31-meta .mz-num.sky {
+  color: #8FE6FF !important;
+  -webkit-text-fill-color: #8FE6FF !important;
+  font-size: 13.5px !important;
+}
+html body #mz2130island .mz31-meta .mz-u {
+  color: #EAFFF4 !important;
+  -webkit-text-fill-color: #EAFFF4 !important;
+  font-size: 10.5px !important;
+  opacity: .85 !important;
+}
+/* اللافندر الليلي: يبقى السعر زمردياً مشرقاً (تمييز واضح عن البنفسجي) */
+html[data-brand="lavender"] body #mz2130island .mz31-meta .mz-num.em {
+  color: #34D399 !important;
+  -webkit-text-fill-color: #34D399 !important;
+}
+
+/* النهاري: كبسولة فاتحة عالية التباين والسعر #059669 */
+html[data-mzlight="1"] body #mz2130island .mz31-meta {
+  background: linear-gradient(180deg, rgba(236, 253, 245, .97) 0%, rgba(209, 250, 229, .93) 100%) !important;
+  border-color: rgba(5, 150, 105, .50) !important;
+  box-shadow:
+    0 0 12px -6px rgba(5, 150, 105, .55),
+    inset 0 1px 0 rgba(255, 255, 255, .7) !important;
+  color: #064E3B !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-mzlight="1"] body #mz2130island .mz31-meta .mz-num.em,
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island .mz31-meta .mz-num.em {
+  color: #059669 !important;
+  -webkit-text-fill-color: #059669 !important;
+  text-shadow: none !important;
+}
+html[data-mzlight="1"] body #mz2130island .mz31-meta .mz-cur,
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island .mz31-meta .mz-cur {
+  color: #047857 !important;
+  -webkit-text-fill-color: #047857 !important;
+}
+html[data-mzlight="1"] body #mz2130island .mz31-meta .mz-num.violet { color: #6D28D9 !important; -webkit-text-fill-color: #6D28D9 !important; }
+html[data-mzlight="1"] body #mz2130island .mz31-meta .mz-num.gold { color: #B45309 !important; -webkit-text-fill-color: #B45309 !important; }
+html[data-mzlight="1"] body #mz2130island .mz31-meta .mz-num.sky { color: #0369A1 !important; -webkit-text-fill-color: #0369A1 !important; }
+html[data-mzlight="1"] body #mz2130island .mz31-meta .mz-u { color: #064E3B !important; -webkit-text-fill-color: #064E3B !important; }
+
+/* ===========================================================================
+   2) سحب صفوف «منتجاتي» للحذف — الخلفية الحمراء لا تظهر إلا أثناء السحب
+   =========================================================================== */
+html body #mz2130island .mz107-sw {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  line-height: 0 !important;
+}
+html body #mz2130island .mz107-sw .mz31-pr {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+html body #mz2130island .mz107-sw .mz107-del {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  padding: 0 14px !important;
+  gap: 7px !important;
+  transition: opacity 120ms ease, visibility 0s linear 120ms !important;
+}
+html body #mz2130island .mz107-sw.x .mz107-del {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: opacity 100ms ease, visibility 0s !important;
+}
+html body #mz2130island .mz107-sw.gone .mz107-del { opacity: 1 !important; visibility: visible !important; }
+html body #mz2130island .mz107-sw .mz107-del b { font-size: 12px !important; }
+html body #mz2130island .mz107-sw .mz31-pr {
+  z-index: 2 !important;
+}
+html body #mz2130island .mz107-sw.drag .mz31-pr { transition: none !important; }
+html body #mz2130island .mz107-sw.gone .mz31-pr { transition: transform 170ms cubic-bezier(.4, 0, 1, 1) !important; }
+html body #mz2130island .mz107-sw.collapse .mz31-pr { opacity: .92; }
+
+/* ===========================================================================
+   3) تقليل الحركة
+   =========================================================================== */
+html.mz-reduce body #mz2130island .mz107-sw,
+html.mz-reduce body #mz2130island .mz107-sw .mz31-pr,
+html.mz-reduce body #mz2130island .mz107-sw .mz107-del { transition-duration: 1ms !important; }

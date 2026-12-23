@@ -1,0 +1,54 @@
+/* ===========================================================================
+   ميزان v112 — 2.12.23-exact-port
+   ---------------------------------------------------------------------------
+   طبقة فوق v111 (تُلحق في mezan-unified.css بعد v111.css):
+     1) وضوح كبسولة الشريط السفلي .mz111-pill: خلفية زجاجية أكثف قليلاً
+        (rgba(18,14,34,.70) ليلاً وrgba(255,255,255,.80) نهاراً) مع
+        backdrop-filter: blur(24px) saturate(180%) — فلا تتداخل نصوص الصفحة
+        الخلفية مع أسماء الأيقونات داخل الكبسولة، مع بقاء لمعة الانكسار.
+     2) الفقاعة .mz111-bubble: عرضها عبر المتغيّر --mz111-bw (يكتبه mz-2133
+        في drawBubble) لأن قاعدة v109 `width: 46px !important` كانت تتقدّم
+        على style.width فيبقى العرض 46px بلا تمدّد أثناء السحب.
+     3) أمان إخفاء طبقة الأوراق: #sheetbg[hidden] لا يُرسم أبداً.
+   =========================================================================== */
+
+/* 1) الكبسولة الزجاجية — وضوح أعلى */
+html body #nav#nav.navin .mz111-pill,
+html body #nav#nav.navin.navin .mz111-pill {
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03)),
+    linear-gradient(180deg, rgba(18,14,34,.70), rgba(18,14,34,.70)) !important;
+}
+html[data-brand="lavender"] body #nav#nav.navin .mz111-pill,
+html[data-brand="lavender"] body #nav#nav.navin.navin .mz111-pill {
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03)),
+    linear-gradient(180deg, rgba(18,14,34,.70), rgba(18,14,34,.70)) !important;
+  border-color: rgba(255,255,255,.22) !important;
+}
+html[data-mzlight="1"] body #nav#nav.navin .mz111-pill,
+html[data-mzlight="1"] body #nav#nav.navin.navin .mz111-pill {
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.46), rgba(255,255,255,.30)),
+    linear-gradient(180deg, rgba(255,255,255,.80), rgba(255,255,255,.80)) !important;
+  border-color: rgba(255,255,255,.82) !important;
+}
+
+/* 2) عرض الفقاعة من المتغيّر (يتجاوز width: 46px !important من v109) */
+html body #nav#nav.navin .mz111-bubble,
+html body #nav#nav.navin.navin .mz111-bubble.mzNavInd {
+  width: var(--mz111-bw, 50px) !important;
+}
+
+/* 3) لا يُرسم أي أثر لطبقة الأوراق وهي مخفية */
+#sheetbg[hidden],
+#sheetbg[hidden] #sheet {
+  display: none !important;
+  visibility: hidden !important;
+}

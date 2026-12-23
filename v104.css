@@ -1,0 +1,855 @@
+/* ===========================================================================
+   ميزان v104 — 2.12.15-exact-port
+   ---------------------------------------------------------------------------
+   طبقة فوق v103: إعادة بناء الشريط السفلي (كبسولة عائمة موحّدة + مؤشّر Spring
+   مستمر)، إلغاء حركات الصفحات القديمة لصالح محرّك v104 (Cross-slide + Ghost)،
+   حركات الدرج/الأوراق/الضغط الجديدة، وتصميم ورقة «ذكّرني عند انخفاض السعر».
+   بلا Blur ثقيل، بلا أزرق، وكل الحركات transform/opacity.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------- 0) توكنز v104 */
+:root {
+  --mz104-spring: cubic-bezier(.2, 1, .36, 1);
+  --mz104-pop: cubic-bezier(.2, 1.08, .3, 1);
+  --mz104-ink: #ECFBF3;
+  --mz104-muted: rgba(226, 248, 238, .58);
+  --mz104-acc: #8CFBC6;
+  --mz104-acc-2: #34E596;
+  --mz104-line: rgba(120, 255, 190, .18);
+  --mz104-card: rgba(255, 255, 255, .055);
+  --mz104-card-b: rgba(255, 255, 255, .09);
+}
+
+/* إلغاء حركات الصفحات القديمة (CSS) — المحرّك الجديد يديرها عبر WAAPI */
+html body #view.pg,
+html body #view.pg[data-nav],
+html body #view.pg[data-nav="push"],
+html body #view.pg[data-nav="pop"],
+html body #view.pg[data-nav="tab"],
+html body #view.pg[data-nav="none"],
+html body #view.mz-enter,
+html body #view.mz-swap,
+html body #view.mz-shared.pg,
+html body #view.pull,
+html body #view.mz-pull {
+  animation: none !important;
+}
+html body #view.pg > *,
+html body #view.pg > *:nth-child(n),
+html body #view.mz282-enter .keycard,
+html body #view.mz282-enter .progate,
+html body #view.mz-swap > * {
+  animation: none !important;
+}
+html body #view.mz104-anim { will-change: transform; }
+html body #view { position: relative; z-index: 2; }
+
+/* طبقة «الصفحة الخارجة» (Ghost) — لقطة DOM خفيفة تتحرك تحت الصفحة الجديدة */
+html body #app > .mz104-ghost {
+  position: fixed;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  contain: strict;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+html body #app > .mz104-ghost *,
+html body #app > .mz104-ghost *::before,
+html body #app > .mz104-ghost *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ===========================================================================
+   1) الشريط السفلي — Floating Capsule Navigation (مطابق للمرجع)
+   كبسولة واحدة طويلة بزجاج داكن + تدرّج زمردي خفيف + حد رفيع + ظل ناعم،
+   6 أيقونات بمقاس موحّد تماماً (بما فيها المسح)، ومؤشّر واحد ينزلق بـSpring.
+   =========================================================================== */
+html body #app > nav.nav,
+html body .nav {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 14px) !important;
+  transform: translate3d(-50%, 0, 0) !important;
+  width: min(calc(100vw - 32px), 372px) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 60 !important;
+  pointer-events: none !important;
+  opacity: 1;
+  transition: transform 320ms var(--mz104-spring), opacity 220ms ease, visibility 0s linear 0s !important;
+}
+html body #app > nav.nav::before,
+html body #app > nav.nav::after,
+html body .nav::before,
+html body .nav::after { display: none !important; content: none !important; animation: none !important; }
+
+/* الكبسولة نفسها */
+html body #nav.navin,
+html body #nav.navin.navin {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  height: 64px !important;
+  min-height: 64px !important;
+  max-height: 64px !important;
+  padding: 6px 8px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  gap: 0 !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(180deg, rgba(140, 255, 205, .13) 0%, rgba(140, 255, 205, 0) 28%) no-repeat,
+    radial-gradient(120% 150% at 50% 122%, rgba(40, 205, 132, .17), rgba(40, 205, 132, 0) 62%) no-repeat,
+    linear-gradient(165deg, rgba(18, 58, 42, .80) 0%, rgba(8, 26, 20, .90) 48%, rgba(4, 14, 11, .95) 100%) !important;
+  background-color: rgba(6, 20, 15, .88) !important;
+  border: 1px solid rgba(140, 255, 205, .20) !important;
+  box-shadow:
+    0 14px 26px -18px rgba(0, 0, 0, .80),
+    0 2px 7px rgba(0, 0, 0, .26),
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    inset 0 -14px 22px -20px rgba(53, 242, 154, .30) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  direction: rtl !important;
+  transition: none !important;
+  will-change: auto;
+}
+html body #nav.navin::before,
+html body #nav.navin::after { display: none !important; content: none !important; animation: none !important; }
+
+/* اللافندر */
+html[data-brand="lavender"]:not([data-mzlight="1"]) body #nav.navin {
+  background:
+    linear-gradient(180deg, rgba(214, 194, 255, .13) 0%, rgba(214, 194, 255, 0) 28%) no-repeat,
+    radial-gradient(120% 150% at 50% 122%, rgba(140, 100, 250, .17), rgba(140, 100, 250, 0) 62%) no-repeat,
+    linear-gradient(165deg, rgba(58, 42, 102, .80) 0%, rgba(20, 14, 36, .90) 48%, rgba(8, 6, 18, .95) 100%) !important;
+  background-color: rgba(16, 12, 30, .88) !important;
+  border-color: rgba(214, 194, 255, .22) !important;
+  box-shadow:
+    0 14px 26px -18px rgba(0, 0, 0, .80),
+    0 2px 7px rgba(0, 0, 0, .26),
+    inset 0 1px 0 rgba(255, 255, 255, .15),
+    inset 0 -14px 22px -20px rgba(176, 148, 255, .30) !important;
+}
+/* الوضع النهاري: نبقى زجاجاً داكناً فوق الخلفية الفاتحة (نفس هوية الجزيرة) */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav.navin {
+  background:
+    linear-gradient(180deg, rgba(140, 255, 205, .12) 0%, rgba(140, 255, 205, 0) 28%) no-repeat,
+    radial-gradient(120% 150% at 50% 122%, rgba(40, 205, 132, .15), rgba(40, 205, 132, 0) 62%) no-repeat,
+    linear-gradient(165deg, rgba(16, 54, 39, .86) 0%, rgba(7, 25, 19, .93) 48%, rgba(4, 14, 11, .96) 100%) !important;
+  background-color: rgba(6, 22, 16, .92) !important;
+  border-color: rgba(140, 255, 205, .22) !important;
+  box-shadow:
+    0 14px 26px -18px rgba(4, 30, 20, .50),
+    0 2px 7px rgba(0, 0, 0, .20),
+    inset 0 1px 0 rgba(255, 255, 255, .15),
+    inset 0 -14px 22px -20px rgba(53, 242, 154, .28) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav.navin {
+  background:
+    linear-gradient(180deg, rgba(214, 194, 255, .12) 0%, rgba(214, 194, 255, 0) 28%) no-repeat,
+    radial-gradient(120% 150% at 50% 122%, rgba(140, 100, 250, .15), rgba(140, 100, 250, 0) 62%) no-repeat,
+    linear-gradient(165deg, rgba(54, 42, 92, .86) 0%, rgba(19, 13, 34, .93) 48%, rgba(8, 6, 18, .96) 100%) !important;
+  background-color: rgba(16, 12, 30, .92) !important;
+  border-color: rgba(214, 194, 255, .24) !important;
+}
+
+/* إخفاء الشريط في دردشة العائلة — بلا قفز */
+html.mz2120-chat-open body #app > nav.nav,
+html.mz2120-chat-open body .nav {
+  display: block !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate3d(-50%, 26px, 0) !important;
+  transition: opacity 220ms ease, transform 260ms var(--mz104-spring), visibility 0s linear 260ms !important;
+}
+
+/* لوحة المفاتيح: ينسحب الشريط بهدوء بدل أن يقفز فوق الكيبورد */
+html.mz104-kb body #app > nav.nav,
+html.mz104-kb body .nav {
+  transform: translate3d(-50%, 120%, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: transform 200ms ease, opacity 160ms ease !important;
+}
+html.mz104-kb body #app > nav.nav * { pointer-events: none !important; }
+
+/* المؤشّر النشط: كبسولة زجاجية صغيرة تنزلق بـ Spring (JS يكتب transform) */
+html body #nav.navin .mzNavInd {
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  width: 46px;
+  height: 42px;
+  margin: 0 !important;
+  box-sizing: border-box;
+  border-radius: 15px;
+  background:
+    linear-gradient(180deg, rgba(190, 255, 226, .20) 0%, rgba(110, 240, 180, .07) 100%);
+  border: 1px solid rgba(160, 255, 215, .26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .24),
+    0 4px 12px -6px rgba(0, 0, 0, .55),
+    0 0 14px -7px rgba(64, 240, 160, .55);
+  transform: translate3d(0px, -50%, 0);
+  transition: opacity 180ms ease !important;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 1;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+html body #nav.navin .mzNavInd.mz-off { opacity: 0 !important; }
+html[data-brand="lavender"] body #nav.navin .mzNavInd {
+  background: linear-gradient(180deg, rgba(214, 194, 255, .20) 0%, rgba(150, 116, 250, .07) 100%);
+  border-color: rgba(220, 202, 255, .28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .24),
+    0 4px 12px -6px rgba(0, 0, 0, .55),
+    0 0 14px -7px rgba(176, 148, 255, .55);
+}
+
+/* ---- التبويبات: 6 خانات متساوية، أيقونات موحّدة (بما فيها المسح) ---- */
+html body #nav a.ni,
+html body #nav a.sc {
+  position: relative !important;
+  z-index: 2 !important;
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 52px !important;
+  max-height: 52px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  color: rgba(226, 248, 238, .62) !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent;
+  overflow: visible !important;
+  transform: none !important;
+  filter: none !important;
+  transition: color 190ms ease !important;
+}
+/* التسميات للقارئ فقط (بلا ظهور بصري) */
+html body #nav a.ni > span,
+html body #nav a.sc > span,
+html body #nav a.ni > span:not(.cb),
+html body #nav a.sc > span:not(.cb) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  display: block !important;
+  opacity: 0 !important;
+}
+/* صندوق الأيقونة: موحّد تماماً للتبويبات والمسح */
+html body #nav a.ni > .pl,
+html body #nav a.ni .pl,
+html body #nav a.sc > .cb,
+html body #nav a.sc .cb {
+  position: relative !important;
+  width: 42px !important;
+  height: 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 13px !important;
+  background: none !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  transform: none !important;
+  scale: 1;
+  transition: scale 240ms var(--mz104-spring), color 190ms ease !important;
+  will-change: scale;
+}
+html body #nav a.ni > .pl svg,
+html body #nav a.sc > .cb svg {
+  width: 22px !important;
+  height: 22px !important;
+  stroke-width: 1.75 !important;
+  color: inherit !important;
+  stroke: currentColor !important;
+  -webkit-text-fill-color: currentColor !important;
+  opacity: 1;
+  filter: none !important;
+  transition: filter 190ms ease, opacity 190ms ease !important;
+}
+
+/* النشط (لون + توهج خفيف فقط — بلا تكبير أو قفز) */
+html body #nav a.ni.on,
+html body #nav a.ni.active,
+html body #nav a.ni[aria-current="page"],
+html body #nav a.sc.on,
+html body #nav a.sc.active {
+  color: #8CFBC6 !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+html body #nav a.ni.on > .pl,
+html body #nav a.ni.active > .pl,
+html body #nav a.sc.on > .cb {
+  scale: 1 !important;
+  transform: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: #8CFBC6 !important;
+}
+html body #nav a.ni.on .pl svg,
+html body #nav a.ni.active .pl svg,
+html body #nav a.sc.on .cb svg {
+  color: #8CFBC6 !important;
+  stroke: #8CFBC6 !important;
+  -webkit-text-fill-color: #8CFBC6 !important;
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(74, 255, 165, .42)) !important;
+}
+
+/* اللافندر (كل الأوضاع) */
+html[data-brand="lavender"] body #nav a.ni,
+html[data-brand="lavender"] body #nav a.sc { color: rgba(242, 236, 255, .54) !important; }
+html[data-brand="lavender"] body #nav a.ni.on,
+html[data-brand="lavender"] body #nav a.ni.active,
+html[data-brand="lavender"] body #nav a.sc.on,
+html[data-brand="lavender"] body #nav a.sc.active { color: #DCC8FF !important; background: none !important; }
+html[data-brand="lavender"] body #nav a.ni.on .pl svg,
+html[data-brand="lavender"] body #nav a.ni.active .pl svg,
+html[data-brand="lavender"] body #nav a.sc.on .cb svg {
+  color: #DCC8FF !important; stroke: #DCC8FF !important; -webkit-text-fill-color: #DCC8FF !important;
+  filter: drop-shadow(0 0 5px rgba(196, 168, 255, .45)) !important;
+}
+
+/* الوضع النهاري: نفس منطق الزجاج الداكن */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.sc {
+  color: rgba(226, 248, 238, .58) !important; background: none !important; box-shadow: none !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni.on,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.sc.on { color: #8CFBC6 !important; background: none !important; box-shadow: none !important; }
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.ni.on .pl svg,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.sc.on .cb svg {
+  color: #8CFBC6 !important; stroke: #8CFBC6 !important; -webkit-text-fill-color: #8CFBC6 !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni,
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.sc { color: rgba(242, 236, 255, .58) !important; background: none !important; box-shadow: none !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni.on,
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.sc.on { color: #DCC8FF !important; background: none !important; box-shadow: none !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni.on .pl svg,
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.sc.on .cb svg {
+  color: #DCC8FF !important; stroke: #DCC8FF !important; -webkit-text-fill-color: #DCC8FF !important;
+}
+
+/* ضغطة: انكماش سريع فوري (scale مستقلة عن transform) + ارتداد نابض */
+html body #nav a.ni.mz104-press > .pl,
+html body #nav a.sc.mz104-press > .cb {
+  scale: .82 !important;
+  transition-duration: 90ms !important;
+}
+@keyframes mz104Bump {
+  0% { scale: 1; }
+  38% { scale: 1.18; }
+  100% { scale: 1; }
+}
+html body #nav a.ni.mz104-bump > .pl,
+html body #nav a.sc.mz104-bump > .cb {
+  animation: mz104Bump 440ms var(--mz104-spring) 1 both !important;
+}
+html.mz-idle body #nav a.ni.mz104-bump > .pl,
+html.mz-idle body #nav a.sc.mz104-bump > .cb { animation-play-state: paused !important; }
+
+
+/* إلغاء حلقة النبض القديمة حول زر المسح (.cb::after) — كانت أرخص حركة لانهائية */
+html body #nav a.sc .cb::after,
+html body #nav a.sc .cb::before,
+html body nav.nav a.sc .cb::after,
+html body nav.nav a.sc .cb::before,
+html[data-brand="lavender"] #nav.navin a.sc .cb::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+  opacity: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #nav a.ni svg,
+html body #nav a.ni > .pl svg,
+html body #nav a.ni.on svg,
+html body #nav a.ni.on > .pl svg,
+html body #nav a.ni.on .pl svg,
+html body #nav a.ni.active > .pl svg,
+html body #nav a.ni[aria-current="page"] > .pl svg,
+html body #nav a.sc svg,
+html body #nav a.sc > .cb svg,
+html body #nav a.sc.on svg,
+html body #nav a.sc.on > .cb svg,
+html body #nav a.sc.active svg {
+  width: 22px !important;
+  height: 22px !important;
+  transform: none !important;
+  scale: 1 !important;
+}
+
+/* عناصر الزينة القديمة تبقى مخفية */
+html body #nav .mz7-pill,
+html body #nav .mz7-rim,
+html body #nav .mz7-beam,
+html body #nav .mz7-floor,
+html body #nav .navdrop,
+html body #nav .mz-glass-hl,
+html body #nav .mz2123-pulse,
+html body #nav .tapb,
+html body .nav .mz71-line { display: none !important; opacity: 0 !important; }
+html body #nav a.ni.tapb .pl,
+html body #nav a.ni.tapb span,
+html body #nav a.sc.tapb .cb { animation: none !important; }
+
+/* دخول الشريط مرة واحدة عند أول ظهور (انزلاق لطيف من الأسفل) */
+@keyframes mz104NavIn {
+  from { opacity: 0; transform: translate3d(-50%, 22px, 0) scale(.96); }
+  to   { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+}
+html body #app > nav.nav.mz104-in { animation: mz104NavIn 460ms var(--mz104-pop) 1 both; }
+
+/* ===========================================================================
+   2) الدرج: Parallax للمحتوى أثناء الفتح + ما بقي من حركة يقودها JS
+   =========================================================================== */
+html body #scroll { transition: transform 430ms cubic-bezier(.16, 1, .3, 1), opacity 280ms ease; transform-origin: 50% 50%; will-change: transform; }
+html.mz104-drawer body #scroll { transform: translate3d(-7%, 0, 0) scale(.955); opacity: .58; }
+html.mz104-drawer body .hdr { opacity: .55; transform: translate3d(-4%, 0, 0) scale(.97); }
+html body .hdr { transition: opacity 300ms ease, transform 380ms cubic-bezier(.16, 1, .3, 1); }
+#drawerbg { contain: layout style !important; background: transparent !important; visibility: hidden; pointer-events: none; transition: visibility 0s linear 300ms !important; }
+#drawerbg.show { visibility: visible; pointer-events: auto; transition: visibility 0s linear 0s !important; }
+#drawerbg #drawer { contain: layout style !important; transform: translate3d(102%, 0, 0); transition: none !important; will-change: auto; backface-visibility: hidden !important; opacity: 1 !important; touch-action: pan-y; }
+html[dir="ltr"] #drawerbg #drawer { transform: translate3d(-102%, 0, 0); }
+#drawerbg.show #drawer { transform: translate3d(0, 0, 0); }
+html[dir="ltr"] #drawerbg.show #drawer { transform: translate3d(0, 0, 0); }
+#drawerbg.mz76-anim #drawer { will-change: transform; }
+#drawerbg.mz76-drag #drawer { transition: none !important; }
+#drawerbg::before { opacity: 0; background: #03100B; transition: opacity 280ms cubic-bezier(.22, 1, .36, 1) !important; }
+#drawerbg.show::before { opacity: var(--mz-veil, .58); transition: opacity 320ms cubic-bezier(.22, 1, .36, 1) !important; }
+#drawerbg.mz76-drag::before { transition: none !important; }
+#drawerbg .drawer .draweritem,
+#drawerbg .drawer .dgroup,
+#drawerbg .drawer .dsub,
+#drawerbg .drawer .drawerpro,
+#drawerbg .drawer .dabout,
+#drawerbg .drawer .duser,
+#drawerbg .drawer .drawerhead,
+#drawerbg .drawer h3,
+#drawerbg .drawer .storechip { animation: none !important; }
+#drawerbg .drawer .draweritem,
+#drawerbg .drawer .dgroup,
+#drawerbg .drawer .dsub,
+#drawerbg .drawer .drawerpro,
+#drawerbg .drawer .drawerclose {
+  transition: transform 140ms cubic-bezier(.22, 1, .36, 1), background-color 180ms ease, box-shadow 180ms ease, color 180ms ease !important;
+}
+#drawerbg .drawer .draweritem:active,
+#drawerbg .drawer .dgroup:active,
+#drawerbg .drawer .dsub:active,
+#drawerbg .drawer .drawerpro:active,
+#drawerbg .drawer .drawerclose:active { transform: scale(.985) !important; }
+#drawerbg .drawer .dchev { transition: transform 260ms cubic-bezier(.22, 1, .36, 1) !important; }
+
+/* ===========================================================================
+   3) الأوراق السفلية: نلغي حركات CSS القديمة (JS يقود الدخول/الخروج/السحب)
+   =========================================================================== */
+html body .sheetbg,
+html body #sheetbg { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html body .sheet {
+  animation: none !important;
+  will-change: transform, opacity;
+  touch-action: pan-y;
+}
+html body .sheet.mz { animation: none !important; }
+html body .sheetbg.closing,
+html body #sheetbg.closing,
+html body .sheetbg.closing .sheet,
+html body #sheetbg.closing .sheet,
+html body .sheetbg.fresh,
+html body #sheetbg.fresh { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body .sheet, html body .sheetbg, html body #drawerbg #drawer { animation: none !important; }
+}
+
+/* بطاقة تنبيه v104 (داخل التطبيق) — نفس تصميم بطاقة التنبيه الأصلية */
+html body #mz104Alert {
+  position: fixed;
+  inset-inline: 10px;
+  top: calc(max(var(--safe-top, 0px), 28px) + 8px);
+  z-index: 99990;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+html body #mz104Alert .mz74-notif,
+html body #mz104Alert a,
+html body #mz104Alert button { pointer-events: auto; }
+html body #mz104Alert .mz74-n-x { cursor: pointer; }
+
+/* Toast: دخول منزلق نابض */
+@keyframes mz104ToastIn {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.96); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+html body #toast.in { animation: mz104ToastIn 300ms var(--mz104-pop) both !important; }
+html body #toast.out { animation: none !important; opacity: 0; transition: opacity 160ms ease !important; }
+
+/* حالات النجاح/الخطأ: نبضة خفيفة عند الظهور */
+@keyframes mz104OkIn { 0% { opacity: 0; transform: scale(.94); } 60% { opacity: 1; transform: scale(1.03); } 100% { transform: scale(1); } }
+html body #view .state,
+html body #view .scanmsg.ok,
+html body #view .scanmsg.bad { animation: mz104OkIn 340ms var(--mz104-pop) both !important; }
+
+/* ===========================================================================
+   4) ورقة «ذكّرني عند انخفاض السعر»
+   =========================================================================== */
+html body #sheet.mz104-wssheet,
+html body .sheet.mz104-wssheet {
+  padding: 16px 14px calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 18px) !important;
+  border-radius: 28px 28px 0 0 !important;
+}
+html body .mz104-ws {
+  --w-ink: #ECFBF3;
+  --w-mut: rgba(226, 248, 238, .60);
+  --w-acc: #8CFBC6;
+  --w-acc2: #34E596;
+  --w-line: rgba(120, 255, 190, .18);
+  --w-card: rgba(255, 255, 255, .055);
+  --w-card-b: rgba(255, 255, 255, .09);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  direction: rtl;
+  color: var(--w-ink);
+  font-family: var(--font-text, "Thmanyah Sans", system-ui), sans-serif;
+}
+html body .mz104-ws * { box-sizing: border-box; }
+html body .mz104-ws-head { display: flex; align-items: center; gap: 10px; }
+html body .mz104-ws-ic {
+  flex: none; width: 42px; height: 42px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  color: #052317;
+  background: radial-gradient(circle at 32% 26%, #B9FFDF 0%, #46EBA0 46%, #12A56B 100%);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .8), 0 0 16px -8px rgba(64, 240, 160, .7), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+html body .mz104-ws-htx { flex: 1 1 auto; min-width: 0; }
+html body .mz104-ws-htx h3 { margin: 0 !important; font: 800 18px/1.25 var(--font-head, "Thmanyah Serif Text", "Thmanyah Sans", sans-serif); color: var(--w-ink) !important; }
+html body .mz104-ws-htx small { display: block; margin-top: 2px; font-size: 12px; color: var(--w-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .mz104-ws-x {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--w-card); border: 1px solid var(--w-card-b); color: var(--w-ink);
+  font-size: 15px; cursor: pointer;
+}
+
+/* السعر الحالي */
+html body .mz104-ws-price {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 12px; border-radius: 20px;
+  background: linear-gradient(160deg, rgba(80, 240, 170, .16), rgba(16, 60, 42, .28) 60%, rgba(8, 26, 20, .32));
+  border: 1px solid var(--w-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+html body .mz104-ws-price-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+html body .mz104-ws-price-tx small { font-size: 11.5px; font-weight: 700; color: var(--w-mut); }
+html body .mz104-ws-price-tx b { font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--w-ink); font-variant-numeric: tabular-nums; }
+html body .mz104-ws-price-tx b i { font-style: normal; font-size: 13px; font-weight: 700; color: var(--w-acc); margin-inline-start: 3px; }
+html body .mz104-ws-price-tx span { font-size: 12px; color: var(--w-mut); }
+html body .mz104-ws-refresh {
+  flex: none; width: 42px; height: 42px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--w-card); border: 1px solid var(--w-card-b); color: var(--w-acc); cursor: pointer;
+  transition: transform 160ms ease;
+}
+html body .mz104-ws-refresh:active { transform: scale(.92); }
+
+/* قائمة الخيارات */
+html body .mz104-ws-list { display: flex; flex-direction: column; gap: 8px; }
+html body .mz104-wsrow {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 10px 11px; border-radius: 18px;
+  background: var(--w-card); border: 1px solid var(--w-card-b);
+  color: var(--w-ink); text-align: start; cursor: pointer;
+  font-family: inherit;
+}
+html body .mz104-wsic {
+  flex: none; width: 34px; height: 34px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(52, 229, 150, .16); color: #8CFBC6; border: 1px solid rgba(120, 255, 190, .22);
+  font-size: 17px; font-weight: 800;
+}
+html body .mz104-wsic.tg { background: rgba(120, 220, 255, .10); color: #9FE8D2; }
+html body .mz104-wsic.sg { background: rgba(255, 190, 90, .12); color: #FFD58F; }
+html body .mz104-wsrow-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+html body .mz104-wsrow-tx b { font-size: 14px; font-weight: 800; color: var(--w-ink); }
+html body .mz104-wsrow-tx small { font-size: 11.5px; color: var(--w-mut); }
+
+/* المفتاح */
+html body .mz104-wssw {
+  flex: none; width: 46px; height: 28px; border-radius: 999px;
+  position: relative; background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .12);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+html body .mz104-wssw i {
+  position: absolute; top: 2px; left: 22px; width: 22px; height: 22px; border-radius: 50%;
+  background: #E8F5EE; box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+  transition: transform 240ms cubic-bezier(.3, 1.25, .45, 1), background-color 200ms ease;
+}
+html[dir="ltr"] body .mz104-wssw i { left: 2px; }
+html body .mz104-wssw.on { background: linear-gradient(180deg, #3BE69A, #17A86D) !important; border-color: rgba(160, 255, 215, .45) !important; }
+html body .mz104-wssw.on i { transform: translateX(-18px); background: #FFFFFF !important; }
+html[dir="ltr"] body .mz104-wssw.on i { transform: translateX(18px); }
+
+/* الكتل القابلة للتوسّع */
+html body .mz104-wsblock { display: flex; flex-direction: column; gap: 8px; }
+html body .mz104-wssub {
+  display: flex;
+  flex-direction: column; gap: 10px;
+  padding: 10px 11px 12px; border-radius: 18px;
+  background: rgba(0, 0, 0, .16); border: 1px dashed rgba(120, 255, 190, .16);
+  transition: opacity 220ms ease;
+}
+html body .mz104-wsblock:not(.on) > .mz104-wssub { opacity: .52; }
+html body .mz104-wschips { display: flex; flex-wrap: wrap; gap: 7px; }
+html body .mz104-wschip {
+  padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+  background: var(--w-card); color: var(--w-mut); border: 1px solid var(--w-card-b);
+  cursor: pointer; font-family: inherit; direction: ltr;
+  transition: transform 140ms ease, background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+html body .mz104-wschip:active { transform: scale(.94); }
+html body .mz104-wschip.on {
+  color: #052317; background: linear-gradient(180deg, #9DFFD5, #34E596); border-color: rgba(200, 255, 228, .6);
+  box-shadow: 0 4px 12px -6px rgba(52, 229, 150, .6);
+}
+html body .mz104-wsfield { display: flex; flex-direction: column; gap: 5px; }
+html body .mz104-wsfield > span { font-size: 11.5px; font-weight: 700; color: var(--w-mut); }
+html body .mz104-wsinput {
+  width: 100%; height: 46px; border-radius: 14px; padding: 0 12px;
+  background: rgba(0, 0, 0, .28); border: 1px solid var(--w-card-b);
+  color: var(--w-ink); font-size: 18px; font-weight: 800;
+  font-family: inherit; direction: ltr; text-align: start; outline: none;
+  font-variant-numeric: tabular-nums;
+}
+html body .mz104-wsinput:focus { border-color: rgba(120, 255, 190, .5); box-shadow: 0 0 0 3px rgba(52, 229, 150, .16); }
+html body .mz104-wshint { font-size: 11.5px; line-height: 1.5; color: var(--w-mut); }
+html body .mz104-wsslider-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--w-mut); font-weight: 700; }
+html body .mz104-wsslider-head b { font-size: 15px; color: var(--w-acc); font-variant-numeric: tabular-nums; }
+html body .mz104-wsrange { width: 100%; direction: ltr; accent-color: #34E596; height: 28px; }
+html body .mz104-wssubrow { background: transparent; border: 0; padding: 4px 0 0; }
+html body .mz104-wsfreq { padding: 10px 11px 11px; border-radius: 18px; background: var(--w-card); border: 1px solid var(--w-card-b); gap: 8px; }
+html body .mz104-wsfreq-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+html body .mz104-wsfreq-head b { font-size: 13.5px; font-weight: 800; }
+html body .mz104-wsfreq-head small { font-size: 11px; color: var(--w-mut); }
+html body .mz104-wsnote { margin: 2px 0 0; font-size: 11px; line-height: 1.55; color: var(--w-mut); }
+html body .mz104-save {
+  margin-top: 4px; height: 52px !important; border-radius: 18px !important;
+  font-size: 16px !important; font-weight: 800 !important;
+  background: linear-gradient(180deg, #9DFFD5 0%, #34E596 46%, #12A56B 100%) !important;
+  color: #04231A !important; border: 1px solid rgba(200, 255, 228, .55) !important;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .8), 0 0 22px -10px rgba(64, 240, 160, .7), inset 0 1px 0 rgba(255, 255, 255, .5) !important;
+}
+html body .mz104-ws-remove {
+  width: 100%; background: none; border: 0; padding: 8px; cursor: pointer;
+  color: #FF9B9B; font-size: 12.5px; font-weight: 700; font-family: inherit;
+}
+
+/* اللافندر */
+html[data-brand="lavender"] body .mz104-ws { --w-acc: #DCC8FF; --w-acc2: #B79BFF; --w-line: rgba(214, 194, 255, .20); }
+html[data-brand="lavender"] body .mz104-ws-ic { background: radial-gradient(circle at 32% 26%, #F3EAFF 0%, #C4A8FF 46%, #7C3AED 100%); color: #190B30; }
+html[data-brand="lavender"] body .mz104-wsic { background: rgba(176, 148, 255, .16); color: #DCC8FF; border-color: rgba(214, 194, 255, .24); }
+html[data-brand="lavender"] body .mz104-wssw.on { background: linear-gradient(180deg, #CDB4FF, #8B5CF6); border-color: rgba(238, 228, 255, .5); }
+html[data-brand="lavender"] body .mz104-wschip.on { background: linear-gradient(180deg, #EDE2FF, #B79BFF); color: #190B30; }
+html[data-brand="lavender"] body .mz104-wsprice,
+html[data-brand="lavender"] body .mz104-ws-price {
+  background: linear-gradient(160deg, rgba(176, 148, 255, .16), rgba(58, 42, 102, .30) 60%, rgba(18, 13, 34, .32));
+}
+html[data-brand="lavender"] body .mz104-save { background: linear-gradient(180deg, #F3EAFF 0%, #C4A8FF 46%, #8B5CF6 100%) !important; color: #190B30 !important; border-color: rgba(238, 228, 255, .55) !important; }
+html[data-brand="lavender"] body .mz104-wsrange { accent-color: #B79BFF; }
+
+/* الوضع النهاري (الورقة بيضاء) */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .mz104-ws,
+html[data-mzlight="1"] body .mz104-ws {
+  --w-ink: #14261E; --w-mut: #5E7A6E; --w-acc: #0F8F5C; --w-acc2: #12A56B;
+  --w-line: rgba(16, 120, 80, .22); --w-card: rgba(10, 60, 40, .05); --w-card-b: rgba(10, 60, 40, .12);
+}
+html[data-mzlight="1"] body .mz104-ws-htx h3 { color: #14261E !important; }
+html[data-mzlight="1"] body .mz104-ws-x { color: #14261E; }
+html[data-mzlight="1"] body .mz104-ws-price { background: linear-gradient(160deg, rgba(52, 229, 150, .16), rgba(220, 247, 235, .62) 60%, #F4FBF7); box-shadow: inset 0 1px 0 #fff; }
+html[data-mzlight="1"] body .mz104-ws-price-tx b { color: #14261E; }
+html[data-mzlight="1"] body .mz104-wsic { background: rgba(18, 165, 107, .12); color: #0F8F5C; border-color: rgba(16, 120, 80, .22); }
+html[data-mzlight="1"] body .mz104-wssw:not(.on) { background: rgba(10, 60, 40, .16); border-color: rgba(10, 60, 40, .14); }
+html[data-mzlight="1"] body .mz104-wssw i { background: #FFFFFF; }
+html[data-mzlight="1"] body .mz104-wssw.on { background: linear-gradient(180deg, #3BE69A, #17A86D) !important; border-color: rgba(16, 140, 90, .5) !important; }
+html[data-mzlight="1"][data-brand="lavender"] body .mz104-wssw.on { background: linear-gradient(180deg, #CDB4FF, #8B5CF6) !important; }
+html[data-mzlight="1"] body .mz104-wssub { background: rgba(10, 60, 40, .04); }
+html[data-mzlight="1"] body .mz104-wsinput { background: #FFFFFF; color: #14261E; border-color: rgba(10, 60, 40, .16); }
+html[data-mzlight="1"] body .mz104-wschip { color: #48685A; background: rgba(10, 60, 40, .05); border-color: rgba(10, 60, 40, .12); }
+html[data-mzlight="1"] body .mz104-wschip.on { color: #04231A; }
+html[data-mzlight="1"] body .mz104-ws-remove { color: #C0392B; }
+html[data-mzlight="1"] body .mz104-save { color: #04231A !important; }
+html[data-mzlight="1"][data-brand="lavender"] body .mz104-ws { --w-ink: #241A3A; --w-mut: #6E6388; --w-acc: #6D3FE0; --w-line: rgba(109, 63, 224, .20); --w-card: rgba(80, 50, 160, .05); --w-card-b: rgba(80, 50, 160, .13); }
+html[data-mzlight="1"][data-brand="lavender"] body .mz104-ws-htx h3 { color: #241A3A !important; }
+html[data-mzlight="1"][data-brand="lavender"] body .mz104-ws-price-tx b { color: #241A3A; }
+
+/* ===========================================================================
+   5) جزيرة v104: مقطع محتوى أدق + استجابة فورية (CSS مكمّل لتعديل mz-2129)
+   =========================================================================== */
+html body #mz2130island .mz31-pgbody > * { will-change: auto; }
+html body #mz2130island[data-open="1"] .mz31-panel { transition: opacity 180ms ease; }
+
+/* تقليل الحركة: لا تحريك للطبقات الجديدة */
+html.mz-reduce body #app > .mz104-ghost { display: none !important; }
+html.mz-reduce body #scroll,
+html.mz-reduce body .hdr { transition: none !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body #app > .mz104-ghost { display: none !important; }
+  html body #scroll, html body .hdr { transition: none !important; }
+  html body #toast.in { animation: none !important; }
+}
+
+/* شارات هدف/تغيّر كبير في «منتجاتي» بالجزيرة */
+html body #mz2130island .mz31-pr-tx small i.bt { background: rgba(255, 205, 110, .14); color: #FFE0A6; border: 1px solid rgba(255, 205, 110, .26); }
+html body #mz2130island .mz31-pr-tx small i.bs2 { background: rgba(120, 200, 255, .12); color: #B7E4FF; border: 1px solid rgba(120, 200, 255, .22); }
+html[data-brand="lavender"] body #mz2130island .mz31-pr-tx small i.bt { background: rgba(214, 194, 255, .16); color: #E6DAFF; border-color: rgba(214, 194, 255, .28); }
+html[data-brand="lavender"] body #mz2130island .mz31-pr-tx small i.bs2 { background: rgba(190, 170, 255, .14); color: #DDD0FF; border-color: rgba(214, 194, 255, .26); }
+
+/* ===========================================================================
+   6) حصانة الثيمات (لافندر/نهاري): لا خلفية للتبويب النشط ولا زر مسح بارز
+   — قواعد الثيمات القديمة في الورقة الأساسية أعلى أسبقية، فهذه تعادلها وتتأخر.
+   =========================================================================== */
+html body #nav .ni.on,
+html body #nav a.ni.on,
+html body #nav a.ni.active,
+html[data-brand="lavender"] body #nav .ni.on,
+html[data-brand="lavender"] body #nav a.ni.on,
+html[data-brand="lavender"]:not([data-mzlight="1"]) body #nav .ni.on,
+html[data-brand="lavender"]:not([data-mzlight="1"]) body #nav a.ni.on,
+html[data-mzlight="1"] body #nav .ni.on,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav .ni.on,
+html[data-mzlight="1"][data-brand="lavender"] body #nav .ni.on,
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.ni.on,
+html body #nav a.sc.on,
+html[data-brand="lavender"] body #nav a.sc.on {
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  filter: none !important;
+  transform: none !important;
+  scale: 1 !important;
+}
+html body #nav .ni.on::after,
+html[data-brand="lavender"] body #nav .ni.on::after,
+html[data-brand="lavender"]:not([data-mzlight="1"]) #nav .ni.on::after,
+html[data-mzlight="1"] body #nav .ni.on::after,
+html[data-mzlight="1"][data-brand="lavender"] #nav .ni.on::after {
+  content: none !important; display: none !important; opacity: 0 !important;
+}
+/* زر المسح: صندوق أيقونة شفاف مثل بقية التبويبات في كل الثيمات */
+html body #nav a.sc .cb,
+html body #nav a.sc > .cb,
+html[data-brand="lavender"] #nav.navin a.sc .cb,
+html[data-brand="lavender"] nav.nav a.sc .cb,
+html[data-brand="lavender"] body #nav a.sc .cb,
+html[data-brand="lavender"]:not([data-mzlight="1"]) #nav a.sc .cb,
+html[data-brand="lavender"]:not([data-mzlight="1"]) body #nav a.sc .cb,
+html[data-mzlight="1"]:not([data-brand="lavender"]) #nav a.sc .cb,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.sc .cb,
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.sc .cb,
+html body #nav a.sc.mz104-press > .cb {
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  color: inherit !important;
+  filter: none !important;
+}
+html body #nav a.sc .cb svg,
+html body #nav a.sc > .cb svg,
+html[data-brand="lavender"] #nav a.sc .cb svg,
+html[data-brand="lavender"]:not([data-mzlight="1"]) #nav a.sc .cb svg,
+html[data-mzlight="1"]:not([data-brand="lavender"]) #nav a.sc .cb svg,
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.sc .cb svg,
+html[data-brand="lavender"] body #nav a.sc .cb svg {
+  color: inherit !important;
+  stroke: currentColor !important;
+  -webkit-text-fill-color: currentColor !important;
+  width: 22px !important;
+  height: 22px !important;
+  stroke-width: 1.75 !important;
+  transform: none !important;
+}
+html[data-brand="lavender"] body #nav a.sc.on .cb svg,
+html[data-brand="lavender"]:not([data-mzlight="1"]) body #nav a.sc.on .cb svg {
+  color: #DCC8FF !important;
+  stroke: #DCC8FF !important;
+  -webkit-text-fill-color: #DCC8FF !important;
+}
+html[data-brand="lavender"] body #nav a.sc.on,
+html[data-brand="lavender"]:not([data-mzlight="1"]) body #nav a.sc.on {
+  color: #DCC8FF !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.sc.on .cb svg {
+  color: #8CFBC6 !important; stroke: #8CFBC6 !important; -webkit-text-fill-color: #8CFBC6 !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav a.sc.on { color: #8CFBC6 !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.sc.on .cb svg {
+  color: #DCC8FF !important; stroke: #DCC8FF !important; -webkit-text-fill-color: #DCC8FF !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav a.sc.on { color: #DCC8FF !important; }
+/* أيقونات التبويبات غير النشطة: نفس اللون في كل الثيمات */
+html[data-brand="lavender"] #nav a.ni:not(.on) svg,
+html[data-brand="lavender"]:not([data-mzlight="1"]) #nav a.ni:not(.on) svg,
+html[data-brand="lavender"]:not([data-mzlight="1"]) #nav .ni:not(.on) svg,
+html[data-mzlight="1"]:not([data-brand="lavender"]) #nav a.ni:not(.on) svg,
+html[data-mzlight="1"][data-brand="lavender"] #nav a.ni:not(.on) svg {
+  color: inherit !important;
+  stroke: currentColor !important;
+  -webkit-text-fill-color: currentColor !important;
+  transform: none !important;
+  filter: none !important;
+  opacity: 1;
+}
+html[data-brand="lavender"] #nav a.ni:not(.on),
+html[data-brand="lavender"]:not([data-mzlight="1"]) #nav a.ni:not(.on),
+html[data-brand="lavender"]:not([data-mzlight="1"]) #nav .ni:not(.on),
+html[data-mzlight="1"]:not([data-brand="lavender"]) #nav a.ni:not(.on),
+html[data-mzlight="1"][data-brand="lavender"] #nav a.ni:not(.on) {
+  background: none !important; box-shadow: none !important; color: rgba(244, 238, 255, .56) !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) #nav a.ni:not(.on) { color: rgba(226, 248, 238, .62) !important; }

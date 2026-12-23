@@ -1,0 +1,675 @@
+/* ===========================================================================
+   ميزان v114 — 2.12.25-exact-port
+   ---------------------------------------------------------------------------
+   طبقة فوق v113 (تُلحق في mezan-unified.css بعد v113.css):
+
+   1) محرّك الحركة الموحّد (MIZAN — ULTIMATE MOTION ENGINE، #27481):
+      • متغيّرات مركزية على :root:
+        --mz-dur-press: 130ms · --mz-dur-icon: 190ms · --mz-dur-ui: 220ms
+        --mz-dur-card: 260ms · --mz-dur-sheet: 300ms · --mz-dur-screen: 240ms
+        --mz-ease-spring: cubic-bezier(.22, 1.2, .36, 1)
+        --mz-ease-out: cubic-bezier(.2, .9, .3, 1)
+      • ضغطة موحّدة scale(.97) خفيفة خلال 130ms بلا تأخير الفعل (JS: mz-2133
+        pressFeedback + توحيد ضغط أيقونات الشريط وزر الكاميرا).
+      • انتقالات الشاشات والأوراق والجزيرة على transform وopacity فقط — بلا
+        تحريك blur/box-shadow لكل إطار، وكل الحركات أحادية ثم تتوقف (والحاكم
+        في الخمول/إخفاء الشاشة يجمّدها).
+
+   2) إزالة «التوهج الأسود» (#27435 — تسجيل 88798):
+      • .hdr::after (ستارة 18px بتدرّج rgba(4,19,15,.94)→شفاف تحت الشريط
+        العلوي) كانت سبب الشريط الأسود تحت الرأس في الرئيسية والأقسام
+        والإعدادات وكل الصفحات ⇒ أُخفيت كلياً ليلاً ونهاراً.
+      • #mz2120NavSkirt (تدرّج أسود معتم أسفل الشاشة خلف الشريط السفلي، وكان
+        يبقى ظاهراً حتى والشريط مخفي أثناء التمرير) ⇒ أُخفي كلياً في كل
+        الثيمات والوضعين.
+
+   3) الجزيرة التفاعلية #mz2130island — فتح/إغلاق فوري على GPU بلا لاق
+      (تسجيل 88799):
+      • أُلغي scale الكبسولة الصغير (--mz31-sx/--mz31-sy ≈ 0.1..0.3) للزجاج
+        واللوحة — كان مع backdrop-filter يُجبر WebView على إعادة رسم قناع
+        التغبيش كل إطار فتظهر إطارات داكنة مشوّهة ~150–250ms.
+      • الصندوق .mz31-shell واللوحة .mz31-panel الآن بالمقاس الكامل دائماً،
+        وتظهر البطاقة بحركة واحدة خفيفة:
+        translate3d(-50%, -8px, 0) scale(.96) → translate3d(-50%, 0, 0) scale(1)
+        + opacity خلال 200ms cubic-bezier(.2,.9,.3,1) (transform/opacity فقط).
+      • الكبسولة المغلقة صارت .mz31-capring نفسه (زجاجها الكامل) — تظهر فوراً
+        عند الإغلاق وتتلاشى سريعاً عند الفتح، فلا يتغيّر حجم الزجاج ولا يُعاد
+        رسم قناع التغبيش أثناء الحركة (وتُعطَّل backdrop-filter للـshell خلال
+        الحركة في الوضع النهاري).
+      • الفتح من mz-2129 بلا أي قراءة تخطيط متزامنة (offsetHeight/clientWidth)
+        — الأبعاد مقيسة مسبقاً واللوحة تحتفظ بتخطيطها وهي مخفية.
+
+   4) الشريط السفلي — زجاج بصري حقيقي متعدد الطبقات (#27438 / مرجع Liquid
+      Glass):
+      • الكبسولة .mz111-pill: زجاج جرافيتي-زمردي داكن (أو نهاري فاتح صافٍ)
+        بـbackdrop-filter: blur(24px) saturate(190%) + خمس طبقات بصرية:
+        جسم زجاجي، لمعة علوية، حافة انكسار علوية مضيئة رقيقة، انعكاس خفيف على
+        الحافة السفلية، ولمعة مائلة ناعمة مدمجة (بلا خطوط بيضاء حادة) + ظل
+        عائم ناعم تحته.
+      • عدسة التبويب النشط .mz111-bubble: عدسة زجاجية بارزة مدمجة بحافة مضيئة
+        منضبطة وإضاءة داخلية ناعمة ولمسة زمردية خفيفة مع انعكاس لافندر هادئ —
+        بلا backdrop-filter عليها (لتبقى الحركة 1:1 على الـGPU أثناء السحب)
+        وبلا الدائرة الخضراء المسطحة.
+      • توحيد الأيقونات الخمس (+ الكاميرا): عائلة واحدة stroke-width 1.8 /
+        caps/joins round، فضية-بيضاء نصف شفافة عند الخمول، بيضاء ساطعة بإضاءة
+        زمردية خفيفة عند التفعيل، ومحاذاة دقيقة للنصوص العربية تحتها.
+   =========================================================================== */
+
+/* ===========================================================================
+   1) محرّك الحركة — متغيّرات مركزية
+   =========================================================================== */
+:root {
+  --mz-dur-press: 130ms;
+  --mz-dur-icon: 190ms;
+  --mz-dur-ui: 220ms;
+  --mz-dur-card: 260ms;
+  --mz-dur-sheet: 300ms;
+  --mz-dur-screen: 240ms;
+  --mz-ease-spring: cubic-bezier(.22, 1.2, .36, 1);
+  --mz-ease-out: cubic-bezier(.2, .9, .3, 1);
+  --mz-ease-in: cubic-bezier(.4, 0, 1, 1);
+  --mz-press-scale: .97;
+}
+
+/* ضغطة موحّدة: .97 خلال 130ms — أُلغي transform القديم (0.985/0.987/0.972)
+   لأن المحرّك الموحّد (mz-2133 pressFeedback) يدير scale نفسه على الـGPU. */
+html body #view .gbtn:active,
+html body #view .hb:active,
+html body #view .hb2 .hb:active,
+html body .cbtn:active,
+html body #view .pc:active,
+html body #view .gcard:active,
+html body #view .scard:active,
+html body #view .sr:active,
+html body #view .setrow:active,
+html body #view .rowlink:active,
+html body #view .mz72-srow:active,
+html body #view .subc:active,
+html body #view .chip:active,
+html body #view .back:active,
+html body #view > .back:active,
+html body #drawerbg .drawer .draweritem:active,
+html body #drawerbg .drawer .dgroup:active,
+html body #drawerbg .drawer .dsub:active,
+html body #drawerbg .drawer .drawerpro:active,
+html body #drawerbg .drawer .drawerclose:active,
+html body #mz2130island .mz31-pr:active,
+html body #mz2130island .mz31-act:active,
+html body #mz2130island .mz31-do:active,
+html body #mz2130island .mz31-pr-go:active,
+html body #mz2130island .mz31-tab:active {
+  transform: none !important;
+}
+/* انتقال الإفلات للعناصر التي لم يحمل js ضغطها (يُكمل scale) */
+html body #view .pc,
+html body #view .gcard,
+html body #view .scard,
+html body #view .sr,
+html body #view .setrow,
+html body #view .rowlink,
+html body #view .chip,
+html body #view .subc,
+html body #view .gbtn,
+html body #view .hb,
+html body .cbtn {
+  transition-property: transform, scale, opacity, color, border-color, background-color !important;
+  transition-duration: var(--mz-dur-press) !important;
+  transition-timing-function: var(--mz-ease-out) !important;
+}
+html.mz-reduce *,
+html.mz-reduce *::before,
+html.mz-reduce *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+}
+
+/* ===========================================================================
+   2) إزالة التوهج/التدرّج الأسود أعلى الصفحة وأسفلها (88798)
+   =========================================================================== */
+/* الستارة السوداء تحت الشريط العلوي (18px تدرّج داكن) — سبب الشريط الأسود
+   أسفل الرأس في الرئيسية والأقسام والإعدادات وكل الصفحات */
+html body .hdr::after,
+html[data-style="liquid"] body .hdr::after,
+html[data-style="classic"] body .hdr::after,
+html[data-brand="lavender"] body .hdr::after,
+html[data-mzlight="1"][data-brand="lavender"] body .hdr::after,
+html[data-brand="lavender"]:not([data-mzlight="1"]) body .hdr::after,
+html[data-brand="lavender"]:not([data-mzlight="1"])[data-style="liquid"] body .hdr::after,
+html[data-mzlight="1"][data-brand="lavender"][data-style="liquid"] body .hdr::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+/* أي تدرّج خلفي للرأس نفسه (غير مُنشأ أصلاً) — يُصفّى للاحتياط */
+html body .hdr::before,
+html[data-style="liquid"] body .hdr::before,
+html[data-style="classic"] body .hdr::before,
+html[data-brand="lavender"] body .hdr::before,
+html[data-brand="lavender"][data-style="liquid"] body .hdr::before,
+html[data-mzlight="1"][data-brand="lavender"] body .hdr::before,
+html[data-mzlight="1"][data-brand="lavender"][data-style="liquid"] body .hdr::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+/* أسفل الشاشة: تدرّج أسود معتم خلف الشريط السفلي كان يبقى حتى عند إخفاء
+   الشريط أثناء التمرير ⇒ يُخفى كلياً ليلاً ونهاراً وفي الثيمين */
+html body #mz2120NavSkirt,
+html[data-brand="lavender"] body #mz2120NavSkirt,
+html[data-brand="lavender"]:not([data-mzlight="1"]) body #mz2120NavSkirt,
+html[data-mzlight="1"] body #mz2120NavSkirt,
+html[data-mzlight="1"][data-brand="lavender"] body #mz2120NavSkirt {
+  display: none !important;
+  visibility: hidden !important;
+  background: none !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+
+/* ===========================================================================
+   3) الجزيرة التفاعلية — فتح/إغلاق فوري على GPU (200ms)
+   =========================================================================== */
+html body #mz2130island {
+  --mz114-isl-dur: 200ms;
+  --mz114-isl-ease: cubic-bezier(.2, .9, .3, 1);
+}
+/* الحاوية: مقاس كامل دائماً (الزجاج واللوحة بالمقاس الكامل في الحالتين) */
+html body #mz2130island,
+html body #mz2130island[data-open="0"],
+html body #mz2130island[data-open="1"] {
+  width: var(--mz31-w) !important;
+  height: var(--mz31-ph) !important;
+  transition: none !important;
+}
+
+/* --- الصندوق الزجاجي .mz31-shell: بلا scale للكبسولة إطلاقاً --- */
+html body #mz2130island .mz31-shell,
+html body #mz2130island[data-open="0"] .mz31-shell {
+  transform: translate3d(-50%, -8px, 0) scale(.96) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  border-radius: 22px !important;
+  transition:
+    opacity 160ms ease,
+    transform 180ms var(--mz114-isl-ease),
+    visibility 0s linear 180ms !important;
+  will-change: auto !important;
+  pointer-events: none !important;
+}
+html body #mz2130island[data-open="1"] .mz31-shell {
+  transform: translate3d(-50%, 0, 0) scale(1) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  border-radius: 22px !important;
+  /* انتقال (transition) لا animation: الانتقالات تتقدّم على !important في
+     الشلال فتتحرك فعلياً على الـcompositor؛ الخصائص هنا transform/opacity فقط */
+  transition:
+    opacity var(--mz114-isl-dur) var(--mz114-isl-ease),
+    transform var(--mz114-isl-dur) var(--mz114-isl-ease),
+    visibility 0s linear 0s,
+    border-color var(--mz-dur-ui) ease !important;
+  will-change: transform, opacity !important;
+}
+/* خلال الحركة فقط: لا backdrop-filter على الزجاج المتحرّك (يمنع إعادة رسم
+   قناع التغبيش كل إطار في الوضع النهاري) */
+html body #mz2130island.mz31-anim .mz31-shell {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* --- اللوحة .mz31-panel: محتوى كامل يظهر مع الزجاج بنفس الحركة (بلا scale صغير) --- */
+html body #mz2130island .mz31-panel,
+html body #mz2130island[data-open="0"] .mz31-panel {
+  transform-origin: 50% 0 !important;
+  transform: translate3d(-50%, -8px, 0) scale(.96) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition:
+    opacity 160ms ease,
+    transform 180ms var(--mz114-isl-ease),
+    visibility 0s linear 180ms !important;
+  will-change: auto !important;
+}
+html body #mz2130island[data-open="1"] .mz31-panel {
+  transform: translate3d(-50%, 0, 0) scale(1) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transition:
+    opacity var(--mz114-isl-dur) var(--mz114-isl-ease),
+    transform var(--mz114-isl-dur) var(--mz114-isl-ease),
+    visibility 0s linear 0s !important;
+  will-change: transform, opacity !important;
+}
+html body #mz2130island.mz31-anim .mz31-panel { will-change: transform, opacity !important; }
+
+/* --- الكبسولة المغلقة: .mz31-capring هو زجاجها الكامل --- */
+html body #mz2130island .mz31-capring {
+  background-color: rgba(5, 19, 14, .945) !important;
+  background-image:
+    radial-gradient(118% 76px at 50% -8px, rgba(64, 244, 162, .28), rgba(64, 244, 162, 0) 74%),
+    linear-gradient(168deg, rgba(34, 108, 74, .40) 0%, rgba(9, 34, 25, .16) 34%, rgba(3, 12, 9, .26) 100%) !important;
+  border: 1px solid rgba(104, 255, 186, .24) !important;
+  box-shadow:
+    0 8px 20px -14px rgba(0, 0, 0, .9),
+    0 0 20px -13px rgba(53, 242, 154, .85),
+    inset 0 1px 0 rgba(255, 255, 255, .14) !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  transition: opacity var(--mz-dur-press) linear 20ms !important;
+}
+html[data-brand="lavender"] body #mz2130island .mz31-capring {
+  background-color: rgba(15, 11, 28, .945) !important;
+  background-image:
+    radial-gradient(118% 76px at 50% -8px, rgba(210, 186, 255, .30), rgba(210, 186, 255, 0) 74%),
+    linear-gradient(168deg, rgba(86, 62, 148, .34) 0%, rgba(23, 16, 40, .16) 34%, rgba(8, 5, 16, .28) 100%) !important;
+  border-color: rgba(214, 194, 255, .26) !important;
+  box-shadow:
+    0 8px 20px -14px rgba(0, 0, 0, .9),
+    0 0 20px -13px rgba(186, 156, 255, .85),
+    inset 0 1px 0 rgba(255, 255, 255, .15) !important;
+}
+html body #mz2130island[data-open="1"] .mz31-capring {
+  opacity: 0 !important;
+  transition: opacity 90ms linear 0ms !important;
+}
+/* النهاري: كبسولة فاتحة صافية مثل زجاج اللوحة الفاتح */
+html[data-mzlight="1"] body #mz2130island .mz31-capring {
+  background-color: rgba(255, 255, 255, .945) !important;
+  background-image:
+    radial-gradient(118% 76px at 50% -8px, rgba(16, 185, 129, .20), rgba(16, 185, 129, 0) 74%),
+    linear-gradient(168deg, rgba(255, 255, 255, .96) 0%, rgba(240, 250, 245, .94) 100%) !important;
+  border-color: rgba(16, 185, 129, .34) !important;
+  box-shadow:
+    0 8px 20px -14px rgba(6, 60, 38, .28),
+    0 0 18px -12px rgba(16, 185, 129, .6),
+    inset 0 1px 0 rgba(255, 255, 255, .95) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island .mz31-capring {
+  background-color: rgba(255, 255, 255, .945) !important;
+  background-image:
+    radial-gradient(118% 76px at 50% -8px, rgba(139, 92, 246, .20), rgba(139, 92, 246, 0) 74%),
+    linear-gradient(168deg, rgba(255, 255, 255, .96) 0%, rgba(248, 244, 255, .94) 100%) !important;
+  border-color: rgba(139, 92, 246, .34) !important;
+  box-shadow:
+    0 8px 20px -14px rgba(40, 20, 100, .24),
+    0 0 18px -12px rgba(139, 92, 246, .6),
+    inset 0 1px 0 rgba(255, 255, 255, .95) !important;
+}
+
+/* نص الكبسولة «اضغط للفتح» يظهر بهدوء بعد انطواء البطاقة ويختفي فوراً عند الفتح */
+html body #mz2130island .mz31-meta { transition: opacity 90ms linear 90ms !important; }
+html body #mz2130island[data-open="1"] .mz31-meta { transition: opacity 70ms linear 0ms !important; opacity: 0 !important; }
+/* شريط العنوان: انتقالات أطراف النص 220ms على transform فقط (موجود أصلاً) */
+html body #mz2130island .mz31-head .mz31-side {
+  transition: transform var(--mz-dur-ui) var(--mz-ease-out), opacity 150ms linear !important;
+}
+/* لمعة الجزيرة: تبقى مرة واحدة بلا إعادة تهيئة */
+html body #mz2130island[data-open="1"] .mz31-sheen {
+  animation-duration: 520ms !important;
+}
+
+/* ===========================================================================
+   4) الشريط السفلي — زجاج بصري حقيقي متعدد الطبقات + عدسة نشطة + أيقونات موحّدة
+   =========================================================================== */
+
+/* ---------- 4.1 الكبسولة .mz111-pill — زجاج جرافيتي-زمردي داكن ---------- */
+html body #nav#nav.navin .mz111-pill,
+html body #nav#nav.navin.navin .mz111-pill {
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  background:
+    radial-gradient(120% 160% at 50% 128%, rgba(34, 168, 116, .22) 0%, rgba(34, 168, 116, 0) 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .05) 26%, rgba(255, 255, 255, 0) 54%),
+    linear-gradient(112deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .02) 22%, rgba(255, 255, 255, 0) 46%, rgba(150, 255, 210, .06) 100%),
+    linear-gradient(180deg, rgba(26, 33, 31, .74) 0%, rgba(15, 22, 20, .66) 52%, rgba(9, 15, 13, .76) 100%) !important;
+  background-image:
+    radial-gradient(120% 160% at 50% 128%, rgba(34, 168, 116, .22) 0%, rgba(34, 168, 116, 0) 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .05) 26%, rgba(255, 255, 255, 0) 54%),
+    linear-gradient(112deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .02) 22%, rgba(255, 255, 255, 0) 46%, rgba(150, 255, 210, .06) 100%),
+    linear-gradient(180deg, rgba(26, 33, 31, .74) 0%, rgba(15, 22, 20, .66) 52%, rgba(9, 15, 13, .76) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .13) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .44),
+    inset 0 2px 5px -2px rgba(210, 255, 236, .16),
+    inset 0 -1px 0 rgba(255, 255, 255, .13),
+    inset 0 -12px 20px -14px rgba(56, 222, 160, .22),
+    0 16px 34px -10px rgba(0, 0, 0, .48),
+    0 3px 8px rgba(0, 0, 0, .22) !important;
+  isolation: auto !important;
+  filter: none !important;
+}
+/* اللافندر الليلي */
+html[data-brand="lavender"] body #nav#nav.navin .mz111-pill,
+html[data-brand="lavender"] body #nav#nav.navin.navin .mz111-pill {
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  background:
+    radial-gradient(120% 160% at 50% 128%, rgba(140, 108, 245, .20) 0%, rgba(140, 108, 245, 0) 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .05) 26%, rgba(255, 255, 255, 0) 54%),
+    linear-gradient(112deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .02) 22%, rgba(255, 255, 255, 0) 46%, rgba(196, 176, 255, .07) 100%),
+    linear-gradient(180deg, rgba(28, 23, 44, .74) 0%, rgba(16, 13, 28, .66) 52%, rgba(9, 7, 18, .76) 100%) !important;
+  background-image:
+    radial-gradient(120% 160% at 50% 128%, rgba(140, 108, 245, .20) 0%, rgba(140, 108, 245, 0) 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .05) 26%, rgba(255, 255, 255, 0) 54%),
+    linear-gradient(112deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .02) 22%, rgba(255, 255, 255, 0) 46%, rgba(196, 176, 255, .07) 100%),
+    linear-gradient(180deg, rgba(28, 23, 44, .74) 0%, rgba(16, 13, 28, .66) 52%, rgba(9, 7, 18, .76) 100%) !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .44),
+    inset 0 2px 5px -2px rgba(228, 216, 255, .16),
+    inset 0 -1px 0 rgba(255, 255, 255, .13),
+    inset 0 -12px 20px -14px rgba(150, 120, 250, .22),
+    0 16px 34px -10px rgba(0, 0, 0, .48),
+    0 3px 8px rgba(0, 0, 0, .22) !important;
+}
+/* النهاري: زجاج فاتح صافٍ */
+html[data-mzlight="1"] body #nav#nav.navin .mz111-pill,
+html[data-mzlight="1"] body #nav#nav.navin.navin .mz111-pill,
+html[data-mzlight="1"][data-brand="lavender"] body #nav#nav.navin .mz111-pill,
+html[data-mzlight="1"][data-brand="lavender"] body #nav#nav.navin.navin .mz111-pill {
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  background:
+    radial-gradient(120% 160% at 50% 128%, rgba(16, 185, 129, .12) 0%, rgba(16, 185, 129, 0) 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .22) 30%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(112deg, rgba(255, 255, 255, .50) 0%, rgba(255, 255, 255, .14) 24%, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, .26) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, .76) 0%, rgba(246, 251, 249, .66) 100%) !important;
+  background-image:
+    radial-gradient(120% 160% at 50% 128%, rgba(16, 185, 129, .12) 0%, rgba(16, 185, 129, 0) 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .22) 30%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(112deg, rgba(255, 255, 255, .50) 0%, rgba(255, 255, 255, .14) 24%, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, .26) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, .76) 0%, rgba(246, 251, 249, .66) 100%) !important;
+  border-color: rgba(255, 255, 255, .88) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .96),
+    inset 0 2px 5px -2px rgba(255, 255, 255, .55),
+    inset 0 -1px 0 rgba(255, 255, 255, .55),
+    inset 0 -12px 20px -14px rgba(16, 160, 110, .16),
+    0 14px 30px -10px rgba(16, 54, 40, .22),
+    0 3px 8px rgba(16, 54, 40, .10) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav#nav.navin .mz111-pill,
+html[data-mzlight="1"][data-brand="lavender"] body #nav#nav.navin.navin .mz111-pill {
+  background:
+    radial-gradient(120% 160% at 50% 128%, rgba(139, 92, 246, .12) 0%, rgba(139, 92, 246, 0) 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .22) 30%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(112deg, rgba(255, 255, 255, .50) 0%, rgba(255, 255, 255, .14) 24%, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, .26) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, .76) 0%, rgba(250, 247, 255, .66) 100%) !important;
+  background-image:
+    radial-gradient(120% 160% at 50% 128%, rgba(139, 92, 246, .12) 0%, rgba(139, 92, 246, 0) 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .22) 30%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(112deg, rgba(255, 255, 255, .50) 0%, rgba(255, 255, 255, .14) 24%, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, .26) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, .76) 0%, rgba(250, 247, 255, .66) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .96),
+    inset 0 2px 5px -2px rgba(255, 255, 255, .55),
+    inset 0 -1px 0 rgba(255, 255, 255, .55),
+    inset 0 -12px 20px -14px rgba(120, 90, 230, .14),
+    0 14px 30px -10px rgba(40, 24, 90, .20),
+    0 3px 8px rgba(40, 24, 90, .09) !important;
+}
+
+/* اللمعة المائلة الناعمة المدمجة في الزجاج — بلا خطوط بيضاء حادة */
+html body #nav#nav.navin .mz111-pill::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px !important;
+  border-radius: 999px !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  background: linear-gradient(116deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .06) 18%, rgba(255, 255, 255, .015) 34%, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, 0) 72%, rgba(160, 255, 210, .07) 100%) !important;
+  background-image: linear-gradient(116deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .06) 18%, rgba(255, 255, 255, .015) 34%, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, 0) 72%, rgba(160, 255, 210, .07) 100%) !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html[data-mzlight="1"] body #nav#nav.navin .mz111-pill::before {
+  background: linear-gradient(116deg, rgba(255, 255, 255, .70) 0%, rgba(255, 255, 255, .22) 20%, rgba(255, 255, 255, .04) 38%, rgba(255, 255, 255, 0) 54%, rgba(255, 255, 255, .30) 100%) !important;
+  background-image: linear-gradient(116deg, rgba(255, 255, 255, .70) 0%, rgba(255, 255, 255, .22) 20%, rgba(255, 255, 255, .04) 38%, rgba(255, 255, 255, 0) 54%, rgba(255, 255, 255, .30) 100%) !important;
+}
+/* لمعة اللمس الزجاجية (GPU opacity/transform) — بتوقيت التوكنز الموحّدة */
+html body #nav#nav.navin .mz111-pill.mz111-tap::after {
+  animation: mz111TapRipple var(--mz-dur-card) var(--mz-ease-out) 1 both !important;
+}
+
+/* ---------- 4.2 عدسة التبويب النشط .mz111-bubble ---------- */
+html body #nav#nav.navin .mz111-bubble,
+html body #nav#nav.navin.navin .mz111-bubble.mzNavInd {
+  /* بلا backdrop-filter على العدسة المتحرّكة: السحب يبقى 1:1 على الـGPU */
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-radius: 999px !important;
+  background:
+    radial-gradient(72% 56% at 24% 14%, rgba(206, 190, 255, .22) 0%, rgba(206, 190, 255, 0) 62%),
+    radial-gradient(122% 96% at 50% 8%, rgba(190, 255, 226, .20) 0%, rgba(190, 255, 226, 0) 58%),
+    linear-gradient(170deg, rgba(92, 240, 178, .26) 0%, rgba(36, 168, 124, .16) 46%, rgba(70, 70, 150, .12) 100%) !important;
+  background-image:
+    radial-gradient(72% 56% at 24% 14%, rgba(206, 190, 255, .22) 0%, rgba(206, 190, 255, 0) 62%),
+    radial-gradient(122% 96% at 50% 8%, rgba(190, 255, 226, .20) 0%, rgba(190, 255, 226, 0) 58%),
+    linear-gradient(170deg, rgba(92, 240, 178, .26) 0%, rgba(36, 168, 124, .16) 46%, rgba(70, 70, 150, .12) 100%) !important;
+  border: 1px solid rgba(214, 255, 236, .36) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    inset 0 0 0 1px rgba(255, 255, 255, .05),
+    inset 0 -8px 12px -8px rgba(0, 0, 0, .38),
+    0 1px 0 rgba(255, 255, 255, .08),
+    0 5px 10px -4px rgba(0, 0, 0, .40),
+    0 0 16px -5px rgba(64, 240, 170, .45) !important;
+  will-change: transform !important;
+  transition:
+    transform var(--mz-dur-card) var(--mz-ease-spring),
+    opacity var(--mz-dur-icon) ease !important;
+}
+html[data-brand="lavender"] body #nav#nav.navin .mz111-bubble,
+html[data-brand="lavender"] body #nav#nav.navin.navin .mz111-bubble.mzNavInd {
+  background:
+    radial-gradient(72% 56% at 24% 14%, rgba(216, 200, 255, .28) 0%, rgba(216, 200, 255, 0) 62%),
+    radial-gradient(120% 96% at 78% 92%, rgba(120, 230, 190, .10) 0%, rgba(120, 230, 190, 0) 56%),
+    linear-gradient(170deg, rgba(150, 120, 250, .30) 0%, rgba(90, 60, 190, .18) 46%, rgba(40, 30, 80, .16) 100%) !important;
+  background-image:
+    radial-gradient(72% 56% at 24% 14%, rgba(216, 200, 255, .28) 0%, rgba(216, 200, 255, 0) 62%),
+    radial-gradient(120% 96% at 78% 92%, rgba(120, 230, 190, .10) 0%, rgba(120, 230, 190, 0) 56%),
+    linear-gradient(170deg, rgba(150, 120, 250, .30) 0%, rgba(90, 60, 190, .18) 46%, rgba(40, 30, 80, .16) 100%) !important;
+  border-color: rgba(228, 212, 255, .40) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    inset 0 0 0 1px rgba(255, 255, 255, .05),
+    inset 0 -8px 12px -8px rgba(0, 0, 0, .38),
+    0 1px 0 rgba(255, 255, 255, .08),
+    0 5px 10px -4px rgba(0, 0, 0, .40),
+    0 0 16px -5px rgba(176, 148, 255, .50) !important;
+}
+html[data-mzlight="1"] body #nav#nav.navin .mz111-bubble,
+html[data-mzlight="1"] body #nav#nav.navin.navin .mz111-bubble.mzNavInd {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background:
+    radial-gradient(80% 62% at 26% 12%, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(170deg, rgba(126, 232, 190, .36) 0%, rgba(46, 178, 128, .20) 60%, rgba(220, 255, 240, .22) 100%) !important;
+  background-image:
+    radial-gradient(80% 62% at 26% 12%, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(170deg, rgba(126, 232, 190, .36) 0%, rgba(46, 178, 128, .20) 60%, rgba(220, 255, 240, .22) 100%) !important;
+  border-color: rgba(255, 255, 255, .92) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -6px 10px -8px rgba(6, 80, 55, .18),
+    0 4px 10px -4px rgba(10, 70, 50, .18),
+    0 0 14px -6px rgba(16, 185, 129, .35) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav#nav.navin .mz111-bubble,
+html[data-mzlight="1"][data-brand="lavender"] body #nav#nav.navin.navin .mz111-bubble.mzNavInd {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background:
+    radial-gradient(80% 62% at 26% 12%, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(170deg, rgba(190, 160, 255, .38) 0%, rgba(124, 88, 232, .20) 60%, rgba(244, 238, 255, .22) 100%) !important;
+  background-image:
+    radial-gradient(80% 62% at 26% 12%, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(170deg, rgba(190, 160, 255, .38) 0%, rgba(124, 88, 232, .20) 60%, rgba(244, 238, 255, .22) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -6px 10px -8px rgba(50, 25, 120, .18),
+    0 4px 10px -4px rgba(50, 25, 120, .16),
+    0 0 14px -6px rgba(139, 92, 246, .35) !important;
+}
+/* أثناء السحب: 1:1 مع الإصبع (بلا انتقال) */
+html body #nav#nav.navin .mz111-bubble.mz111-drag,
+html body #nav#nav.navin.navin .mz111-bubble.mzNavInd.mz111-drag {
+  transition: none !important;
+}
+
+/* ---------- 4.3 الأيقونات الخمس + الكاميرا: عائلة واحدة ---------- */
+html body #nav#nav.navin.navin a.ni > .pl,
+html body #nav#nav.navin.navin a.ni .pl {
+  transition: scale var(--mz-dur-press) var(--mz-ease-out), color var(--mz-dur-icon) ease !important;
+}
+html body #nav#nav.navin.navin a.ni > span,
+html body #nav#nav.navin.navin a.ni > span:not(.cb) {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  line-height: 1.08 !important;
+  letter-spacing: 0 !important;
+  transition: color var(--mz-dur-icon) ease, opacity var(--mz-dur-icon) ease !important;
+}
+/* الخمول: فضية-بيضاء نصف شفافة */
+html body #nav#nav.navin.navin a.ni {
+  color: rgba(226, 236, 232, .74) !important;
+  transition: color var(--mz-dur-icon) ease !important;
+}
+html body #nav#nav.navin.navin a.ni .pl svg {
+  color: rgba(232, 240, 238, .72) !important;
+  stroke: currentColor !important;
+  -webkit-text-fill-color: rgba(232, 240, 238, .72) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .42)) !important;
+  transition: color var(--mz-dur-icon) ease, filter var(--mz-dur-icon) ease, transform var(--mz-dur-icon) var(--mz-ease-out) !important;
+}
+/* التفعيل: أبيض ساطع بإضاءة زمردية خفيفة */
+html body #nav#nav.navin.navin a.ni.on,
+html body #nav#nav.navin.navin a.ni.active,
+html body #nav#nav.navin.navin a.ni[aria-current="page"] {
+  color: #FFFFFF !important;
+}
+html body #nav#nav.navin.navin a.ni.on > span,
+html body #nav#nav.navin.navin a.ni.active > span {
+  text-shadow: 0 0 8px rgba(94, 242, 164, .38), 0 1px 2px rgba(0, 0, 0, .35) !important;
+}
+html body #nav#nav.navin.navin a.ni.on .pl svg,
+html body #nav#nav.navin.navin a.ni.active .pl svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  filter: drop-shadow(0 0 6px rgba(94, 242, 164, .58)) drop-shadow(0 1px 2px rgba(0, 0, 0, .42)) !important;
+}
+/* اللافندر الليلي: انعكاس لافندر هادئ بدل الزمردي */
+html[data-brand="lavender"] body #nav#nav.navin.navin a.ni { color: rgba(238, 232, 250, .76) !important; }
+html[data-brand="lavender"] body #nav#nav.navin.navin a.ni .pl svg {
+  color: rgba(242, 236, 252, .74) !important;
+  stroke: currentColor !important;
+  -webkit-text-fill-color: rgba(242, 236, 252, .74) !important;
+}
+html[data-brand="lavender"] body #nav#nav.navin.navin a.ni.on > span,
+html[data-brand="lavender"] body #nav#nav.navin.navin a.ni.active > span {
+  text-shadow: 0 0 8px rgba(196, 168, 255, .42), 0 1px 2px rgba(0, 0, 0, .35) !important;
+}
+html[data-brand="lavender"] body #nav#nav.navin.navin a.ni.on .pl svg,
+html[data-brand="lavender"] body #nav#nav.navin.navin a.ni.active .pl svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  filter: drop-shadow(0 0 6px rgba(206, 186, 255, .60)) drop-shadow(0 1px 2px rgba(0, 0, 0, .42)) !important;
+}
+/* النهاري: حبر فضي-داكن واضح على الزجاج الفاتح (نفس عائلة v111) */
+html[data-mzlight="1"] body #nav#nav.navin.navin a.ni:not(.on):not(.active) { color: rgba(71, 85, 105, .88) !important; }
+html[data-mzlight="1"] body #nav#nav.navin.navin a.ni:not(.on):not(.active) .pl svg {
+  color: rgba(71, 85, 105, .84) !important;
+  stroke: currentColor !important;
+  -webkit-text-fill-color: rgba(71, 85, 105, .84) !important;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, .55)) !important;
+}
+/* السماكة الموحّدة لكل الأيقونات النشطة والخاملة (بعد قواعد v111) */
+html body #nav#nav.navin.navin a.ni .pl svg,
+html body #nav#nav.navin.navin a.ni.on .pl svg,
+html body #nav#nav.navin.navin a.ni.active .pl svg {
+  width: 22px !important;
+  height: 22px !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+/* ضغط التبويب: .97 خفيف 130ms بدل .86 الحادّ */
+html body #nav#nav.navin.navin a.ni.mz104-press > .pl { scale: .97 !important; }
+html body #nav#nav.navin.navin a.ni.mz104-press > span { transform: none !important; }
+
+/* نبضة الاختيار: transform/scale فقط وخفيفة (بلا حلقة box-shadow) */
+@keyframes mz114IconPop {
+  0% { scale: 1; }
+  45% { scale: 1.06; }
+  100% { scale: 1; }
+}
+@keyframes mz114LblPop {
+  0% { transform: translate3d(0, 0, 0); }
+  40% { transform: translate3d(0, -1px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+html body #nav#nav.navin.navin a.ni.mz111-pick { animation: none !important; }
+html body #nav#nav.navin.navin a.ni.mz111-pick > .pl { animation: mz114IconPop var(--mz-dur-card) var(--mz-ease-spring) 1 both !important; }
+html body #nav#nav.navin.navin a.ni.mz111-pick > span { animation: mz114LblPop var(--mz-dur-ui) var(--mz-ease-out) 1 both !important; }
+html.mz-idle body #nav#nav.navin.navin a.ni.mz111-pick,
+html.mz-idle body #nav#nav.navin.navin a.ni.mz111-pick > .pl,
+html.mz-idle body #nav#nav.navin.navin a.ni.mz111-pick > span { animation: none !important; }
+
+/* ---------- 4.4 زر الكاميرا: نفس العائلة + زجاج v113 محفوظ ---------- */
+html body #nav#nav.navin.navin a.sc.mz107-cam .cb svg {
+  width: 24px !important;
+  height: 24px !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  transition: transform var(--mz-dur-icon) var(--mz-ease-out), color var(--mz-dur-icon) ease !important;
+}
+html body #nav#nav.navin.navin a.sc.mz107-cam .mz111-camlab {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  line-height: 1.08 !important;
+}
+html body #nav#nav.navin.navin a.sc.mz107-cam.mz104-press > .cb {
+  transform: scale(.97) !important;
+  transition-duration: var(--mz-dur-press) !important;
+}
+@keyframes mz114CamPop {
+  0% { transform: scale(1); }
+  42% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+html body #nav#nav.navin.navin a.sc.mz107-cam.mz104-bump > .cb,
+html body #nav#nav.navin.navin a.sc.mz107-cam.mz104-bump .cb {
+  animation: mz114CamPop var(--mz-dur-card) var(--mz-ease-spring) 1 both !important;
+}
+html.mz-idle body #nav#nav.navin.navin a.sc.mz107-cam.mz104-bump > .cb { animation-play-state: paused !important; }
+
+/* ===========================================================================
+   5) الشريط السفلي (إظهار/إخفاء مع التمرير) — بتوكنز موحّدة، transform/opacity فقط
+   =========================================================================== */
+html body #app > nav.nav,
+html body #nav#nav.navin {
+  transition:
+    transform var(--mz-dur-sheet) var(--mz-ease-spring),
+    opacity var(--mz-dur-ui) ease 20ms !important;
+}
+html body #app > nav.nav.mz111-hide,
+html body #nav#nav.navin.mz111-dock.mz111-hide {
+  transition:
+    transform var(--mz-dur-sheet) var(--mz-ease-out),
+    opacity var(--mz-dur-ui) ease !important;
+}

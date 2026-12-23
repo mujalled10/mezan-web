@@ -1,0 +1,530 @@
+
+/* ===========================================================================
+   الجزيرة التفاعلية — v102 (2.12.13)  «صندوق يتساوى مع محتواه، ولا مربع مغلق»
+   ---------------------------------------------------------------------------
+   ما كسر v101 (لقطات 88319 و88320 وبطاقات 88320):
+     ① مربع 356×322 يُرسم والجزيرة مغلقة: الحاوية نفسها بقيت 356×322 دائماً،
+        وقواعد قديمة في الورقة الأساسية تُبقي عليها box-shadow:
+          • html body #mz2130island.mz31-anim { box-shadow: … !important }  (تُضاف 470ms عند كل فتح/إغلاق)
+          • html body #mz2130island[data-mode="voice|scan|catalog"] { box-shadow: 0 0 0 1px …, 0 0 34px … }
+        وخصوصيتها (1,1,2) تتقدّم على إصلاح v101 (1,0,2) ⇒ ظهر إطار/هالة 356×322
+        فوق «السوق السعودي» (88319).
+     ② «العلبة الفارغة»: ارتفاع اللوحة كان ثابتاً 322px مهما كان المحتوى، فتبقى
+        مساحة زجاجية ميتة أسفل تبويب «منتجاتي» الفاضي (88320 sheet_01/02).
+     ③ انفصال المحتوى عن الصندوق: الصندوق كان يُفتح بحركة، والمحتوى يظهر
+        بتوقيت آخر (opacity متأخرة) فتظهر العلبة وحدها لحظة.
+
+   الهندسة الآن (صندوق واحد، حركة واحدة):
+     #mz2130island            ← إطار شفاف تماماً: لا خلفية/حد/ظل في أي حالة
+       .mz31-shell            ← الزجاج الوحيد: كبسولة 34px وهي مغلقة، لوحة وهي مفتوحة
+         .mz31-panel          ← المحتوى: ارتفاع طبيعي (لا 322)، والتبويب النشط يحدّد
+            .mz31-pg > .mz31-pgbody  ← المحتوى الطبيعي لكل صفحة (يُقاس)
+       .mz31-head             ← النص/الأزرار فوق الزجاج (بلا خلفية)
+   • الحركة: width + height + border-radius على الحاوية/الزجاج معاً، 230ms،
+     cubic-bezier(.22,1,.36,1) — والمحتوى مرسوم مسبقاً داخل الزجاج (قصّ overflow)
+     فيتحرك مع الصندوق ككتلة واحدة، بلا علبة فارغة وبلا فصل توقيت.
+   • لا mask ولا filter ولا backdrop-filter ولا ظل متحرّك في الحركة.
+   • الشفافية: rgba(6,20,14,.94) زمردي و rgba(16,12,30,.94) لافندر — أزهى
+     وأوضح من .88 فتمنع تشويش نصوص الخلفية داخل اللوحة.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------- الحاوية */
+html body #mz2130island,
+html body #mz2130island[data-open="0"],
+html body #mz2130island[data-open="1"],
+html body #mz2130island[data-mode="voice"],
+html body #mz2130island[data-mode="scan"],
+html body #mz2130island[data-mode="catalog"],
+html body #mz2130island.mz31-anim,
+html body #mz2130island.mz31-bump,
+html[data-brand="lavender"] body #mz2130island,
+html[data-brand="lavender"] body #mz2130island[data-open="1"],
+html[data-brand="lavender"] body #mz2130island[data-mode="voice"],
+html[data-brand="lavender"] body #mz2130island[data-mode="scan"],
+html[data-brand="lavender"] body #mz2130island[data-mode="catalog"],
+html[data-brand="lavender"] body #mz2130island.mz31-anim,
+html[data-mzlight="1"] body #mz2130island,
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island {
+  /* لا يُرسم على الحاوية شيء أبداً — لا إطار ولا هالة ولا خلفية */
+  background: none !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  animation: none !important;
+  opacity: 1 !important;
+  /* الحدود الظاهرة تكسر «المربع»: أي طفل شفاف لا يمدّ مساحة مرسومة */
+  contain: layout style;
+  border-radius: 0 !important;
+  will-change: auto;
+}
+html body #mz2130island::before,
+html body #mz2130island::after { display: none !important; content: none !important; }
+
+html body #mz2130island {
+  --mz31-capw: clamp(196px, 74vw, 272px);
+  --mz31-vh: 150px;                 /* ارتفاع منصة الصفحات (يضبطه JS) */
+  --mz31-ph: 34px;                  /* ارتفاع اللوحة المفتوحة (يضبطه JS) */
+  --mz31-mo: 230ms;                 /* زمن الحركة الواحدة */
+  --mz31-ez: cubic-bezier(.22, 1, .36, 1);
+  position: fixed;
+  left: 50%;
+  top: var(--mz-island-top, 6px);
+  z-index: 99999;
+  box-sizing: border-box;
+  width: var(--mz31-capw);
+  height: 34px;
+  max-height: none;
+  transform: translate3d(-50%, 0, 0);
+  overflow: visible;
+  pointer-events: none;
+  direction: rtl;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  /* الصندوق والمحتوى يتحركان معاً: width/height/radius في انتقال واحد */
+  transition:
+    width var(--mz31-mo) var(--mz31-ez),
+    height var(--mz31-mo) var(--mz31-ez);
+}
+html body #mz2130island[data-open="1"] {
+  width: min(calc(100vw - 20px), 356px);
+  height: var(--mz31-ph);
+}
+
+/* ------------------------------------------------------------------ الزجاج */
+html body #mz2130island .mz31-shell {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;                 /* المحتوى يُقصّ مع الصندوق (لا يظهر خارجه) */
+  border-radius: 17px;
+  border: 1px solid rgba(72, 240, 160, .30);
+  background-color: rgba(6, 20, 14, .94);
+  background-image:
+    radial-gradient(135% 92px at 50% -4px, rgba(70, 255, 176, .30), rgba(70, 255, 176, 0) 78%),
+    linear-gradient(180deg, rgba(26, 92, 62, .30) 0, rgba(6, 20, 14, .08) 142px, rgba(4, 13, 9, .14) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% 100%;
+  box-shadow:
+    0 8px 22px -16px rgba(0, 0, 0, .88),
+    inset 0 1px 0 rgba(255, 255, 255, .13);
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+  /* نصف قطر الزجاج وحده يتحرك مع الصندوق */
+  transition: border-radius var(--mz31-mo) var(--mz31-ez),
+              border-color .22s ease,
+              background-color .22s ease;
+}
+html body #mz2130island[data-open="1"] .mz31-shell {
+  border-radius: 22px;
+  border-color: rgba(72, 240, 160, .38);
+}
+/* اللافندر */
+html[data-brand="lavender"] body #mz2130island .mz31-shell {
+  border-color: rgba(201, 174, 255, .32);
+  background-color: rgba(16, 12, 30, .94);
+  background-image:
+    radial-gradient(135% 92px at 50% -4px, rgba(214, 190, 255, .32), rgba(214, 190, 255, 0) 78%),
+    linear-gradient(180deg, rgba(78, 54, 136, .26) 0, rgba(20, 14, 34, .08) 142px, rgba(11, 7, 20, .16) 100%);
+  box-shadow:
+    0 8px 22px -16px rgba(0, 0, 0, .88),
+    inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+html[data-brand="lavender"] body #mz2130island[data-open="1"] .mz31-shell {
+  border-color: rgba(201, 174, 255, .42);
+}
+/* الوضع النهاري: تبقى زجاجاً داكناً فوق الشاشة الفاتحة */
+html[data-mzlight="1"] body #mz2130island .mz31-shell { background-color: rgba(6, 21, 15, .95); }
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island .mz31-shell { background-color: rgba(17, 12, 31, .95); }
+
+/* الحالات الحيّة: التوهج على الزجاج فقط (لا على الحاوية) */
+html body #mz2130island[data-mode="voice"] .mz31-shell,
+html body #mz2130island[data-mode="scan"] .mz31-shell,
+html body #mz2130island[data-mode="catalog"] .mz31-shell {
+  border-color: rgba(114, 255, 190, .54);
+  box-shadow:
+    0 8px 24px -16px rgba(0, 0, 0, .9),
+    0 0 24px -12px rgba(53, 242, 154, .85),
+    inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+html[data-brand="lavender"] body #mz2130island[data-mode="voice"] .mz31-shell,
+html[data-brand="lavender"] body #mz2130island[data-mode="scan"] .mz31-shell,
+html[data-brand="lavender"] body #mz2130island[data-mode="catalog"] .mz31-shell {
+  border-color: rgba(210, 190, 255, .54);
+  box-shadow:
+    0 8px 24px -16px rgba(0, 0, 0, .9),
+    0 0 24px -12px rgba(201, 174, 255, .85),
+    inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+
+/* وجه الكبسولة القديم لم يبقَ له دور: الزجاج نفسه هو الكبسولة */
+html body #mz2130island .mz31-capface { display: none !important; }
+
+/* ------------------------------------------------------------------ العنوان */
+html body #mz2130island .mz31-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  z-index: 3;
+  pointer-events: auto;
+  touch-action: none;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+html body #mz2130island .mz31-tx { max-width: 168px; }
+html body #mz2130island .mz31-meta { max-width: 92px; }
+
+/* ------------------------------------------------------------------ اللوحة */
+html body #mz2130island .mz31-panel {
+  /* عرض ثابت = عرض اللوحة المفتوحة: لا يعيد النص التنسّق أثناء حركة العرض،
+     فيبقى المحتوى ساكناً والزجاج وحده يتمدّد (قصّه .mz31-shell) */
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  height: auto;
+  width: min(calc(100vw - 20px), 356px);
+  /* !important: قواعد الورقة الأساسية [data-open="1"] تفرض transform:none */
+  transform: translateX(-50%) !important;
+  box-sizing: border-box;
+  padding: 0 12px 10px;
+  display: block;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: none;
+  z-index: 1;
+}
+/* مغلقة: المحتوى يبقى مرسوماً أثناء انكماش الصندوق ثم يختفي في آخر الحركة */
+html body #mz2130island[data-open="0"] .mz31-panel {
+  opacity: 0;
+  transition: opacity .07s linear .16s;
+  pointer-events: none;
+}
+html body #mz2130island[data-open="1"] .mz31-panel { transition: none; }
+html body #mz2130island[data-open="1"] .mz31-pg > * { animation: none; }
+
+html body #mz2130island .mz31-tabs { flex: none; }
+html body #mz2130island .mz31-livebar { flex: none; }
+html body #mz2130island .mz31-dots { flex: none; }
+
+/* منصة الصفحات: ارتفاعها من المحتوى (--mz31-vh) وبلا سقف مصطنع */
+html body #mz2130island .mz31-vp {
+  position: relative;
+  flex: none;
+  height: var(--mz31-vh);
+  margin-top: 8px;
+  overflow: hidden;
+  contain: strict;
+  transition: height var(--mz31-mo) var(--mz31-ez);
+}
+html body #mz2130island .mz31-trk {
+  display: flex;
+  align-items: flex-start;
+  height: 100%;
+  will-change: transform;
+  transition: none;
+}
+html body #mz2130island .mz31-pg {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  contain: layout paint;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+html body #mz2130island .mz31-pg::-webkit-scrollbar { width: 0; height: 0; }
+/* المحتوى الطبيعي لكل صفحة — يُقاس منه ارتفاع الصندوق */
+html body #mz2130island .mz31-pgbody {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+html body #mz2130island .mz31-pg[data-pg="update"] .mz31-pgbody { display: block; }
+
+/* ------------------------------------------------------------------ النبضة */
+html body #mz2130island .mz31-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    inset 0 0 22px 2px rgba(53, 242, 154, .55),
+    inset 0 0 6px 1px rgba(168, 255, 210, .55);
+}
+html[data-brand="lavender"] body #mz2130island .mz31-shell::after {
+  box-shadow:
+    inset 0 0 22px 2px rgba(201, 174, 255, .55),
+    inset 0 0 6px 1px rgba(240, 231, 255, .6);
+}
+html body #mz2130island.mz31-bump .mz31-shell::after {
+  animation: mz31Halo .62s cubic-bezier(.22, 1, .36, 1) 1 both;
+}
+
+/* ------------------------------------------------------------------ الحرارة */
+html.mz-idle #mz2130island,
+html.mz-idle #mz2130island *,
+html.mz-idle #mz2130island *::before,
+html.mz-idle #mz2130island *::after { animation-play-state: paused !important; }
+
+/* ===========================================================================
+   v101 — بطاقة «سعر البقالة»، بطاقات المتاجر القابلة للضغط، تنبيه المفتاح،
+   وإشعار انخفاض السعر أسفل الجزيرة.
+   =========================================================================== */
+
+/* ---------------------------------------------- سعر البقالة: بطاقة مرتّبة */
+html body #view .bqcard {
+  position: relative;
+  border-radius: 22px;
+  padding: 14px 14px 13px;
+  border: 1px solid rgba(255, 203, 90, .22);
+  background:
+    radial-gradient(120% 120% at 100% 0, rgba(255, 203, 90, .10), rgba(255, 203, 90, 0) 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 14px 30px -24px rgba(0, 0, 0, .9);
+}
+html[data-brand="lavender"] body #view .bqcard {
+  border-color: rgba(201, 174, 255, .26);
+  background:
+    radial-gradient(120% 120% at 100% 0, rgba(201, 174, 255, .12), rgba(201, 174, 255, 0) 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+}
+html body #view .bqcard .bqhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+html body #view .bqcard .bqhead .bqic {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  color: #06231A;
+  background: linear-gradient(150deg, #FFE7AE, #FFCB5A);
+  box-shadow: 0 8px 18px -12px rgba(255, 203, 90, .9), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+html[data-brand="lavender"] body #view .bqcard .bqhead .bqic {
+  background: linear-gradient(150deg, #EDE3FF, #C9AEFF);
+  color: #17092B;
+}
+html body #view .bqcard .bqttx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+html body #view .bqcard .bqttx b { font-size: 14.5px; font-weight: 800; color: rgba(255, 255, 255, .96); }
+html body #view .bqcard .bqttx small { font-size: 11.5px; color: rgba(255, 255, 255, .58); }
+html body #view .bqcard .bqempty {
+  margin: 4px 0 10px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, .66);
+}
+/* زر الإضافة: أيقونة + واحدة نظيفة (كانت ＋ داخل الزر مع علامة أخرى) */
+html body #view .bqcard .bqaddbtn {
+  width: 100%;
+  height: 44px;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px !important;
+  border: 1px solid rgba(53, 242, 154, .34) !important;
+  background: linear-gradient(150deg, rgba(53, 242, 154, .16), rgba(53, 242, 154, .05)) !important;
+  color: #E9FFF4 !important;
+  font-size: 13px;
+  font-weight: 800;
+  animation: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+html body #view .bqcard .bqaddbtn::before,
+html body #view .bqcard .bqaddbtn::after { content: none !important; display: none !important; animation: none !important; }
+html body #view .bqcard .bqaddbtn .bqplus {
+  position: relative;
+  width: 20px; height: 20px;
+  display: block;
+  border-radius: 7px;
+  font-size: 0;                 /* لا حرف: البلاس يُرسم بتدرّجين نظيفين */
+  line-height: 0;
+  overflow: hidden;
+  background: linear-gradient(150deg, #A8FFD2, #35F29A);
+  box-shadow: 0 4px 10px -6px rgba(53, 242, 154, .9);
+}
+html body #view .bqcard .bqaddbtn .bqplus::before,
+html body #view .bqcard .bqaddbtn .bqplus::after {
+  content: "" !important;
+  position: absolute;
+  background: #06231A;
+  border-radius: 1.5px;
+  display: block !important;
+  animation: none !important;
+}
+html body #view .bqcard .bqaddbtn .bqplus::before { left: 9.5px; top: 5px; width: 1.6px; height: 10px; }
+html body #view .bqcard .bqaddbtn .bqplus::after { left: 5px; top: 9.5px; height: 1.6px; width: 10px; }
+html[data-brand="lavender"] body #view .bqcard .bqaddbtn {
+  border-color: rgba(201, 174, 255, .36) !important;
+  background: linear-gradient(150deg, rgba(201, 174, 255, .18), rgba(201, 174, 255, .05)) !important;
+}
+html[data-brand="lavender"] body #view .bqcard .bqaddbtn .bqplus {
+  background: linear-gradient(150deg, #F0E7FF, #C9AEFF);
+}
+
+/* ------------------------------------- أسعار المتاجر: الصف كله قابل للضغط */
+html body #view .sr {
+  position: relative;
+  cursor: pointer;
+  transition: transform .14s ease, box-shadow .18s ease, border-color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+html body #view .sr::after {
+  content: "↗";
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px; height: 22px;
+  display: grid; place-items: center;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(168, 255, 210, .9);
+  background: rgba(53, 242, 154, .10);
+  border: 1px solid rgba(53, 242, 154, .22);
+  opacity: .75;
+  pointer-events: none;
+}
+html[data-brand="lavender"] body #view .sr::after {
+  color: rgba(240, 231, 255, .95);
+  background: rgba(201, 174, 255, .12);
+  border-color: rgba(201, 174, 255, .26);
+}
+html body #view .sr:active { transform: scale(.985); box-shadow: inset 0 0 0 1px rgba(53, 242, 154, .35); }
+
+/* --------------------------------------------- تنبيه «مفتاح Gemini اختياري» */
+html body .mz31-keynote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(53, 242, 154, .26);
+  background: linear-gradient(150deg, rgba(53, 242, 154, .12), rgba(53, 242, 154, .03));
+  color: #E9FFF4;
+}
+html body .mz31-keynote .kn-ic {
+  width: 30px; height: 30px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: rgba(53, 242, 154, .16);
+  font-size: 14px;
+}
+html body .mz31-keynote .kn-tx { min-width: 0; flex: 1 1 auto; }
+html body .mz31-keynote .kn-tx b { display: block; font-size: 12.5px; }
+html body .mz31-keynote .kn-tx small { display: block; font-size: 11px; line-height: 1.6; color: rgba(233, 255, 244, .72); }
+html body .mz31-keynote .kn-go {
+  flex: none;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(53, 242, 154, .3);
+  background: rgba(53, 242, 154, .14);
+  color: #D6FFEB;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+html body .mz31-keynote-float {
+  position: fixed;
+  z-index: 99997;
+  left: 10px; right: 10px;
+  top: calc(var(--mz-island-top, 6px) + 44px);
+  animation: mz31In .2s ease both;
+}
+html[data-brand="lavender"] body .mz31-keynote {
+  border-color: rgba(201, 174, 255, .3);
+  background: linear-gradient(150deg, rgba(201, 174, 255, .14), rgba(201, 174, 255, .03));
+}
+
+/* التبويبات: مؤشّر ومؤشّرات الصفحات بلا transition على left/width (Layout لكل إطار) */
+html body #mz2130island .mz31-ink { transition: none !important; }
+html body #mz2130island .mz31-dots i { transition: none !important; }
+html body #mz2130island .mz31-tab { transition: none !important; }
+
+/* ===========================================================================
+   v102 — إصلاحات هذه الجولة
+   =========================================================================== */
+
+/* ------------------------------------------------------------- ① «+» مكررة
+   `#bqCard .bqplus` في الورقة الأساسية يفرض ‎font-size:17px !important‎
+   و‎background … !important‎، فيُرسم حرف «＋» فوق البلاس المرسومة بـ CSS
+   (علامتان متطابقتان) ويبقى أثر داكن أسفل الدائرة. نُلغي الحرف تماماً
+   ونُبقي بلاس واحدة مرسومة بتدرّجين، بلا حرف ولا ظل إضافي. */
+html body #view #bqCard .bqaddbtn .bqplus {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  font-weight: 0 !important;
+  letter-spacing: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  display: block !important;
+  overflow: hidden !important;
+  border-radius: 7px !important;
+  background: linear-gradient(150deg, #A8FFD2, #35F29A) !important;
+  box-shadow: 0 4px 10px -6px rgba(53, 242, 154, .9) !important;
+  text-indent: -999px !important;
+  contain: paint;
+}
+html body #view #bqCard .bqaddbtn .bqplus::before,
+html body #view #bqCard .bqaddbtn .bqplus::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  background: #06231A !important;
+  border-radius: 1.5px !important;
+  animation: none !important;
+}
+html body #view #bqCard .bqaddbtn .bqplus::before { left: 9.2px !important; top: 5px !important; width: 1.6px !important; height: 10px !important; }
+html body #view #bqCard .bqaddbtn .bqplus::after { left: 5px !important; top: 9.2px !important; width: 10px !important; height: 1.6px !important; }
+html[data-brand="lavender"] body #view #bqCard .bqaddbtn .bqplus {
+  background: linear-gradient(150deg, #F0E7FF, #C9AEFF) !important;
+}
+html[data-brand="lavender"] body #view #bqCard .bqaddbtn .bqplus::before,
+html[data-brand="lavender"] body #view #bqCard .bqaddbtn .bqplus::after { background: #1B0E33 !important; }
+
+/* ------------------------------------- ② لا ومضة سوداء بين التبويبات (#25287)
+   `#view.pg` في الصفحة نفسها يدخل بحركة `pageIn` تبدأ من opacity:0 — فيُفرغ
+   الشاشة تماماً كلما بدّل عبدالله تبويباً سفلياً فتبدو «ومضة سوداء».
+   في التنقل بين التبويبات (data-nav="tab") نستبدلها بحركة موضع فقط:
+   المحتوى الجديد يُرسم فوراً بالكامل (بلا أي إطار فارغ) وينزلق 6px. */
+@keyframes mz102TabIn {
+  from { transform: translate3d(0, 6px, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+@keyframes mz102TabInSteady {
+  from { transform: none; }
+  to   { transform: none; }
+}
+html body #view.pg[data-nav="tab"] {
+  animation: mz102TabIn .20s cubic-bezier(.22, 1, .36, 1) both !important;
+  opacity: 1 !important;
+  will-change: transform;
+}
+html body #view.pg[data-nav="none"] {
+  animation: none !important;
+  opacity: 1 !important;
+}
+/* أثناء التنقل بين التبويبات: لا شفافية على أي طبقة وسيطة */
+html body.mz-tabnav #scroll,
+html body.mz-tabnav #view { opacity: 1 !important; }

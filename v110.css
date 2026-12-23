@@ -1,0 +1,170 @@
+/* ===========================================================================
+   ميزان v110 — 2.12.21-exact-port
+   ---------------------------------------------------------------------------
+   طبقة فوق v109 (تُلحق بها في mezan-unified.css بعد v109.css):
+     1) الدرج (الشريط الجانبي): إزالة `contain: paint` و`will-change: transform`
+        الدائمين عن #drawerbg/#drawer — كانا يُظهران اللوحة داكنة فارغة تماماً
+        على WebView أثناء الانزلاق (نفس سبب 2.7.6 الموثّق في الحمولة). اللوحة
+        الآن تنزلق بانتقال transform خفيف 260ms بمحتواها الكامل فوراً.
+     2) صورة «عائلة ميزان»: حاوية بلا خلفية بيضاء/ملوّنة في كل الثيمات
+        (ليل/نهار · زمردي/لافندر) فلا يظهر المربع الأبيض حول الشخصيات،
+        ومقاس أكبر (52px في بطاقة الرئيسية · 64px في هيدر العائلة) وحدّة أوضح.
+   =========================================================================== */
+
+/* ===========================================================================
+   1) الدرج — لوحة بلا contain:paint ولا will-change دائم (كانت تُرسم فارغة)
+   =========================================================================== */
+html body #drawerbg#drawerbg {
+  contain: layout style !important;
+  will-change: auto !important;
+  background: transparent !important;
+  opacity: 1 !important;
+}
+html body #drawerbg#drawerbg #drawer {
+  contain: layout style !important;
+  will-change: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 1 !important;
+  transform: translate3d(103%, 0, 0) !important;
+  transition: transform 260ms cubic-bezier(.22, 1, .28, 1) !important;
+}
+html[dir="ltr"] body #drawerbg#drawerbg #drawer {
+  transform: translate3d(-103%, 0, 0) !important;
+}
+html body #drawerbg#drawerbg.show #drawer,
+html[dir="ltr"] body #drawerbg#drawerbg.show #drawer {
+  transform: translate3d(0, 0, 0) !important;
+}
+html body #drawerbg#drawerbg.mz76-drag #drawer,
+html[dir="ltr"] body #drawerbg#drawerbg.mz76-drag #drawer {
+  transition: none !important;
+  transform: translate3d(var(--mz-drag-x, 0px), 0, 0) !important;
+}
+/* الخلفية المعتمة طبقة مستقلة خلف اللوحة دائماً */
+html body #drawerbg#drawerbg::before {
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+/* عند فتح الدرج: الخلفية المعتمة تظهر سريعاً بلا حجب المحتوى */
+html body #drawerbg#drawerbg.show::before {
+  opacity: var(--mz-veil, .58) !important;
+  transition: opacity 220ms cubic-bezier(.22, 1, .30, 1) !important;
+}
+
+/* ===========================================================================
+   2) صورة «عائلة ميزان» — بلا خلفية بيضاء في الحاوية، أكبر وأوضح
+   =========================================================================== */
+html body .famhome .fh,
+html body #drawer .dfam .de,
+html body .famhero .fhava,
+html body .famhub .fhava,
+html body #famPanel .fhava,
+html body .mz2120-chat-ava {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .30)) !important;
+}
+html[data-brand="lavender"] body .famhome .fh,
+html[data-brand="lavender"] body #drawer .dfam .de,
+html[data-brand="lavender"] body .famhero .fhava,
+html[data-brand="lavender"] body .famhub .fhava,
+html[data-brand="lavender"] body #famPanel .fhava,
+html[data-brand="lavender"] body .mz2120-chat-ava,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .famhome .fh,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #drawer .dfam .de,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .famhero .fhava,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .famhub .fhava,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #famPanel .fhava,
+html[data-mzlight="1"]:not([data-brand="lavender"]) body .mz2120-chat-ava,
+html[data-mzlight="1"][data-brand="lavender"] body .famhome .fh,
+html[data-mzlight="1"][data-brand="lavender"] body #drawer .dfam .de,
+html[data-mzlight="1"][data-brand="lavender"] body .famhero .fhava,
+html[data-mzlight="1"][data-brand="lavender"] body .famhub .fhava,
+html[data-mzlight="1"][data-brand="lavender"] body #famPanel .fhava,
+html[data-mzlight="1"][data-brand="lavender"] body .mz2120-chat-ava {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+/* اللافندر (سابقاً كان html[data-brand="lavender"] .famhome .fh { filter:none } بأولوية أعلى) */
+html[data-brand="lavender"] body .famhome .fh,
+html[data-brand="lavender"] body #drawer .dfam .de,
+html[data-brand="lavender"] body .famhero .fhava,
+html[data-brand="lavender"] body .famhub .fhava,
+html[data-brand="lavender"] body #famPanel .fhava,
+html[data-brand="lavender"] body .mz2120-chat-ava {
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .32)) !important;
+}
+html[data-mzlight="1"] body .famhome .fh,
+html[data-mzlight="1"] body #drawer .dfam .de,
+html[data-mzlight="1"] body .famhero .fhava,
+html[data-mzlight="1"] body .famhub .fhava,
+html[data-mzlight="1"] body #famPanel .fhava,
+html[data-mzlight="1"] body .mz2120-chat-ava,
+html[data-mzlight="1"][data-brand="lavender"] body .famhome .fh,
+html[data-mzlight="1"][data-brand="lavender"] body #drawer .dfam .de,
+html[data-mzlight="1"][data-brand="lavender"] body .famhero .fhava,
+html[data-mzlight="1"][data-brand="lavender"] body .famhub .fhava,
+html[data-mzlight="1"][data-brand="lavender"] body #famPanel .fhava,
+html[data-mzlight="1"][data-brand="lavender"] body .mz2120-chat-ava {
+  filter: drop-shadow(0 4px 8px rgba(30, 20, 70, .20)) !important;
+}
+/* المقاسات: البطاقة 52px · الهيدر 64px · بقية المواضع 58–48px */
+html body .famhome .fh {
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  border-radius: 16px !important;
+}
+html body .famhero .fhava,
+html body .famhub .famhero .fhava,
+html[data-brand] body .famhub .famhero .fhava {
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  border-radius: 20px !important;
+}
+html body .famhub .fhava,
+html body #famPanel .fhava,
+html body .mz2120-chat-ava {
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  border-radius: 18px !important;
+}
+html body #drawer .dfam .de {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  border-radius: 14px !important;
+}
+html body .famhome .fh img.mz-fam-ico,
+html body .famhome .fh img.mz2128-famimg,
+html body .famhome .fh img,
+html body #drawer .dfam .de img.mz-fam-ico,
+html body #drawer .dfam .de img.mz2128-famimg,
+html body #drawer .dfam .de img,
+html body .famhero .fhava img.mz2128-famimg,
+html body .famhub .fhava img.mz2128-famimg,
+html body #famPanel .fhava img.mz2128-famimg,
+html body .mz2120-chat-ava img.mz2128-famimg,
+html body .famhero .fhava img,
+html body .famhub .fhava img,
+html body #famPanel .fhava img,
+html body .mz2120-chat-ava img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  image-rendering: auto !important;
+}

@@ -1,0 +1,670 @@
+/* ===========================================================================
+   ميزان v115 — 2.12.26-exact-port
+   ---------------------------------------------------------------------------
+   طبقة فوق v114 (تُلحق في mezan-unified.css بعد v114.css):
+     1) الشريط السفلي: خط صغير تحت اسم التبويب النشط + توهّج ثابت خفيف حول
+        .mz111-pill بلون الثيم + إخفاء أنعم (360ms) لا يقع إلا بنزول متعمد.
+     2) الجزيرة التفاعلية: التصميم المرجعي الجديد (× دائري + ميزان · حيّ +
+        شريط تبويبات كبسولي + شبكة وصول سريع 3×2 ببطاقات وأيقونات داخل مربعات
+        ملوّنة + مؤشر صفحات) بألوان الثيمات الأربعة مع الحفاظ على حركة 200ms.
+     3) «أبطال ميزان»: بطاقة الدرج + صفحة المتصدرين (تقدّم + شارات + مراكز أولى).
+     4) المتاجر المرتبطة الجديدة في صفحة المتاجر وصفحة المتجر.
+     5) شارات المساهم/التوثيق الأزرق.
+   =========================================================================== */
+
+/* ===========================================================================
+   0) متغيّرات الهوية لطبقة v115 (تُقرأ في كل المكوّنات أدناه)
+   =========================================================================== */
+html {
+  --mz115-acc: #34D399;
+  --mz115-acc2: #5EE2A4;
+  --mz115-acc-ink: #04231A;
+  --mz115-soft: rgba(52, 211, 153, .13);
+  --mz115-soft2: rgba(52, 211, 153, .08);
+  --mz115-card: rgba(255, 255, 255, .055);
+  --mz115-card2: rgba(255, 255, 255, .03);
+  --mz115-line: rgba(255, 255, 255, .11);
+  --mz115-ink: #EEFFF6;
+  --mz115-mut: #9DB8AC;
+  --mz115-glow: rgba(52, 211, 153, .42);
+  --mz115-shadow: rgba(0, 0, 0, .42);
+}
+html[data-brand="lavender"] {
+  --mz115-acc: #A78BFA;
+  --mz115-acc2: #C4AEFF;
+  --mz115-acc-ink: #1A0E36;
+  --mz115-soft: rgba(167, 139, 250, .15);
+  --mz115-soft2: rgba(167, 139, 250, .09);
+  --mz115-ink: #F6F1FF;
+  --mz115-mut: #BDB0DC;
+  --mz115-glow: rgba(167, 139, 250, .46);
+  --mz115-shadow: rgba(8, 4, 22, .46);
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) {
+  --mz115-acc: #0E9F6E;
+  --mz115-acc2: #10B981;
+  --mz115-acc-ink: #FFFFFF;
+  --mz115-soft: rgba(16, 185, 129, .10);
+  --mz115-soft2: rgba(16, 185, 129, .06);
+  --mz115-card: #FFFFFF;
+  --mz115-card2: #F7FBF9;
+  --mz115-line: rgba(15, 23, 42, .10);
+  --mz115-ink: #0F1F18;
+  --mz115-mut: #5B7268;
+  --mz115-glow: rgba(16, 185, 129, .30);
+  --mz115-shadow: rgba(6, 60, 38, .18);
+}
+html[data-mzlight="1"][data-brand="lavender"] {
+  --mz115-acc: #7460E6;
+  --mz115-acc2: #8B74F5;
+  --mz115-acc-ink: #FFFFFF;
+  --mz115-soft: rgba(116, 96, 230, .10);
+  --mz115-soft2: rgba(116, 96, 230, .06);
+  --mz115-card: #FFFFFF;
+  --mz115-card2: #FAF7FF;
+  --mz115-line: rgba(60, 40, 130, .10);
+  --mz115-ink: #1D1236;
+  --mz115-mut: #6A5F86;
+  --mz115-glow: rgba(124, 92, 246, .32);
+  --mz115-shadow: rgba(40, 20, 100, .16);
+}
+
+/* ===========================================================================
+   1) الشريط السفلي
+   =========================================================================== */
+
+/* 1.1 الخط الصغير تحت اسم التبويب النشط (~18×2.5px) بلون الثيم */
+html body #nav#nav.navin.navin a.ni > span[data-nav-lbl],
+html body #nav#nav.navin.navin a.ni > span:not(.cb) {
+  position: relative !important;
+}
+html body #nav#nav.navin.navin a.ni > span[data-nav-lbl]::after,
+html body #nav#nav.navin.navin a.ni > span:not(.cb)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4.5px;
+  width: 18px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: var(--mz115-acc);
+  box-shadow: 0 0 8px var(--mz115-glow);
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: 50% 50%;
+  opacity: 0;
+  transition: transform var(--mz-dur-card, 260ms) cubic-bezier(.22, 1.2, .36, 1), opacity var(--mz-dur-icon, 190ms) ease;
+  pointer-events: none;
+}
+html body #nav#nav.navin.navin a.ni.on > span[data-nav-lbl]::after,
+html body #nav#nav.navin.navin a.ni.active > span[data-nav-lbl]::after,
+html body #nav#nav.navin.navin a.ni.on > span:not(.cb)::after,
+html body #nav#nav.navin.navin a.ni.active > span:not(.cb)::after {
+  transform: translateX(-50%) scaleX(1);
+  opacity: 1;
+}
+html.mz-reduce body #nav#nav.navin.navin a.ni > span::after { transition: none !important; }
+
+/* 1.2 توهّج خفيف ثابت حول الكبسولة بلون الثيم (بلا أي حركة/أنيميشن) */
+html body #nav#nav.navin.navin .mz111-pill,
+html body #nav#nav.navin.navin .mz111-pill.mz111-dock {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .44),
+    inset 0 2px 5px -2px rgba(210, 255, 236, .16),
+    inset 0 -1px 0 rgba(255, 255, 255, .13),
+    inset 0 -12px 20px -14px rgba(56, 222, 160, .22),
+    0 16px 34px -10px rgba(0, 0, 0, .48),
+    0 3px 8px rgba(0, 0, 0, .22),
+    0 0 22px -6px var(--mz115-glow) !important;
+}
+html[data-brand="lavender"] body #nav#nav.navin.navin .mz111-pill {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .44),
+    inset 0 2px 5px -2px rgba(228, 216, 255, .16),
+    inset 0 -1px 0 rgba(255, 255, 255, .13),
+    inset 0 -12px 20px -14px rgba(150, 120, 250, .22),
+    0 16px 34px -10px rgba(0, 0, 0, .48),
+    0 3px 8px rgba(0, 0, 0, .22),
+    0 0 22px -6px var(--mz115-glow) !important;
+}
+html[data-mzlight="1"] body #nav#nav.navin.navin .mz111-pill {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .96),
+    inset 0 2px 5px -2px rgba(255, 255, 255, .55),
+    inset 0 -1px 0 rgba(255, 255, 255, .55),
+    inset 0 -12px 20px -14px rgba(16, 160, 110, .16),
+    0 14px 30px -10px rgba(16, 54, 40, .22),
+    0 3px 8px rgba(16, 54, 40, .10),
+    0 0 22px -6px var(--mz115-glow) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav#nav.navin.navin .mz111-pill {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .96),
+    inset 0 2px 5px -2px rgba(255, 255, 255, .55),
+    inset 0 -1px 0 rgba(255, 255, 255, .55),
+    inset 0 -12px 20px -14px rgba(120, 90, 230, .14),
+    0 14px 30px -10px rgba(40, 24, 90, .20),
+    0 3px 8px rgba(40, 24, 90, .09),
+    0 0 22px -6px var(--mz115-glow) !important;
+}
+
+/* 1.3 إخفاء/إظهار أنعم: الاختفاء 360ms cubic-bezier(.22,1,.36,1) والظهور فوري ناعم */
+html body #app > nav.nav,
+html body #nav#nav.navin {
+  transition:
+    transform 240ms cubic-bezier(.22, 1, .36, 1),
+    opacity 200ms ease 0ms !important;
+}
+html body #app > nav.nav.mz111-hide,
+html body #nav#nav.navin.mz111-hide,
+html body #nav#nav.navin.mz111-dock.mz111-hide {
+  transform: translate3d(0, calc(100% + 28px), 0) scale(.94) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition:
+    transform 360ms cubic-bezier(.22, 1, .36, 1),
+    opacity 300ms ease !important;
+}
+html[data-mzlight="1"] body #nav#nav.navin.navin a.ni.on > span[data-nav-lbl]::after,
+html[data-mzlight="1"] body #nav#nav.navin.navin a.ni.active > span[data-nav-lbl]::after {
+  box-shadow: 0 0 8px var(--mz115-glow);
+}
+
+/* ===========================================================================
+   2) الجزيرة التفاعلية — التصميم المرجعي الجديد
+   =========================================================================== */
+html body #mz2130island {
+  --mzi-bg1: #244639;
+  --mzi-bg2: #183329;
+  --mzi-bg3: #143026;
+  --mzi-line: rgba(140, 255, 204, .16);
+  --mzi-ink: #F2FFF8;
+  --mzi-mut: #B4CFC2;
+  --mzi-acc: #5FF0AE;
+  --mzi-acc2: #2ED889;
+  --mzi-acc-ink: #05271C;
+  --mzi-tabbar: #1B3A2E;
+  --mzi-tabbar-line: rgba(255, 255, 255, .05);
+  --mzi-card: #244636;
+  --mzi-card2: #1D3B2E;
+  --mzi-card-line: rgba(255, 255, 255, .07);
+  --mzi-tile: #2F5644;
+  --mzi-icon: #5FF0AE;
+  --mzi-dot: #3FE39A;
+  --mzi-shadow: 0 24px 48px -24px rgba(0, 0, 0, .92), 0 0 36px -22px rgba(53, 242, 154, .6);
+}
+html[data-brand="lavender"] body #mz2130island {
+  --mzi-bg1: #332A56;
+  --mzi-bg2: #292046;
+  --mzi-bg3: #221A3C;
+  --mzi-line: rgba(196, 174, 255, .18);
+  --mzi-ink: #F6F1FF;
+  --mzi-mut: #C2B5E0;
+  --mzi-acc: #A98CFF;
+  --mzi-acc2: #8B6BF5;
+  --mzi-acc-ink: #1A0E36;
+  --mzi-tabbar: #271F44;
+  --mzi-tabbar-line: rgba(255, 255, 255, .05);
+  --mzi-card: #352B59;
+  --mzi-card2: #2C244C;
+  --mzi-card-line: rgba(255, 255, 255, .07);
+  --mzi-tile: #3F3368;
+  --mzi-icon: #B195FF;
+  --mzi-dot: #B195FF;
+  --mzi-shadow: 0 24px 48px -24px rgba(0, 0, 0, .92), 0 0 36px -22px rgba(186, 156, 255, .55);
+}
+html[data-mzlight="1"] body #mz2130island {
+  --mzi-bg1: #FFFFFF;
+  --mzi-bg2: #F7FBF9;
+  --mzi-bg3: #F2FAF6;
+  --mzi-line: rgba(15, 120, 84, .16);
+  --mzi-ink: #0F1F18;
+  --mzi-mut: #5B7268;
+  --mzi-acc: #16C784;
+  --mzi-acc2: #0FAF72;
+  --mzi-acc-ink: #04231A;
+  --mzi-tabbar: #EEF4F1;
+  --mzi-tabbar-line: rgba(15, 23, 42, .05);
+  --mzi-card: #FFFFFF;
+  --mzi-card2: #FBFEFC;
+  --mzi-card-line: rgba(15, 23, 42, .08);
+  --mzi-tile: #E1F6EC;
+  --mzi-icon: #0FAE74;
+  --mzi-dot: #0FC27F;
+  --mzi-shadow: 0 20px 36px -24px rgba(6, 60, 38, .36), 0 8px 20px -14px rgba(6, 60, 38, .16);
+}
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island {
+  --mzi-bg1: #FFFFFF;
+  --mzi-bg2: #FBF9FF;
+  --mzi-bg3: #F7F3FF;
+  --mzi-line: rgba(90, 60, 190, .16);
+  --mzi-ink: #1D1236;
+  --mzi-mut: #6A5F86;
+  --mzi-acc: #7A66E8;
+  --mzi-acc2: #6B56E0;
+  --mzi-acc-ink: #FFFFFF;
+  --mzi-tabbar: #F0EBFA;
+  --mzi-tabbar-line: rgba(60, 40, 130, .05);
+  --mzi-card: #FFFFFF;
+  --mzi-card2: #FCFAFF;
+  --mzi-card-line: rgba(60, 40, 130, .09);
+  --mzi-tile: #EDE5FC;
+  --mzi-icon: #7A66E8;
+  --mzi-dot: #8B74F5;
+  --mzi-shadow: 0 20px 36px -24px rgba(40, 20, 100, .28), 0 8px 20px -14px rgba(40, 20, 100, .12);
+}
+
+/* 2.1 زجاج اللوحة المفتوحة .mz31-shell (يبقى نفس انتقال v114 200ms على GPU) */
+html body #mz2130island[data-open="1"] .mz31-shell {
+  background-color: var(--mzi-bg2) !important;
+  background-image: linear-gradient(180deg, var(--mzi-bg1) 0%, var(--mzi-bg2) 52%, var(--mzi-bg3) 100%) !important;
+  border: 1px solid var(--mzi-line) !important;
+  border-radius: 26px !important;
+  box-shadow: var(--mzi-shadow), inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+}
+html body #mz2130island .mz31-shell {
+  border-radius: 26px !important;
+}
+/* 2.2 كبسولة مغلقة (v114 يجعل capring زجاجها الكامل) */
+html body #mz2130island .mz31-capring {
+  background-color: var(--mzi-bg2) !important;
+  background-image: linear-gradient(180deg, var(--mzi-bg1) 0%, var(--mzi-bg2) 100%) !important;
+  border: 1px solid var(--mzi-line) !important;
+  box-shadow:
+    0 8px 20px -14px rgba(0, 0, 0, .55),
+    0 0 18px -12px var(--mzi-dot),
+    inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+}
+html[data-mzlight="1"] body #mz2130island .mz31-capring {
+  box-shadow:
+    0 8px 20px -14px rgba(6, 60, 38, .24),
+    0 0 18px -12px var(--mzi-dot),
+    inset 0 1px 0 rgba(255, 255, 255, .95) !important;
+}
+html body #mz2130island[data-open="1"] .mz31-capring { opacity: 0 !important; }
+
+/* 2.3 الصف العلوي: × دائري يسار + نقطة متوهجة + «ميزان · حيّ» يمين */
+html body #mz2130island .mz31-head {
+  height: var(--mz31-h) !important;
+  padding: 0 16px !important;
+}
+html body #mz2130island .mz31-head .mz31-side { gap: 7px !important; }
+html body #mz2130island[data-open="1"] .mz31-head .mz31-side:first-of-type {
+  transform: none !important;
+}
+html body #mz2130island .mz31-tx {
+  max-width: 210px !important;
+  font: 800 14.5px/1 var(--font-text, system-ui), sans-serif !important;
+  color: var(--mzi-ink) !important;
+  -webkit-text-fill-color: var(--mzi-ink) !important;
+  letter-spacing: -.2px !important;
+}
+html body #mz2130island .mz31-tx .mz-lab {
+  font-style: normal !important;
+  font-weight: 800 !important;
+  color: var(--mzi-ink) !important;
+  -webkit-text-fill-color: var(--mzi-ink) !important;
+}
+html body #mz2130island .mz31-dot {
+  width: 8px !important;
+  height: 8px !important;
+  background: radial-gradient(circle at 34% 30%, #FFFFFF 0%, var(--mzi-dot) 52%, var(--mzi-acc2) 100%) !important;
+  box-shadow: 0 0 10px 1px var(--mzi-dot), 0 0 3px var(--mzi-dot) !important;
+}
+html body #mz2130island .mz31-x {
+  width: 28px !important;
+  height: 28px !important;
+  inset-inline-end: 12px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--mzi-card-line) !important;
+  background: var(--mzi-card) !important;
+  color: var(--mzi-ink) !important;
+  -webkit-text-fill-color: var(--mzi-ink) !important;
+  font: 700 12.5px/1 var(--font-text, system-ui), sans-serif !important;
+  box-shadow: 0 2px 8px -4px rgba(0, 0, 0, .35) !important;
+  display: grid !important;
+  place-items: center !important;
+}
+html[data-mzlight="1"] body #mz2130island .mz31-x {
+  background: #FFFFFF !important;
+  border-color: var(--mzi-card-line) !important;
+  box-shadow: 0 2px 8px -4px rgba(6, 60, 38, .18) !important;
+}
+
+/* 2.4 شريط التبويبات الكبسولي */
+html body #mz2130island .mz31-panel { padding: 0 12px 10px !important; }
+html body #mz2130island .mz31-tabs,
+html[data-mzlight="1"] body #mz2130island .mz31-tabs,
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island .mz31-tabs {
+  height: 38px !important;
+  padding: 3px !important;
+  border-radius: 14px !important;
+  background: var(--mzi-tabbar) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--mzi-tabbar-line), inset 0 1px 2px rgba(0, 0, 0, .10) !important;
+  border: 0 !important;
+}
+html body #mz2130island .mz31-tab {
+  border-radius: 11px !important;
+  font: 700 12px/1 var(--font-text, system-ui), sans-serif !important;
+  color: var(--mzi-mut) !important;
+  -webkit-text-fill-color: var(--mzi-mut) !important;
+  letter-spacing: -.1px !important;
+}
+html body #mz2130island .mz31-tab[aria-selected="true"],
+html[data-mzlight="1"] body #mz2130island .mz31-tab[aria-selected="true"],
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island .mz31-tab[aria-selected="true"] {
+  color: var(--mzi-acc-ink) !important;
+  -webkit-text-fill-color: var(--mzi-acc-ink) !important;
+  font-weight: 800 !important;
+}
+html body #mz2130island .mz31-ink {
+  border-radius: 11px !important;
+  background: linear-gradient(180deg, var(--mzi-acc) 0%, var(--mzi-acc2) 100%) !important;
+  box-shadow: 0 6px 14px -8px var(--mzi-dot), inset 0 1px 0 rgba(255, 255, 255, .38) !important;
+}
+html[data-brand="lavender"] body #mz2130island .mz31-ink {
+  background: linear-gradient(180deg, var(--mzi-acc) 0%, var(--mzi-acc2) 100%) !important;
+  box-shadow: 0 6px 14px -8px var(--mzi-dot), inset 0 1px 0 rgba(255, 255, 255, .34) !important;
+}
+
+/* 2.5 شبكة الوصول السريع 3×2: بطاقات مدوّرة وأيقونات داخل مربعات ملوّنة */
+html body #mz2130island .mz31-acts {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+}
+html body #mz2130island .mz31-act,
+html[data-mzlight="1"] body #mz2130island .mz31-act,
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island .mz31-act {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-height: 86px !important;
+  padding: 10px 4px 9px !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--mzi-card-line) !important;
+  background: linear-gradient(180deg, var(--mzi-card) 0%, var(--mzi-card2) 100%) !important;
+  background-image: linear-gradient(180deg, var(--mzi-card) 0%, var(--mzi-card2) 100%) !important;
+  box-shadow: 0 4px 12px -8px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+  overflow: hidden !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+html[data-mzlight="1"] body #mz2130island .mz31-act {
+  box-shadow: 0 6px 14px -10px rgba(6, 60, 38, .22), inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+}
+html body #mz2130island .mz31-act svg,
+html body #mz2130island .mz31-act[data-hot="1"] svg,
+html[data-brand="lavender"] body #mz2130island .mz31-act svg,
+html[data-brand="lavender"] body #mz2130island .mz31-act[data-hot="1"] svg,
+html[data-mzlight="1"] body #mz2130island .mz31-act svg {
+  width: 44px !important;
+  height: 44px !important;
+  padding: 11px !important;
+  box-sizing: border-box !important;
+  border-radius: 14px !important;
+  background: var(--mzi-tile) !important;
+  stroke: var(--mzi-icon) !important;
+  filter: none !important;
+  flex: none !important;
+}
+html body #mz2130island .mz31-act span,
+html[data-mzlight="1"] body #mz2130island .mz31-act span {
+  font: 700 11.5px/1.2 var(--font-text, system-ui), sans-serif !important;
+  color: var(--mzi-ink) !important;
+  -webkit-text-fill-color: var(--mzi-ink) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+html body #mz2130island .mz31-act:active {
+  transform: scale(.965) !important;
+  border-color: var(--mzi-line) !important;
+}
+
+/* 2.5b تبويب «وصول سريع»: بلا شريط الحالة الحيّة — الصف التالي مباشرة الشبكة */
+html body #mz2130island.mz31-quicktab .mz31-livebar,
+html body #mz2130island.mz31-quicktab .mz31-vp { margin-top: 0 !important; }
+html body #mz2130island.mz31-quicktab .mz31-livebar { display: none !important; }
+
+/* 2.6 مؤشر الصفحات: 3 نقاط + كبسولة ممتدة للنشط بلون الثيم */
+html body #mz2130island .mz31-dots {
+  direction: ltr !important;
+  gap: 6px !important;
+  height: 18px !important;
+  margin-top: 8px !important;
+}
+html body #mz2130island .mz31-dots i {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 999px !important;
+  background: var(--mzi-mut) !important;
+  opacity: .55 !important;
+  transition: width 240ms cubic-bezier(.22, 1.2, .36, 1), opacity 200ms ease, background 200ms ease !important;
+}
+html body #mz2130island .mz31-dots i.on,
+html[data-brand="lavender"] body #mz2130island .mz31-dots i.on {
+  width: 22px !important;
+  background: linear-gradient(90deg, var(--mzi-acc2), var(--mzi-acc)) !important;
+  box-shadow: 0 0 10px -2px var(--mzi-dot) !important;
+  opacity: 1 !important;
+}
+
+/* 2.7 باقي تبويبات الجزيرة في النهاري: نص داكن واضح (لا يغلب عليه أزرق v113) */
+html[data-mzlight="1"] body #mz2130island .mz31-count,
+html[data-mzlight="1"] body #mz2130island .mz31-mini,
+html[data-mzlight="1"] body #mz2130island .mz31-lb {
+  color: var(--mzi-mut) !important;
+  -webkit-text-fill-color: var(--mzi-mut) !important;
+}
+
+/* ===========================================================================
+   3) «أبطال ميزان» — بطاقة الدرج + صفحة المتصدرين
+   =========================================================================== */
+
+/* 3.1 بطاقة الدرج أسفل بطاقة الحساب مباشرة */
+#mz115HeroCard.duser.mz115-hero-card {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 8px 0 4px !important;
+  padding: 11px 12px !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--mz115-line) !important;
+  background: linear-gradient(135deg, var(--mz115-soft) 0%, var(--mz115-card2) 62%, var(--mz115-card) 100%) !important;
+  background-image: linear-gradient(135deg, var(--mz115-soft) 0%, var(--mz115-card2) 62%, var(--mz115-card) 100%) !important;
+  box-shadow: 0 10px 24px -18px var(--mz115-shadow), inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+  color: var(--mz115-ink) !important;
+  -webkit-text-fill-color: var(--mz115-ink) !important;
+  text-align: start !important;
+  cursor: pointer !important;
+}
+html[data-mzlight="1"] #mz115HeroCard.duser.mz115-hero-card {
+  background: linear-gradient(135deg, var(--mz115-soft) 0%, #FFFFFF 60%, var(--mz115-card2) 100%) !important;
+  background-image: linear-gradient(135deg, var(--mz115-soft) 0%, #FFFFFF 60%, var(--mz115-card2) 100%) !important;
+  box-shadow: 0 10px 24px -18px var(--mz115-shadow), inset 0 1px 0 #FFFFFF !important;
+}
+.mz115-hc-ic {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, var(--mz115-acc2), var(--mz115-acc));
+  color: var(--mz115-acc-ink);
+  -webkit-text-fill-color: var(--mz115-acc-ink);
+  box-shadow: 0 6px 14px -8px var(--mz115-glow), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.mz115-hc-ic svg { width: 22px; height: 22px; display: block; }
+.mz115-hc-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mz115-hc-tx b { font: 800 14px/1.3 var(--font-text, system-ui), sans-serif; color: var(--mz115-ink); -webkit-text-fill-color: var(--mz115-ink); }
+.mz115-hc-tx small { font: 600 11px/1.45 var(--font-text, system-ui), sans-serif; color: var(--mz115-mut) !important; -webkit-text-fill-color: var(--mz115-mut) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mz115-hc-chev { flex: none; display: grid; place-items: center; color: var(--mz115-mut); line-height: 1; }
+.mz115-hc-chev svg { width: 16px; height: 16px; display: block; }
+
+/* 3.2 صفحة أبطال ميزان */
+.mz115-heroes { display: block; }
+.mz115-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 16px;
+  margin: 0 0 12px;
+  border: 1px solid var(--mz115-line);
+  background: linear-gradient(180deg, var(--mz115-card) 0%, var(--mz115-card2) 100%);
+  background-image: linear-gradient(180deg, var(--mz115-card) 0%, var(--mz115-card2) 100%);
+  box-shadow: 0 14px 30px -22px var(--mz115-shadow), inset 0 1px 0 rgba(255, 255, 255, .08);
+  color: var(--mz115-ink);
+  -webkit-text-fill-color: var(--mz115-ink);
+}
+html[data-mzlight="1"] .mz115-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--mz115-card2) 100%);
+  background-image: linear-gradient(180deg, #FFFFFF 0%, var(--mz115-card2) 100%);
+  box-shadow: 0 16px 32px -24px var(--mz115-shadow), inset 0 1px 0 #FFFFFF;
+}
+.mz115-hero-top { display: flex; align-items: center; gap: 12px; }
+.mz115-trophy {
+  flex: none; width: 52px; height: 52px; border-radius: 17px; display: grid; place-items: center;
+  background: linear-gradient(155deg, #FFE08A 0%, #F6B93B 54%, #D98A0C 100%);
+  color: #3A2500; -webkit-text-fill-color: #3A2500;
+  box-shadow: 0 10px 20px -10px rgba(217, 138, 12, .65), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.mz115-trophy svg { width: 28px; height: 28px; display: block; }
+.mz115-hero-top h1 { margin: 0; font: 900 21px/1.2 var(--font-text, system-ui), sans-serif; color: var(--mz115-ink); -webkit-text-fill-color: var(--mz115-ink); }
+.mz115-hero-top p { margin: 4px 0 0; font: 600 11.5px/1.6 var(--font-text, system-ui), sans-serif; color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut); }
+.mz115-my-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.mz115-stat {
+  border-radius: 16px; padding: 10px 6px 9px; text-align: center;
+  background: var(--mz115-soft2);
+  border: 1px solid var(--mz115-line);
+}
+.mz115-stat b { display: block; font: 900 19px/1.1 var(--font-text, system-ui), sans-serif; color: var(--mz115-acc); -webkit-text-fill-color: var(--mz115-acc); font-variant-numeric: tabular-nums; }
+.mz115-stat span { display: block; margin-top: 3px; font: 700 10.5px/1.35 var(--font-text, system-ui), sans-serif; color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut); }
+
+.mz115-progwrap { margin-top: 14px; }
+.mz115-progtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 700 11.5px/1.4 var(--font-text, system-ui), sans-serif; color: var(--mz115-ink); -webkit-text-fill-color: var(--mz115-ink); }
+.mz115-progtop i { font-style: normal; font-weight: 800; color: var(--mz115-acc); -webkit-text-fill-color: var(--mz115-acc); font-variant-numeric: tabular-nums; }
+.mz115-bar { margin-top: 7px; height: 9px; border-radius: 999px; background: var(--mz115-soft2); border: 1px solid var(--mz115-line); overflow: hidden; }
+html[data-mzlight="1"] .mz115-bar { background: rgba(15, 23, 42, .06); }
+.mz115-bar i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--mz115-acc), var(--mz115-acc2)); box-shadow: 0 0 12px -2px var(--mz115-glow); transition: width 480ms cubic-bezier(.22, 1, .36, 1); }
+.mz115-prognote { margin: 8px 0 0; font: 600 11.5px/1.6 var(--font-text, system-ui), sans-serif; color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut); }
+.mz115-prognote b { color: var(--mz115-acc); -webkit-text-fill-color: var(--mz115-acc); font-weight: 800; }
+.mz115-prognote.done { color: var(--mz115-acc); -webkit-text-fill-color: var(--mz115-acc); font-weight: 800; }
+
+.mz115-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.mz115-act-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 46px; padding: 8px 8px; border-radius: 16px; cursor: pointer;
+  font: 800 12px/1.25 var(--font-text, system-ui), sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--mz-dur-press, 130ms) ease, opacity var(--mz-dur-icon, 190ms) ease;
+}
+.mz115-act-btn:active { transform: scale(.97); }
+.mz115-act-btn svg { width: 17px; height: 17px; flex: none; }
+.mz115-act-btn.pri {
+  background: linear-gradient(180deg, var(--mz115-acc2), var(--mz115-acc));
+  border: 0; color: var(--mz115-acc-ink); -webkit-text-fill-color: var(--mz115-acc-ink);
+  box-shadow: 0 10px 20px -12px var(--mz115-glow), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.mz115-act-btn.sec {
+  background: var(--mz115-soft2); border: 1px solid var(--mz115-line);
+  color: var(--mz115-ink); -webkit-text-fill-color: var(--mz115-ink);
+}
+
+.mz115-board h2 { margin: 2px 2px 12px; font: 900 16px/1.3 var(--font-text, system-ui), sans-serif; color: var(--mz115-ink); -webkit-text-fill-color: var(--mz115-ink); display: flex; align-items: center; gap: 7px; }
+.mz115-board h2 small { font: 700 10.5px/1 var(--font-text, system-ui), sans-serif; color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut); margin-inline-start: auto; }
+.mz115-ranks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mz115-rank {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  padding: 9px 11px 9px 10px; border-radius: 18px;
+  border: 1px solid var(--mz115-line);
+  background: var(--mz115-soft2);
+  color: var(--mz115-ink); -webkit-text-fill-color: var(--mz115-ink);
+}
+.mz115-rank.r1 { border-color: rgba(246, 185, 59, .55); background: linear-gradient(100deg, rgba(246, 185, 59, .22) 0%, var(--mz115-soft2) 70%); box-shadow: 0 8px 20px -14px rgba(217, 138, 12, .55); }
+.mz115-rank.r2 { border-color: rgba(184, 197, 211, .55); background: linear-gradient(100deg, rgba(184, 197, 211, .20) 0%, var(--mz115-soft2) 70%); }
+.mz115-rank.r3 { border-color: rgba(214, 152, 100, .55); background: linear-gradient(100deg, rgba(214, 152, 100, .20) 0%, var(--mz115-soft2) 70%); }
+.mz115-rank.me { box-shadow: 0 0 0 1.5px var(--mz115-acc) inset, 0 8px 18px -14px var(--mz115-glow); }
+html[data-mzlight="1"] .mz115-rank { background: rgba(15, 23, 42, .025); }
+html[data-mzlight="1"] .mz115-rank.r1 { background: linear-gradient(100deg, rgba(246, 185, 59, .26) 0%, #FFFFFF 72%); }
+html[data-mzlight="1"] .mz115-rank.r2 { background: linear-gradient(100deg, rgba(160, 178, 196, .24) 0%, #FFFFFF 72%); }
+html[data-mzlight="1"] .mz115-rank.r3 { background: linear-gradient(100deg, rgba(206, 143, 93, .24) 0%, #FFFFFF 72%); }
+.mz115-medal {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  font: 900 13px/1 var(--font-text, system-ui), sans-serif;
+  background: var(--mz115-soft); color: var(--mz115-acc); -webkit-text-fill-color: var(--mz115-acc);
+  border: 1px solid var(--mz115-line);
+  font-variant-numeric: tabular-nums;
+}
+.mz115-rank.r1 .mz115-medal { width: 34px; height: 34px; font-size: 17px; background: linear-gradient(155deg, #FFE08A, #F6B93B 55%, #D98A0C); color: #3A2500; -webkit-text-fill-color: #3A2500; border-color: rgba(255, 255, 255, .4); box-shadow: 0 6px 12px -6px rgba(217, 138, 12, .6); }
+.mz115-rank.r2 .mz115-medal { width: 32px; height: 32px; font-size: 16px; background: linear-gradient(155deg, #F2F5F8, #C9D3DD 55%, #9AA7B5); color: #26303A; -webkit-text-fill-color: #26303A; border-color: rgba(255, 255, 255, .5); }
+.mz115-rank.r3 .mz115-medal { width: 32px; height: 32px; font-size: 16px; background: linear-gradient(155deg, #F1C19B, #D79B6B 55%, #A9693B); color: #3A1E0A; -webkit-text-fill-color: #3A1E0A; border-color: rgba(255, 255, 255, .4); }
+.mz115-ava {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  font: 900 13px/1 var(--font-text, system-ui), sans-serif;
+  background: linear-gradient(155deg, var(--mz115-acc2), var(--mz115-acc));
+  color: var(--mz115-acc-ink); -webkit-text-fill-color: var(--mz115-acc-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.mz115-rtx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mz115-rname { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font: 800 13px/1.35 var(--font-text, system-ui), sans-serif; color: var(--mz115-ink); -webkit-text-fill-color: var(--mz115-ink); }
+.mz115-rname .you { font: 800 9.5px/1 var(--font-text, system-ui), sans-serif; padding: 3px 6px; border-radius: 999px; background: var(--mz115-acc); color: var(--mz115-acc-ink); -webkit-text-fill-color: var(--mz115-acc-ink); }
+.mz115-rsub { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font: 600 10.5px/1.3 var(--font-text, system-ui), sans-serif; color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut); }
+.mz115-vbadge { display: inline-flex; align-items: center; gap: 3px; font: 800 10px/1 var(--font-text, system-ui), sans-serif; color: #1D7CF2; -webkit-text-fill-color: #1D7CF2; }
+.mz115-vbadge svg { width: 14px; height: 14px; display: block; }
+.mz115-hbadge { display: inline-flex; align-items: center; gap: 2px; padding: 3px 7px; border-radius: 999px; font: 800 10px/1 var(--font-text, system-ui), sans-serif; background: var(--mz115-soft); color: var(--mz115-acc); -webkit-text-fill-color: var(--mz115-acc); border: 1px solid var(--mz115-line); }
+.mz115-rcount { flex: none; text-align: center; min-width: 46px; }
+.mz115-rcount b { display: block; font: 900 16px/1 var(--font-text, system-ui), sans-serif; color: var(--mz115-ink); -webkit-text-fill-color: var(--mz115-ink); font-variant-numeric: tabular-nums; }
+.mz115-rcount small { display: block; margin-top: 2px; font: 700 9.5px/1.2 var(--font-text, system-ui), sans-serif; color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut); }
+.mz115-rank.r1 .mz115-rcount b { color: #F6B93B; -webkit-text-fill-color: #F6B93B; }
+.mz115-rnote { margin: 12px 2px 0; font: 600 10.5px/1.6 var(--font-text, system-ui), sans-serif; color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut); text-align: center; }
+.mz115-empty { text-align: center; padding: 14px 8px 6px; color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut); font: 600 12px/1.7 var(--font-text, system-ui), sans-serif; }
+
+/* 3.3 ورقة اختيار منتج لتسجيل سعر البقالة */
+.mz115-picksheet .mz115-pksearch { margin: 4px 0 10px; }
+.mz115-picksheet .mz115-pklist { display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow-y: auto; }
+.mz115-pk { display: flex; align-items: center; gap: 9px; width: 100%; text-align: start; padding: 8px 10px; border-radius: 14px; border: 1px solid var(--mz115-line); background: var(--mz115-card2); color: var(--mz115-ink); -webkit-text-fill-color: var(--mz115-ink); cursor: pointer; }
+.mz115-pk img { width: 38px; height: 38px; border-radius: 10px; object-fit: contain; background: #fff; flex: none; }
+.mz115-pk b { display: block; font: 700 12px/1.4 var(--font-text, system-ui), sans-serif; }
+.mz115-pk small { display: block; font: 600 10.5px/1.3 var(--font-text, system-ui), sans-serif; color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut); }
+
+/* ===========================================================================
+   4) المتاجر المرتبطة الجديدة
+   =========================================================================== */
+.mz115-srow-head {
+  display: flex; align-items: center; gap: 8px;
+  margin: 14px 2px 2px; padding: 0 4px;
+  font: 800 12.5px/1.4 var(--font-text, system-ui), sans-serif;
+  color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut);
+}
+.mz115-srow-head::after { content: ""; flex: 1; height: 1px; background: var(--mz115-line); }
+a.mz72-srow.mz115-linked .nm em.mz115-rel {
+  font-style: normal; font-size: 9.5px; font-weight: 800;
+  padding: 2px 6px; border-radius: 999px; margin-inline-start: 6px;
+  background: var(--mz115-soft); color: var(--mz115-acc); -webkit-text-fill-color: var(--mz115-acc);
+  border: 1px solid var(--mz115-line);
+  vertical-align: middle;
+}
+a.mz72-srow.mz115-linked small { color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut); }
+a.mz72-srow .mz284-logo.mz115-dlogo { width: 40px !important; height: 40px !important; border-radius: 12px !important; overflow: hidden; display: inline-grid; place-items: center; background: #fff; border: 1px solid rgba(0, 0, 0, .08); }
+a.mz72-srow .mz284-logo.mz115-dlogo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* صفحة المتجر المرتبط */
+.mz115-linked .nm { flex-wrap: wrap !important; row-gap: 2px !important; }
+.mz115-linked .nm b { white-space: nowrap !important; }
+.mz115-lstore .mz72-sgrid, .mz115-lstore .mz72-list { display: grid; gap: 8px; }
+.mz115-lstore-hero-logo { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 18px; background: #fff; border: 1px solid rgba(0, 0, 0, .08); box-shadow: 0 12px 24px -16px rgba(0, 0, 0, .45); overflow: hidden; margin-bottom: 8px; }
+.mz115-lstore-hero-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.mz115-lstore-visit { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 9px 14px; border-radius: 999px; font: 800 12px/1 var(--font-text, system-ui), sans-serif; text-decoration: none; background: var(--mz115-soft); color: var(--mz115-acc) !important; -webkit-text-fill-color: var(--mz115-acc) !important; border: 1px solid var(--mz115-line); }
+.mz115-lstore-note { margin: 12px 0; padding: 11px 13px; border-radius: 16px; font: 600 11.5px/1.7 var(--font-text, system-ui), sans-serif; color: var(--mz115-mut); -webkit-text-fill-color: var(--mz115-mut); background: var(--mz115-soft2); border: 1px solid var(--mz115-line); }
+.mz115-lstore-note b { color: var(--mz115-ink); -webkit-text-fill-color: var(--mz115-ink); }
+.mz115-lstore .pc .storeline::before { content: "أقل سعر في الكتالوج · "; opacity: .8; }
+html[lang="en"] .mz115-lstore .pc .storeline::before { content: "lowest in catalog · "; }
+
+/* ===========================================================================
+   5) لمسات عامة
+   =========================================================================== */
+html.mz-reduce .mz115-bar i, html.mz-reduce .mz115-act-btn { transition: none !important; }

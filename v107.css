@@ -1,0 +1,454 @@
+/* ===========================================================================
+   ميزان v107 — 2.12.18-exact-port
+   ---------------------------------------------------------------------------
+   طبقة فوق v106 (تُلحق بها في mezan-unified.css بعد v106.css):
+     1) أيقونة التطبيق المختارة (mizan_icon_key) داخل التطبيق: شاشة الإقلاع
+        والترويسة والدرج وبطاقة «نبذة عنا» تعرض icons/icon-<key>-512.png
+        (وللكلاسيكية mezan-icon.png كما هي) مع إخفاء الخلفية البيضاء للزوايا.
+     2) الجزيرة التفاعلية:
+        • السعر في أقصى اليسار داخل كبسولة زمردية بارزة (#34D399 ليلاً /
+          #059669 نهاراً) تتوهج بلطف وتلفت النظر فوراً.
+        • صف «منتجاتي» القابل للسحب: حاوية mz107-sw + خلفية الحذف الحمراء
+          (يمين أو يسار حسب اتجاه السحب)، touch-action: pan-y.
+        • زر ✕ أوضح وأصغر قليلاً داخل شريط العنوان بلا ملامسة الحدود.
+        • حالة فارغة أنيقة بعد حذف آخر منتج.
+     3) الشريط السفلي الكلاسيكي: زر دائري كبير مرتفع في المنتصف لـ«تصوير
+        المنتج» (كاميرا) والأيقونات الجانبية الخمس أصغر — بكل الثيمات.
+     4) البحث: «هل تقصد:» كبسولات اقتراح التصحيح + زر «بحث ذكي عن السعر»
+        خياراً ثانوياً هادئاً أسفله.
+   =========================================================================== */
+
+/* ===========================================================================
+   1) الأيقونة المختارة داخل التطبيق
+   =========================================================================== */
+/* الأيقونات الجديدة مربعة بزوايا شفافة مرسومة داخلها، فلا خلفية بيضاء خلفها */
+html.mz107-ic-custom body #splash .sp-mark {
+  background: transparent !important;
+  border-radius: 34px !important;
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, .5),
+    0 0 0 1px rgba(255, 255, 255, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .55) !important;
+}
+html.mz107-ic-custom body .brand .logo,
+html.mz107-ic-custom body #drawer .drawerhead .logo,
+html.mz107-ic-custom body #drawer .drawerhead img.logo {
+  background: transparent !important;
+  border-radius: 11px !important;
+}
+html.mz107-ic-custom body .about .aboutic img,
+html.mz107-ic-custom body #view .about .aboutic img { background: transparent !important; }
+html.mz107-ic-custom body .brand .logo { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .28)); }
+/* شعار الدرج في اللافندر كان عليه خلفية بيضاء ثابتة */
+html.mz107-ic-custom[data-brand="lavender"] body .brand .logo,
+html.mz107-ic-custom[data-brand="lavender"] body #drawer .drawerhead .logo { background: transparent !important; }
+
+/* ===========================================================================
+   2) الجزيرة التفاعلية
+   =========================================================================== */
+
+/* ---- ٢أ) السعر: أقصى اليسار داخل كبسولة زمردية بارزة ---- */
+html body #mz2130island .mz31-mine .mz31-pr .mz31-pr-p {
+  order: 99 !important;
+  flex: none !important;
+  margin-inline-start: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  height: 28px !important;
+  min-width: 58px;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(52, 211, 153, .26) 0%, rgba(16, 185, 129, .14) 100%) !important;
+  border: 1px solid rgba(52, 211, 153, .55) !important;
+  box-shadow:
+    0 0 14px -5px rgba(52, 211, 153, .75),
+    inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+  box-sizing: border-box !important;
+}
+html body #mz2130island .mz31-mine .mz31-pr .mz31-pr-p b {
+  font: 800 14px/1 var(--font-text, system-ui), sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #34D399 !important;
+  -webkit-text-fill-color: #34D399 !important;
+  text-shadow: 0 0 10px rgba(52, 211, 153, .35);
+  white-space: nowrap !important;
+}
+html body #mz2130island .mz31-mine .mz31-pr .mz31-pr-p i {
+  font-style: normal !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  color: #6EE7B7 !important;
+  -webkit-text-fill-color: #6EE7B7 !important;
+  opacity: 1 !important;
+}
+/* اللافندر الليلي: يبقى الزمردي المشرق هو لون السعر (تمييز واضح عن البنفسجي) */
+html[data-brand="lavender"] body #mz2130island .mz31-mine .mz31-pr .mz31-pr-p b { color: #34D399 !important; -webkit-text-fill-color: #34D399 !important; }
+/* النهاري: #059669 على كبسولة خضراء فاتحة عالية التباين */
+html[data-mzlight="1"] body #mz2130island .mz31-mine .mz31-pr .mz31-pr-p {
+  background: linear-gradient(180deg, rgba(5, 150, 105, .14) 0%, rgba(5, 150, 105, .08) 100%) !important;
+  border: 1px solid rgba(5, 150, 105, .45) !important;
+  box-shadow: 0 0 12px -6px rgba(5, 150, 105, .55), inset 0 1px 0 rgba(255, 255, 255, .5) !important;
+}
+html[data-mzlight="1"] body #mz2130island .mz31-mine .mz31-pr .mz31-pr-p b,
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island .mz31-mine .mz31-pr .mz31-pr-p b {
+  color: #059669 !important; -webkit-text-fill-color: #059669 !important; text-shadow: none;
+}
+html[data-mzlight="1"] body #mz2130island .mz31-mine .mz31-pr .mz31-pr-p i,
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island .mz31-mine .mz31-pr .mz31-pr-p i {
+  color: #047857 !important; -webkit-text-fill-color: #047857 !important;
+}
+/* عنوان الصف يتقلّص بهدوء إذا ضاقت المساحة (السعر له الأولوية) */
+html body #mz2130island .mz31-mine .mz31-pr .mz31-pr-tx { flex: 1 1 0 !important; min-width: 0 !important; }
+html body #mz2130island .mz31-mine .mz31-pr { gap: 8px !important; padding: 6px 8px 6px 8px !important; }
+html body #mz2130island .mz31-mine .mz31-pr .mz31-pr-tx small { flex-wrap: nowrap; overflow: hidden; }
+
+/* ---- ٢ب) سحب الصف للحذف (mz107-sw) ---- */
+html body #mz2130island .mz31-mine { display: grid !important; gap: 6px !important; }
+html body #mz2130island .mz31-mine .mz31-pr { touch-action: pan-y !important; }
+html body #mz2130island .mz107-sw {
+  position: relative !important;
+  display: block !important;
+  border-radius: 15px !important;
+  overflow: hidden !important;
+  transform: translateZ(0);
+  touch-action: pan-y !important;
+  transition: height 230ms cubic-bezier(.22, 1, .3, 1) !important, opacity 200ms ease !important, margin 230ms ease !important;
+  will-change: height;
+}
+html body #mz2130island .mz107-sw .mz107-del {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 0 16px !important;
+  border-radius: 15px !important;
+  color: #FFFFFF !important;
+  font: 800 12px/1 var(--font-text, system-ui), sans-serif !important;
+  background: linear-gradient(270deg, rgba(198, 38, 54, .98) 0%, rgba(214, 55, 70, .94) 48%, rgba(226, 90, 100, .20) 100%) !important;
+  opacity: .5;
+  pointer-events: none !important;
+  transition: opacity 140ms ease !important;
+  direction: rtl;
+}
+html body #mz2130island .mz107-sw .mz107-del svg { width: 20px !important; height: 20px !important; flex: none; }
+html body #mz2130island .mz107-sw[data-dir="r"] .mz107-del {
+  background: linear-gradient(90deg, rgba(198, 38, 54, .98) 0%, rgba(214, 55, 70, .94) 48%, rgba(226, 90, 100, .20) 100%) !important;
+  flex-direction: row-reverse;
+}
+html body #mz2130island .mz107-sw.x .mz107-del,
+html body #mz2130island .mz107-sw.armed .mz107-del { opacity: 1 !important; }
+html body #mz2130island .mz107-sw .mz31-pr {
+  position: relative !important;
+  z-index: 2 !important;
+  margin: 0 !important;
+  transform: translate3d(var(--mz107dx, 0px), 0, 0) !important;
+  transition: transform 260ms cubic-bezier(.22, 1, .3, 1) !important;
+  background: linear-gradient(165deg, #12271F 0%, #0A1B15 100%) !important;
+  will-change: transform;
+  touch-action: pan-y !important;
+}
+html[data-brand="lavender"] body #mz2130island .mz107-sw .mz31-pr {
+  background: linear-gradient(165deg, #241934 0%, #160F26 100%) !important;
+}
+html body #mz2130island .mz107-sw.x .mz31-pr,
+html body #mz2130island .mz107-sw.armed .mz31-pr,
+html body #mz2130island .mz107-sw.drag .mz31-pr { transition: none !important; }
+html body #mz2130island .mz107-sw.gone .mz31-pr { transition: transform 170ms cubic-bezier(.4, 0, 1, 1) !important; opacity: .92; }
+html body #mz2130island .mz107-sw .mz31-pr:active { transform: none !important; }
+
+/* ---- ٢ج) زر ✕: واضح داخل شريط العنوان بلا ملامسة الحدود ---- */
+html body #mz2130island .mz31-x {
+  width: 28px !important;
+  height: 28px !important;
+  inset-inline-end: 8px !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+  background: rgba(255, 255, 255, .16) !important;
+  border: 1px solid rgba(255, 255, 255, .30) !important;
+  box-shadow: 0 0 0 2px rgba(77, 255, 142, .12), 0 6px 14px -8px rgba(0, 0, 0, .55) !important;
+}
+html body #mz2130island[data-open="1"] .mz31-x {
+  box-shadow: 0 0 0 3px rgba(77, 255, 142, .16), 0 0 12px rgba(77, 255, 142, .34), 0 8px 16px -10px rgba(0, 0, 0, .6) !important;
+}
+html body #mz2130island .mz31-x:active { transform: translate3d(0, -50%, 0) scale(.88) !important; background: rgba(255, 255, 255, .28) !important; }
+html[data-brand="lavender"] body #mz2130island .mz31-x {
+  border-color: rgba(214, 194, 255, .36) !important;
+  box-shadow: 0 0 0 2px rgba(199, 179, 255, .14), 0 6px 14px -8px rgba(0, 0, 0, .55) !important;
+}
+html[data-brand="lavender"] body #mz2130island[data-open="1"] .mz31-x {
+  box-shadow: 0 0 0 3px rgba(199, 179, 255, .18), 0 0 12px rgba(186, 156, 255, .38), 0 8px 16px -10px rgba(0, 0, 0, .6) !important;
+}
+html[data-mzlight="1"] body #mz2130island .mz31-x {
+  color: #0B3B27 !important;
+  background: rgba(255, 255, 255, .94) !important;
+  border: 1px solid rgba(16, 92, 62, .18) !important;
+  box-shadow: 0 0 0 2px rgba(16, 148, 94, .12), 0 8px 18px -12px rgba(9, 52, 34, .45) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #mz2130island .mz31-x { color: #2A1758 !important; }
+
+/* ---- ٢د) الحالة الفارغة الأنيقة ---- */
+html body #mz2130island .mz31-pr-empty { padding: 20px 16px 18px !important; gap: 6px !important; }
+html body #mz2130island .mz31-pr-empty .ic {
+  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(52, 211, 153, .14); border: 1px solid rgba(52, 211, 153, .30);
+  font-size: 18px !important; filter: none !important; margin-bottom: 2px;
+}
+html[data-brand="lavender"] body #mz2130island .mz31-pr-empty .ic {
+  background: rgba(186, 156, 255, .14); border-color: rgba(186, 156, 255, .32);
+}
+html body #mz2130island .mz31-pr-empty b { font-size: 13.5px !important; }
+
+/* ===========================================================================
+   3) الشريط السفلي — زر «تصوير المنتج» الكبير المرتفع + أيقونات أصغر
+   =========================================================================== */
+/* زر المنتصف: دائرة 58px مرتفعة فوق حافة الكبسولة */
+html body #nav.navin a.sc.mz107-cam,
+html body #nav a.sc.mz107-cam {
+  position: relative !important;
+  flex: 0 0 74px !important;
+  width: 74px !important;
+  min-width: 74px !important;
+  max-width: 74px !important;
+  height: 100% !important;
+  max-height: none !important;
+  align-self: stretch !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+  z-index: 3 !important;
+  text-decoration: none !important;
+}
+html body #nav.navin a.sc.mz107-cam > .cb,
+html body #nav.navin a.sc.mz107-cam .cb {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 58px !important;
+  height: 58px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  translate: -50% calc(-50% - 15px) !important;
+  background: radial-gradient(circle at 32% 26%, #B8FFE0 0%, #34E596 46%, #0E9E66 100%) !important;
+  background-image: radial-gradient(circle at 32% 26%, #B8FFE0 0%, #34E596 46%, #0E9E66 100%) !important;
+  color: #03231A !important;
+  border: 2px solid rgba(220, 255, 240, .62) !important;
+  box-shadow:
+    0 10px 22px -10px rgba(0, 0, 0, .85),
+    0 0 22px -4px rgba(64, 240, 160, .65),
+    inset 0 2px 0 rgba(255, 255, 255, .55),
+    inset 0 -8px 14px -10px rgba(3, 60, 40, .6) !important;
+  scale: 1;
+  transition: scale 260ms cubic-bezier(.26, 1.18, .34, 1), box-shadow 200ms ease !important;
+  will-change: scale;
+}
+html body #nav.navin a.sc.mz107-cam .cb svg {
+  width: 28px !important;
+  height: 28px !important;
+  stroke-width: 1.95 !important;
+  color: #03231A !important;
+  stroke: #03231A !important;
+  -webkit-text-fill-color: #03231A !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+html body #nav a.sc.mz107-cam.mz104-press > .cb { scale: .9 !important; transition-duration: 90ms !important; }
+html body #nav.navin a.sc.mz107-cam.mz104-bump > .cb { animation: mz107CamBump 420ms cubic-bezier(.26, 1.18, .34, 1) 1 both !important; }
+@keyframes mz107CamBump {
+  0% { scale: 1; }
+  42% { scale: 1.1; }
+  100% { scale: 1; }
+}
+html.mz-idle body #nav a.sc.mz107-cam.mz104-bump > .cb { animation-play-state: paused !important; }
+/* اللافندر الليلي */
+html[data-brand="lavender"]:not([data-mzlight="1"]) body #nav.navin a.sc.mz107-cam .cb {
+  background: radial-gradient(circle at 32% 26%, #F6EEFF 0%, #C4A8FF 44%, #7C3AED 100%) !important;
+  background-image: radial-gradient(circle at 32% 26%, #F6EEFF 0%, #C4A8FF 44%, #7C3AED 100%) !important;
+  color: #190B30 !important;
+  border-color: rgba(242, 232, 255, .62) !important;
+  box-shadow:
+    0 10px 22px -10px rgba(0, 0, 0, .85),
+    0 0 22px -4px rgba(176, 148, 255, .72),
+    inset 0 2px 0 rgba(255, 255, 255, .55),
+    inset 0 -8px 14px -10px rgba(40, 16, 90, .6) !important;
+}
+html[data-brand="lavender"]:not([data-mzlight="1"]) body #nav.navin a.sc.mz107-cam .cb svg {
+  color: #190B30 !important; stroke: #190B30 !important; -webkit-text-fill-color: #190B30 !important;
+}
+/* النهاري — زمردي: دائرة زمردية بيضاء الأيقونة */
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav.navin a.sc.mz107-cam .cb {
+  background: radial-gradient(circle at 32% 26%, #6BF0B4 0%, #1FC37B 46%, #0A8F55 100%) !important;
+  background-image: radial-gradient(circle at 32% 26%, #6BF0B4 0%, #1FC37B 46%, #0A8F55 100%) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, .8) !important;
+  box-shadow:
+    0 10px 20px -10px rgba(12, 120, 76, .6),
+    0 0 18px -6px rgba(18, 166, 104, .5),
+    inset 0 2px 0 rgba(255, 255, 255, .5) !important;
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #nav.navin a.sc.mz107-cam .cb svg {
+  color: #FFFFFF !important; stroke: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+}
+/* النهاري — لافندر */
+html[data-mzlight="1"][data-brand="lavender"] body #nav.navin a.sc.mz107-cam .cb {
+  background: radial-gradient(circle at 32% 26%, #C9B4FF 0%, #8C66F0 46%, #5B3FC4 100%) !important;
+  background-image: radial-gradient(circle at 32% 26%, #C9B4FF 0%, #8C66F0 46%, #5B3FC4 100%) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, .8) !important;
+  box-shadow:
+    0 10px 20px -10px rgba(70, 45, 150, .55),
+    0 0 18px -6px rgba(124, 88, 232, .5),
+    inset 0 2px 0 rgba(255, 255, 255, .5) !important;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #nav.navin a.sc.mz107-cam .cb svg {
+  color: #FFFFFF !important; stroke: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* الأيقونات الجانبية: أصغر وأنعم */
+html body #nav.navin a.ni { flex: 1 1 0 !important; min-width: 0 !important; height: 56px !important; }
+html body #nav.navin a.ni > .pl,
+html body #nav.navin a.ni .pl {
+  width: 40px !important;
+  height: 34px !important;
+}
+html body #nav.navin a.ni > .pl svg,
+html body #nav.navin a.ni .pl svg {
+  width: 20px !important;
+  height: 20px !important;
+  stroke-width: 1.7 !important;
+}
+html body #nav.navin a.ni.on > .pl,
+html body #nav.navin a.ni.active > .pl { scale: 1.06; }
+/* مؤشّر التبويب النشط أنسب لحجم الأيقونات */
+html body #nav.navin .mzNavInd { width: 40px !important; height: 38px !important; border-radius: 13px !important; }
+html[data-mzlight="1"] body #nav.navin .mzNavInd { border-radius: 13px !important; }
+
+/* ===========================================================================
+   4) البحث — «هل تقصد:» + زر البحث الذكي الثانوي
+   =========================================================================== */
+html body #qres .mz107-dym {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 16px 20px;
+  border-radius: 30px;
+  text-align: center;
+}
+html body #qres .mz107-dym-lead {
+  margin: 0;
+  font: 600 13.5px/1.6 var(--font-text, system-ui, sans-serif);
+  color: var(--muted, #7b8b84);
+}
+html body #qres .mz107-dym-lead b { color: var(--ink, #0c1f18); font-weight: 800; }
+html body #qres .mz107-dym-h {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font: 800 15px/1.2 var(--font-text, system-ui, sans-serif);
+  color: var(--ink, #0c1f18);
+}
+html body #qres .mz107-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+}
+html body #qres .mz107-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  max-width: 100%;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  font: 800 15px/1 var(--font-text, system-ui, sans-serif);
+  background: linear-gradient(135deg, #7DF7C0 0%, #2EE28E 52%, #12B672 100%);
+  color: #03231A;
+  box-shadow:
+    0 10px 20px -12px rgba(46, 226, 142, .8),
+    inset 0 1px 0 rgba(255, 255, 255, .5);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, box-shadow 160ms ease;
+}
+html body #qres .mz107-chip:focus-visible { outline: 2px solid #34E596; outline-offset: 2px; }
+html body #qres .mz107-chip:active { transform: scale(.95); }
+html body #qres .mz107-chip svg { width: 16px; height: 16px; flex: none; }
+html body #qres .mz107-chip.alt {
+  background: rgba(255, 255, 255, .06);
+  color: var(--ink, #0c1f18);
+  border: 1px solid var(--line, rgba(127, 127, 127, .3));
+  box-shadow: none;
+}
+html[data-brand="lavender"] body #qres .mz107-chip {
+  background: linear-gradient(135deg, #E4D6FF 0%, #B893FF 50%, #8B5CF6 100%);
+  color: #190B30;
+  box-shadow: 0 10px 20px -12px rgba(156, 120, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+html[data-mzlight="1"]:not([data-brand="lavender"]) body #qres .mz107-chip {
+  background: linear-gradient(135deg, #34E08F 0%, #12B66D 52%, #0A8F55 100%);
+  color: #FFFFFF;
+}
+html[data-mzlight="1"][data-brand="lavender"] body #qres .mz107-chip {
+  background: linear-gradient(135deg, #A98CFF 0%, #7C58E8 52%, #5B3FC4 100%);
+  color: #FFFFFF;
+}
+html[data-mzlight="1"] body #qres .mz107-chip.alt { background: rgba(0, 0, 0, .035); color: var(--ink, #0c1f18); }
+/* الزر الثانوي الهادئ «بحث ذكي عن السعر» */
+html body #qres .mz107-smart-quiet,
+html body #qres .state [data-smart-search].mz107-smart-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  margin-top: 2px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(127, 127, 127, .28));
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted, #7b8b84);
+  font: 700 13px/1 var(--font-text, system-ui, sans-serif);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 160ms ease, transform 120ms ease;
+}
+html body #qres .mz107-smart-quiet svg { width: 16px; height: 16px; opacity: .8; }
+html body #qres .mz107-smart-quiet:active { transform: scale(.96); }
+html[data-mzlight="1"] body #qres .mz107-smart-quiet { color: #4E5F58; border-color: rgba(12, 60, 40, .18); }
+html[data-brand="lavender"] body #qres .mz107-smart-quiet { color: #CFC3EA; border-color: rgba(214, 194, 255, .26); }
+html[data-mzlight="1"][data-brand="lavender"] body #qres .mz107-smart-quiet { color: #5E4E86; border-color: rgba(96, 66, 178, .22); }
+/* عند غياب أي اقتراح: الزر الوحيد في البطاقة يبقى هادئاً أيضاً */
+html body #qres .state [data-smart-search]:not(.mz107-chip) {
+  height: 42px !important;
+  padding: 0 20px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--line, rgba(127, 127, 127, .28)) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--muted, #7b8b84) !important;
+  font: 700 13px/1 var(--font-text, system-ui, sans-serif) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+html[data-mzlight="1"] body #qres .state [data-smart-search]:not(.mz107-chip) { color: #4E5F58 !important; border-color: rgba(12, 60, 40, .18) !important; }
+html[data-brand="lavender"] body #qres .state [data-smart-search]:not(.mz107-chip) { color: #CFC3EA !important; border-color: rgba(214, 194, 255, .26) !important; }
+html[data-mzlight="1"][data-brand="lavender"] body #qres .state [data-smart-search]:not(.mz107-chip) { color: #5E4E86 !important; border-color: rgba(96, 66, 178, .22) !important; }
+
+/* تقليل الحركة */
+html.mz-reduce body #qres .mz107-chip,
+html.mz-reduce body #qres .mz107-smart-quiet,
+html.mz-reduce body #nav a.sc.mz107-cam .cb { transition-duration: 1ms !important; animation-duration: 1ms !important; }
