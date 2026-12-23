@@ -1,0 +1,504 @@
+/* =====================================================================
+   ميزان — طبقة سطح المكتب (Desktop responsive layer)
+   ---------------------------------------------------------------------
+   ملف مستقل يُحمَّل بعد mezan-unified.css، وكل قواعده داخل
+   @media (min-width: 900px) — فالجوال (390×844) يبقى 100% كما هو.
+   ===================================================================== */
+@media (min-width: 900px) {
+
+  /* ------------------------------------------------------------------
+     1) إطار التطبيق الواسع — 1180px في المنتصف
+     ------------------------------------------------------------------ */
+  html body #app {
+    max-width: 1180px !important;
+    border-inline: 1px solid var(--line) !important;
+    box-shadow: 0 0 0 1px rgba(14, 139, 87, .05), 0 40px 90px -45px rgba(6, 60, 38, .35) !important;
+  }
+
+  /* ------------------------------------------------------------------
+     2) الهيدر — يمتد بعرض الحاوية بنفس محاذاة المحتوى (32px)
+     ------------------------------------------------------------------ */
+  html body #app > .hdr {
+    padding: 18px 32px 12px !important;
+    gap: 14px !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ------------------------------------------------------------------
+     3) شريط تحديث الأسعار اليومي (#demoStrip) — بمحاذاة المحتوى
+     ------------------------------------------------------------------ */
+  html body #scroll > #demoStrip {
+    width: calc(100% - 64px) !important;
+    max-width: 1116px !important;
+    margin: 12px auto 0 !important;
+    padding: 10px 16px !important;
+    box-sizing: border-box !important;
+  }
+  html body #scroll > #demoStrip .mz-strip-tx {
+    display: flex !important;
+    align-items: baseline !important;
+    flex-wrap: wrap !important;
+    gap: 4px 12px !important;
+  }
+  html body #scroll > #demoStrip .mz-strip-pull {
+    width: auto !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  /* ------------------------------------------------------------------
+     4) حاوية المحتوى (#view) — عرض كامل داخل الإطار مع هوامش 32px
+     ------------------------------------------------------------------ */
+  html body #scroll {
+    padding-bottom: 0 !important;
+  }
+  html body #view {
+    width: 100% !important;
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    padding: 20px 32px 140px !important;
+    box-sizing: border-box !important;
+    gap: 18px !important;
+  }
+
+  /* ------------------------------------------------------------------
+     5) الرئيسية — شبكة 12 عموداً: بطاقة الترحيب + البطل، البحث،
+        الذكاء الاصطناعي والعائلة، الأقسام، ثم أكبر فرق في السعر
+     ------------------------------------------------------------------ */
+  html body #view:has(> .hero) {
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    column-gap: 20px !important;
+    row-gap: 18px !important;
+    align-items: start;
+  }
+  html body #view:has(> .hero) > #welcomeBar {
+    grid-column: 1 / span 5;
+    margin: 0 !important;
+    align-self: stretch;
+  }
+  html body #view:has(> .hero) > .hero {
+    grid-column: 6 / -1;
+    margin: 0 !important;
+  }
+  html body #view:has(> .hero) > .searchwrap {
+    grid-column: 1 / -1;
+    margin: 0 !important;
+  }
+  html body #view:has(> .hero) > #qres {
+    grid-column: 1 / -1;
+  }
+  html body #view:has(> .hero) > #talkAiBtn {
+    grid-column: 1 / span 6;
+    margin: 0 !important;
+  }
+  html body #view:has(> .hero) > .famhome {
+    grid-column: 7 / -1;
+    margin: 0 !important;
+  }
+  html body #view:has(> .hero) > .mz75-homecats {
+    grid-column: 1 / -1;
+    margin: 0 !important;
+  }
+  html body #view:has(> .hero) > #homeBody {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    column-gap: 20px !important;
+    row-gap: 18px !important;
+    align-items: start;
+  }
+
+  /* بطاقة الترحيب ممتلئة بارتفاع البطل المجاور */
+  html body #view > #welcomeBar {
+    min-height: 100%;
+  }
+  html body #view > #welcomeBar .wtx b {
+    font-size: 19px !important;
+  }
+  html body #view > #welcomeBar .wtx em {
+    font-size: 13px !important;
+  }
+  html body #view > #welcomeBar .wav {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  /* البطل (ميزان / السوق السعودي) */
+  html body #view > .hero {
+    padding: 26px 26px 22px !important;
+  }
+  html body #view > .hero h1 {
+    font-size: 54px !important;
+  }
+  html body #view > .hero p {
+    font-size: 16px !important;
+  }
+  html body #view > .hero .hb2 {
+    gap: 14px !important;
+  }
+  html body #view > .hero .hb2 .hb {
+    height: 88px !important;
+    font-size: 16px !important;
+  }
+
+  /* شريط البحث بعرض كامل وبلا قص للنص الإرشادي */
+  html body #view > .searchwrap .search {
+    height: 58px !important;
+    padding: 0 20px 0 62px !important;
+    border-radius: 22px !important;
+  }
+  html body #view > .searchwrap .search input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 16px !important;
+    height: 30px !important;
+  }
+  html body #view > .searchwrap .search input::placeholder {
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+  html body #view > .searchwrap .micbtn {
+    width: 44px !important;
+    height: 44px !important;
+    inset-inline-end: 9px !important;
+  }
+
+  /* بطاقتا الذكاء الاصطناعي والعائلة جنباً إلى جنب */
+  html body #view > #talkAiBtn,
+  html body #view > .famhome {
+    min-height: 92px;
+    align-self: stretch;
+  }
+
+  /* أقسام الرئيسية — شبكة متوازنة بدل صفّ التمرير الأفقي */
+  html body #view > .mz75-homecats .mz75-hc-head {
+    margin: 0 2px 10px !important;
+  }
+  html body #view > .mz75-homecats .mz75-hc-head b {
+    font-size: 17px !important;
+  }
+  html body #view > .mz75-homecats .mz75-hc-head a {
+    font-size: 13px !important;
+  }
+  html body #view > .mz75-homecats .mz75-hc-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    overflow: visible !important;
+    padding: 2px 0 0 !important;
+  }
+  @media (min-width: 1200px) {
+    html body #view > .mz75-homecats .mz75-hc-row {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    }
+  }
+  html body #view > .mz75-homecats .mz75-hc {
+    width: auto !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) !important;
+    grid-template-areas: "emo name" "emo count";
+    align-items: center !important;
+    align-content: center !important;
+    column-gap: 12px !important;
+    row-gap: 1px !important;
+    padding: 13px 14px !important;
+    border-radius: 18px !important;
+  }
+  html body #view > .mz75-homecats .mz75-hc .e {
+    grid-area: emo;
+    font-size: 26px !important;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(14, 139, 87, .07);
+  }
+  html body #view > .mz75-homecats .mz75-hc .t {
+    grid-area: name;
+    align-self: end;
+    font-size: 13px !important;
+  }
+  html body #view > .mz75-homecats .mz75-hc .n {
+    grid-area: count;
+    align-self: start;
+    font-size: 11px !important;
+  }
+
+  /* محتوى الرئيسية: إضافة منتج، عنوان أكبر فرق، شبكة المنتجات، المزيد، نبذة */
+  html body #view #homeBody > .homeadd {
+    grid-column: 1 / -1;
+  }
+  html body #view #homeBody > .sec {
+    grid-column: 1 / -1;
+  }
+  html body #view #homeBody > .stack {
+    grid-column: 1 / -1;
+  }
+  html body #view #homeBody > .mz125-more-row {
+    grid-column: 1 / -1;
+    justify-content: center !important;
+  }
+  html body #view #homeBody > .about {
+    grid-column: 3 / span 8;
+    margin: 0 !important;
+  }
+
+  /* ------------------------------------------------------------------
+     6) شبكة بطاقات المنتجات — 3 أعمدة (900px+) / 4 أعمدة (1200px+)
+     ------------------------------------------------------------------ */
+  html body #view .stack,
+  html body #view .mz72-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+    margin-top: 0 !important;
+    min-width: 0 !important;
+  }
+  @media (min-width: 1200px) {
+    html body #view .stack,
+    html body #view .mz72-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+    /* «أكبر فرق في السعر» في الرئيسية يبدأ بثلاثة منتجات فقط — auto-fit يمدّها لتملأ الصف،
+       وعندما يزيد العدد (عرض المزيد) تعود 4 أعمدة تلقائياً */
+    html body #view #homeBody > .stack {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+    }
+  }
+
+  /* بطاقة المنتج العمودية داخل الشبكة */
+  html body #view :is(.stack, .mz72-list) > .pc {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    height: 100%;
+    min-height: 0;
+    border-radius: 20px !important;
+    content-visibility: visible !important;
+    contain-intrinsic-size: auto !important;
+  }
+  html body #view :is(.stack, .mz72-list) > .pc > .pimg {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10;
+    max-height: 192px;
+    min-height: 110px;
+    border-radius: 16px !important;
+    font-size: 46px !important;
+  }
+  html body #view :is(.stack, .mz72-list) > .pc > .pimg .pi {
+    padding: 10px !important;
+  }
+  html body #view :is(.stack, .mz72-list) > .pc > .mid {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    padding-inline-end: 0 !important;
+  }
+  html body #view :is(.stack, .mz72-list) > .pc > .mid > b {
+    font-size: 14.5px !important;
+    line-height: 1.5 !important;
+    min-height: 3em;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  html body #view :is(.stack, .mz72-list) > .pc > .mid > small {
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+  }
+  html body #view :is(.stack, .mz72-list) > .pc > .pr {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-top: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 2px 8px !important;
+    text-align: start !important;
+  }
+  html body #view :is(.stack, .mz72-list) > .pc > .pr .p {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+  }
+  html body #view :is(.stack, .mz72-list) > .pc > .pr > small {
+    font-size: 11px !important;
+  }
+  html body #view :is(.stack, .mz72-list) > .pc > .pr s {
+    font-size: 12.5px !important;
+  }
+
+  /* بطاقات صفحة العروض (تركيبها الداخلي مختلف: deal-main + pr) */
+  html body #view .stack > .pc.mz2124-deal {
+    height: 100%;
+    min-height: 0;
+    padding: 12px !important;
+    border-radius: 20px !important;
+    gap: 10px !important;
+    content-visibility: visible !important;
+  }
+  html body #view .stack > .pc.mz2124-deal .mz2124-deal-main {
+    flex: 1 1 auto;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    min-width: 0;
+  }
+  html body #view .stack > .pc.mz2124-deal .mz2124-deal-main .pimg {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+    max-height: 192px !important;
+    min-height: 110px !important;
+    border-radius: 16px !important;
+  }
+  html body #view .stack > .pc.mz2124-deal .mz2124-deal-main .mid {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+  }
+  html body #view .stack > .pc.mz2124-deal .mz2124-deal-main .mid > b {
+    font-size: 14.5px !important;
+    line-height: 1.5 !important;
+    min-height: 3em;
+  }
+  html body #view .stack > .pc.mz2124-deal .pr {
+    margin-top: auto !important;
+    justify-content: flex-start !important;
+  }
+
+  /* ------------------------------------------------------------------
+     7) صفحة الأقسام (#/cats) — 3 أعمدة من بطاقات الأقسام
+     ------------------------------------------------------------------ */
+  html body #view .mz2124-caps {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    align-items: start !important;
+    margin: 4px 0 20px !important;
+  }
+  html body #view .mz2124-cap {
+    min-width: 0;
+  }
+
+  /* ------------------------------------------------------------------
+     8) صفحة المتاجر (#/stores) وشبكات المتاجر
+     ------------------------------------------------------------------ */
+  html body #view .mz72-page {
+    gap: 16px !important;
+  }
+  html body #view .mz72-page .mz72-sgrid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+  }
+  html body #view .mz72-page .mz72-sgrid .mz72-srow {
+    height: 100%;
+  }
+  html body #view .mz72-page .mz72-search {
+    max-width: 620px;
+  }
+  html body #view .mz72-page .mz72-sticky {
+    padding: 10px 0 12px !important;
+  }
+
+  /* ------------------------------------------------------------------
+     9) صفحة المنتج — عمودان: الصورة والملخص يميناً، والمقارنة والمعلومات يساراً
+     ------------------------------------------------------------------ */
+  html body #view:has(> .ph) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important;
+    column-gap: 26px !important;
+    row-gap: 14px !important;
+    align-items: start;
+  }
+  html body #view:has(> .ph) > .back {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  html body #view:has(> .ph) > .ph {
+    grid-column: 1;
+    grid-row: 2 / span 8;
+    position: sticky;
+    top: 14px;
+    margin: 0 !important;
+    padding: 14px !important;
+    align-self: start;
+  }
+  html body #view:has(> .ph) > .ph .phimg {
+    height: 280px !important;
+  }
+  html body #view:has(> .ph) > .ph .phhead h1 {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+  }
+  html body #view:has(> .ph) > :not(.back):not(.ph) {
+    grid-column: 2;
+    margin-top: 0 !important;
+    min-width: 0;
+  }
+  html body #view:has(> .ph) > .sum3 {
+    gap: 10px !important;
+  }
+
+  /* ------------------------------------------------------------------
+     10) شريط التنقل السفلي — كبسولة عريضة متوسطة لا تغطي آخر بطاقة
+     ------------------------------------------------------------------ */
+  html body #app > nav.nav {
+    bottom: calc(var(--safe-bottom, 0px) + 22px) !important;
+    width: min(660px, calc(100% - 64px)) !important;
+    min-width: 560px !important;
+    max-width: 720px !important;
+    padding: 0 !important;
+  }
+  html body #app > nav.nav #nav.navin {
+    padding: 0 10px !important;
+    gap: 6px !important;
+  }
+
+  /* ------------------------------------------------------------------
+     11) تفاصيل صغيرة: صفوف التصنيفات الفرعية والشرائح
+     ------------------------------------------------------------------ */
+  html body #view .mz73-subwrap .subs,
+  html body #view > .subs {
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+  }
+  /* شرائح الأقسام الفرعية بالثيم الفاتح: نص أخضر واضح على حبّة بيضاء */
+  html[data-mzlight="1"]:not([data-brand=lavender]) body #view .subc {
+    background: linear-gradient(168deg, #ffffff, rgba(255, 255, 255, .82)) !important;
+    border-color: rgba(10, 40, 25, .10) !important;
+    color: #0b3a24 !important;
+    box-shadow: inset 0 1px 0 #fff, 0 6px 14px -12px rgba(10, 45, 28, .5) !important;
+  }
+  html[data-mzlight="1"]:not([data-brand=lavender]) body #view .subc .num {
+    color: #2f7a5f !important;
+    opacity: .85 !important;
+  }
+  html[data-mzlight="1"]:not([data-brand=lavender]) body #view .subc.on {
+    background: linear-gradient(168deg, #0e8b57, #0b6e45) !important;
+    border-color: rgba(14, 139, 87, .55) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 18px -10px rgba(14, 139, 87, .65), inset 0 1px 0 rgba(255, 255, 255, .35) !important;
+  }
+  html[data-mzlight="1"]:not([data-brand=lavender]) body #view .subc.on .num {
+    color: #eafff5 !important;
+  }
+
+  /* الصفحات البسيطة (الإعدادات، السجل، الإضافة، المفضلة...) — عمود مريح 860px */
+  html body #view:not(:has(> .hero)):not(:has(> .ph)):not(:has(> .mz72-page)):not(:has(> .mz75-offers)):not(:has(> .mz2124-caps)):not(:has(> .stack)):not(:has(> .scancard)) > * {
+    width: 100%;
+    max-width: 860px;
+    margin-inline: auto;
+  }
+
+}
