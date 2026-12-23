@@ -19,30 +19,58 @@
     'html[data-brand=lavender]{--z9-acc:#8B5CF6;--z9-acc2:#6D3FE0;--z9-soft:rgba(139,92,246,.16);--z9-h1:#2b1a52;--z9-h2:#100821;--z9-glow:rgba(167,139,250,.45)}',
     'html[data-brand=lavender]:not([data-mzlight="1"]){--z9-bar:rgba(20,15,34,.94)}',
 
-    /* ===== الشريط السفلي ===== */
-    'html body nav.nav:has(>#nav#nav#nav) .mz7-floor,html body nav.nav:has(>#nav#nav#nav) .mz7-beam,html body nav.nav:has(>#nav#nav#nav) .mz122-lens,html body nav.nav:has(>#nav#nav#nav) .mz7-pill,html body nav.nav:has(>#nav#nav#nav) .mz111-line,html body nav.nav:has(>#nav#nav#nav) .mz111-bubble,html body nav.nav:has(>#nav#nav#nav) .mzNavInd,html body nav.nav:has(>#nav#nav#nav) a.mz107-cam,html body nav.nav:has(>#nav#nav#nav) a.sc,html body nav.nav:has(>#nav#nav#nav) a.ni[href="#/settings"]{display:none!important}',
-    'html body nav.nav:has(>#nav#nav#nav){position:fixed!important;left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;top:auto!important;width:auto!important;height:68px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}',
-    'html body nav.nav:has(>#nav#nav#nav) #nav.navin{position:relative!important;inset:auto!important;z-index:1!important;display:grid!important;grid-template-columns:1fr 1fr 84px 1fr 1fr!important;align-items:center!important;direction:rtl!important;width:100%!important;height:68px!important;margin:0!important;padding:0 6px!important;border-radius:26px!important;background:var(--z9-bar)!important;-webkit-backdrop-filter:blur(26px) saturate(1.7)!important;backdrop-filter:blur(26px) saturate(1.7)!important;border:1px solid var(--z9-bar-b)!important;box-shadow:0 14px 34px -14px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.08)!important;overflow:visible!important;transform:none!important}',
-    'html body nav.nav:has(>#nav#nav#nav) #nav.navin::before,html body nav.nav:has(>#nav#nav#nav) #nav.navin::after{display:none!important}',
-    'html body nav.nav:has(>#nav#nav#nav) .mz111-pill{display:contents!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;width:auto!important;min-width:0!important;height:60px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;color:var(--z9-mut)!important;-webkit-tap-highlight-color:transparent;text-decoration:none!important;opacity:1!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni[href="#/"]{grid-column:1!important;grid-row:1!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni[href="#/cats"]{grid-column:2!important;grid-row:1!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni[href="#/offers"]{grid-column:4!important;grid-row:1!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni[href="#/history"]{grid-column:5!important;grid-row:1!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni .pl{position:relative!important;display:grid!important;place-items:center!important;width:52px!important;height:30px!important;margin:0!important;padding:0!important;border-radius:15px!important;background:transparent!important;box-shadow:none!important;transform:none!important;transition:background .25s ease,transform .25s cubic-bezier(.3,1.4,.5,1)!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni svg{width:22px!important;height:22px!important;color:currentColor!important;stroke:currentColor!important;filter:none!important;transform:none!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni span{display:block!important;font:600 11px/1.1 "Thmanyah Sans",system-ui,sans-serif!important;letter-spacing:0!important;color:currentColor!important;-webkit-text-fill-color:currentColor!important;white-space:nowrap!important;opacity:1!important;transform:none!important;position:static!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni.on,html body nav.nav:has(>#nav#nav#nav) a.ni[aria-current=page]{color:var(--z9-acc)!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni.on .pl,html body nav.nav:has(>#nav#nav#nav) a.ni[aria-current=page] .pl{background:var(--z9-soft)!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni.on span,html body nav.nav:has(>#nav#nav#nav) a.ni[aria-current=page] span{font-weight:800!important}',
-    'html body nav.nav:has(>#nav#nav#nav) a.ni:active .pl{transform:scale(.9)!important}',
-    /* زر المسح الدائري */
-    'html body nav.nav:has(>#nav#nav#nav) #mz149Scan{position:absolute;left:50%;top:-20px;width:64px;height:64px;margin-left:-32px;border-radius:50%;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:#fff;background:linear-gradient(160deg,var(--z9-acc),var(--z9-acc2));box-shadow:0 0 0 6px var(--z9-bar),0 10px 24px -6px var(--z9-glow),inset 0 1px 0 rgba(255,255,255,.35);z-index:5;pointer-events:auto!important;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}',
-    'html body nav.nav:has(>#nav#nav#nav) #mz149Scan:active{transform:scale(.92)}',
-    'html body nav.nav:has(>#nav#nav#nav) #mz149Scan svg{width:28px;height:28px}',
-    'html body nav.nav:has(>#nav#nav#nav) #mz149Scan em{position:absolute;bottom:-21px;left:50%;transform:translateX(-50%);font:700 11px/1 "Thmanyah Sans",system-ui,sans-serif;font-style:normal;color:var(--z9-mut);white-space:nowrap}',
-    'html body #scroll{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;scroll-padding-bottom:112px}',
+    /* ===== الشريط السفلي: زجاج سائل (Liquid Glass) — CSS فقط، بدون canvas ولا WebGL ===== */
+    'html body nav.nav:has(>#nav#nav#nav),html body #mz2120NavSkirt,html body nav.nav{display:none!important}',
+    ':root{--g-bg:rgba(255,255,255,.50);--g-bg2:rgba(255,255,255,.62);--g-ink:#0e1512;--g-mut:rgba(14,21,18,.62);--g-hi:rgba(255,255,255,.95);--g-lo:rgba(255,255,255,.35);--g-edge:rgba(0,0,0,.08);--g-sel:rgba(0,0,0,.065);--g-drop:0 10px 30px -10px rgba(0,0,0,.28),0 2px 6px -2px rgba(0,0,0,.10)}',
+    'html:not([data-mzlight="1"]){--g-bg:rgba(32,34,38,.38);--g-bg2:rgba(40,42,46,.48);--g-ink:#f5f7f6;--g-mut:rgba(245,247,246,.66);--g-hi:rgba(255,255,255,.55);--g-lo:rgba(255,255,255,.12);--g-edge:rgba(255,255,255,.10);--g-sel:rgba(255,255,255,.13);--g-drop:0 12px 32px -10px rgba(0,0,0,.65),0 2px 8px -2px rgba(0,0,0,.35)}',
+    '#mzDock{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:126px;z-index:58;direction:rtl;pointer-events:none;font-family:"MzNotoAr","Thmanyah Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s ease}',
+    '#mzDock.hide{transform:translateY(140%);opacity:0}',
+    '#mzDock .gl{position:absolute;pointer-events:auto;background:var(--g-bg);-webkit-backdrop-filter:blur(14px) saturate(190%) brightness(1.04);backdrop-filter:blur(14px) saturate(190%) brightness(1.04);box-shadow:var(--g-drop),inset 0 0 0 .5px var(--g-edge),inset 0 1px 1px var(--g-hi),inset 0 -1px 1px var(--g-lo);isolation:isolate;overflow:hidden;contain:layout paint}',
+    /* حافة الزجاج: لمعة منكسرة أعلى اليمين وأسفل اليسار مثل العدسة */
+    '#mzDock .gl::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:2;background:linear-gradient(140deg,var(--g-hi) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 72%,var(--g-hi) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.85}',
+    /* لمعة داخلية ناعمة (specular) */
+    '#mzDock .gl::after{content:"";position:absolute;left:8%;right:8%;top:0;height:46%;border-radius:0 0 50% 50%/0 0 100% 100%;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0));opacity:.9}',
+    'html:not([data-mzlight="1"]) #mzDock .gl::after{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0))}',
+    /* بطاقة السلة */
+    '#mzDock .cart{top:0;right:0;left:0;height:58px;border-radius:29px;display:flex;align-items:center;gap:12px;padding:0 9px 0 16px;color:var(--g-ink);text-decoration:none;transition:top .42s cubic-bezier(.2,.9,.25,1),left .42s cubic-bezier(.2,.9,.25,1),right .42s cubic-bezier(.2,.9,.25,1),height .42s cubic-bezier(.2,.9,.25,1),padding .42s ease}',
+    '#mzDock .cart .ci{position:relative;z-index:3;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,var(--z9-acc),var(--z9-acc2));box-shadow:0 4px 12px -4px var(--z9-glow),inset 0 1px 0 rgba(255,255,255,.35)}',
+    '#mzDock .cart .ci svg{width:21px;height:21px}',
+    '#mzDock .cart .ci b{position:absolute;top:-3px;left:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF4D4F;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--g-bg2)}',
+    '#mzDock .cart .ct{position:relative;z-index:3;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:right}',
+    '#mzDock .cart .ct strong{font-size:14.5px;font-weight:700;line-height:1.2;color:var(--g-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '#mzDock .cart .ct small{font-size:12px;font-weight:500;line-height:1.25;color:var(--g-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '#mzDock .cart .cg{position:relative;z-index:3;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--g-ink);background:var(--g-sel)}',
+    '#mzDock .cart .cg svg{width:16px;height:16px}',
+    /* شريط التبويبات */
+    '#mzDock .tabs{bottom:0;right:0;left:0;height:62px;border-radius:31px;transition:opacity .28s ease,transform .38s cubic-bezier(.2,.9,.25,1)}',
+    '#mzDock .tabs .sel{position:absolute;top:5px;height:52px;width:64px;right:0;border-radius:26px;background:var(--g-sel);z-index:2;transition:transform .42s cubic-bezier(.3,1.25,.4,1),width .3s ease,opacity .2s ease;will-change:transform}',
+    '#mzDock .ti{position:absolute;bottom:0;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--g-ink);text-decoration:none;pointer-events:auto;z-index:3;border:0;background:none;padding:0;cursor:pointer}',
+    '#mzDock .ti svg{width:23px;height:23px;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}',
+    '#mzDock .ti span{font-size:10.5px;font-weight:600;line-height:1;white-space:nowrap;color:var(--g-mut);transition:opacity .2s ease}',
+    '#mzDock .ti.on{color:var(--z9-acc)}',
+    '#mzDock .ti.on span{color:var(--z9-acc);font-weight:700}',
+    '#mzDock .ti:active svg{transform:scale(.86)}',
+    /* البحث (يمين) والإعدادات (يسار): جزء من الشريط، وتتحول لدوائر زجاجية عند النزول */
+    '#mzDock .circ{position:absolute;bottom:0;width:64px;height:62px;border-radius:31px;pointer-events:auto;z-index:4;transition:width .42s cubic-bezier(.2,.9,.25,1),height .42s cubic-bezier(.2,.9,.25,1),bottom .42s cubic-bezier(.2,.9,.25,1)}',
+    '#mzDock .circ.r{right:0}#mzDock .circ.l{left:0}',
+    '#mzDock .circ .ti{position:relative;z-index:3;width:100%;height:100%}',
+    '#mzDock .circ .gl{inset:0;border-radius:inherit;opacity:0;transition:opacity .3s ease;pointer-events:none}',
+    '#mzDock .circ.on-sel::after{content:"";position:absolute;inset:5px 4px;border-radius:26px;background:var(--g-sel);z-index:2;pointer-events:none}',
+    /* وضع الانكماش */
+    '#mzDock.min .tabs{opacity:0;transform:scale(.94);pointer-events:none}',
+    '#mzDock.min .tabs *{pointer-events:none!important}',
+    '#mzDock.min .circ{width:60px;height:60px;bottom:1px}',
+    '#mzDock.min .circ .gl{opacity:1}',
+    '#mzDock.min .circ .ti span{opacity:0;position:absolute}',
+    '#mzDock.min .circ.on-sel::after{inset:6px;border-radius:50%}',
+    '#mzDock.min .cart{top:65px;height:60px;right:70px;left:70px;border-radius:30px;padding:0 9px 0 9px}',
+    '#mzDock.min .cart .cg{display:none}',
+    /* وضع الأداء المنخفض: بدون تمويه خلفي */
+    'html[data-perf=low] #mzDock .gl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--g-bg2)!important}',
+    '@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#mzDock .gl{background:var(--g-bg2)}}',
+    '@media (prefers-reduced-motion:reduce){#mzDock,#mzDock *{transition:none!important}}',
+    '@media (min-width:760px){#mzDock{left:50%;right:auto;width:520px;margin-left:-260px}}',
+    'html body #scroll{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important;scroll-padding-bottom:150px}',
 
     /* ===== البانر (مطابق للتصميم) ===== */
     'html body #view#view#view > .mz149-hero{position:relative!important;display:block!important;grid-column:1/-1!important;width:100vw!important;max-width:none!important;height:auto!important;aspect-ratio:946/680!important;container-type:inline-size!important;margin:0 calc(50% - 50vw) 2vw!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--z9-hbg)!important;box-shadow:none!important;overflow:hidden!important;direction:rtl!important;isolation:isolate!important}',
@@ -58,6 +86,29 @@
     'html body #view#view#view .mz149-dots i.on{width:5.5cqw!important;height:1.7cqw!important;background:var(--z9-hdot)!important}',
     ':root{--z9-hbtn:#3DDC84;--z9-hink:#04170f;--z9-hdot:linear-gradient(90deg,#4DFF8E,#2BD47D);--z9-hbg:#04130f}',
     'html[data-brand=lavender]{--z9-hbtn:#A673F2;--z9-hink:#120a24;--z9-hdot:linear-gradient(90deg,#B57EF2,#C892F4);--z9-hbg:#0a0916}',
+    /* ===== شرائح «أكبر فرق في السعر» داخل البانر ===== */
+    'html body #view#view#view .mz149-slide.deal{background:radial-gradient(70% 90% at 12% 70%,var(--z9-hglow),transparent 70%),radial-gradient(60% 70% at 100% 0%,rgba(255,255,255,.07),transparent 60%),linear-gradient(150deg,var(--z9-hd1),var(--z9-hbg))!important;background-size:auto!important}',
+    'html body #view#view#view .mz149-dl{position:absolute!important;inset:0!important;display:grid!important;grid-template-columns:1fr 41cqw!important;align-items:center!important;gap:3cqw!important;padding:7cqw 5cqw 12cqw!important;box-sizing:border-box!important;direction:rtl!important}',
+    'html body #view#view#view .mz149-dt{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2.2cqw!important;text-align:right!important}',
+    'html body #view#view#view .mz149-tag{display:inline-flex!important;align-items:center!important;gap:1.4cqw!important;height:6.6cqw!important;padding:0 3cqw!important;border-radius:3.3cqw!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:600 3cqw/1 "MzNotoAr","Thmanyah Sans",sans-serif!important;letter-spacing:0!important;word-spacing:0!important;white-space:nowrap!important}',
+    'html body #view#view#view .mz149-tag i{width:1.8cqw!important;height:1.8cqw!important;border-radius:50%!important;background:var(--z9-hbtn)!important;box-shadow:0 0 0 1.2cqw rgba(255,255,255,.08)!important}',
+    'html body #view#view#view .mz149-nm{margin:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:650 4.6cqw/1.38 "MzNotoAr","Thmanyah Sans",sans-serif!important;letter-spacing:0!important;word-spacing:0!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;white-space:normal!important;text-shadow:none!important}',
+    'html body #view#view#view .mz149-pp{display:flex!important;align-items:baseline!important;gap:1.6cqw!important;flex-wrap:wrap!important;font-family:"MzNotoAr","Thmanyah Sans",sans-serif!important}',
+    'html body #view#view#view .mz149-pp b{font-size:8.4cqw!important;font-weight:800!important;line-height:1!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-variant-numeric:tabular-nums!important;letter-spacing:-.02em!important}',
+    'html body #view#view#view .mz149-pp em{font-style:normal!important;font-size:3.2cqw!important;font-weight:600!important;color:rgba(255,255,255,.75)!important;-webkit-text-fill-color:rgba(255,255,255,.75)!important}',
+    'html body #view#view#view .mz149-pp s{font-size:3.4cqw!important;color:rgba(255,255,255,.5)!important;-webkit-text-fill-color:rgba(255,255,255,.5)!important}',
+    'html body #view#view#view .mz149-st{font:500 3.05cqw/1.3 "MzNotoAr","Thmanyah Sans",sans-serif!important;color:rgba(255,255,255,.72)!important;-webkit-text-fill-color:rgba(255,255,255,.72)!important;letter-spacing:0!important;word-spacing:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}',
+    'html body #view#view#view .mz149-st strong{margin-inline-start:1.1cqw!important;word-spacing:0!important;color:var(--z9-hbtn)!important;-webkit-text-fill-color:var(--z9-hbtn)!important;font-weight:700!important}',
+    'html body #view#view#view .mz149-slide.deal .mz149-btn{position:static!important;width:auto!important;height:9cqw!important;padding:0 4.6cqw!important;margin-top:1cqw!important;gap:2.4cqw!important}',
+    'html body #view#view#view .mz149-im{position:relative!important;width:41cqw!important;height:41cqw!important;border-radius:7cqw!important;background:#fff!important;display:grid!important;place-items:center!important;box-shadow:0 5cqw 9cqw -5cqw rgba(0,0,0,.7),0 0 0 1.6cqw rgba(255,255,255,.08)!important;overflow:hidden!important}',
+    'html body #view#view#view .mz149-im img{max-width:82%!important;max-height:82%!important;object-fit:contain!important}',
+    'html body #view#view#view .mz149-sv{position:absolute!important;top:2.4cqw!important;left:2.4cqw!important;padding:1.4cqw 2.4cqw!important;border-radius:3cqw!important;background:#FF4D4F!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 3cqw/1 "MzNotoAr","Thmanyah Sans",sans-serif!important;word-spacing:0!important;white-space:nowrap!important;box-shadow:0 2cqw 4cqw -2cqw rgba(255,77,79,.8)!important}',
+    'html body #view#view#view .mz149-bar{position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:3px!important;background:rgba(255,255,255,.08)!important;z-index:4!important;pointer-events:none!important}',
+    'html body #view#view#view .mz149-bar i{display:block!important;height:100%!important;width:100%!important;background:var(--z9-hbtn)!important;transform-origin:right center!important;transform:scaleX(0)!important}',
+    'html body #view#view#view .mz149-bar i.run{animation:mz149bar 5s linear forwards!important}',
+    '@keyframes mz149bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}',
+    ':root{--z9-hglow:rgba(61,220,132,.28);--z9-hd1:#0a3a26}',
+    'html[data-brand=lavender]{--z9-hglow:rgba(166,115,242,.34);--z9-hd1:#24164a}',
     /* الوضع الليلي: البانر بعرض الشاشة كامل مثل التصميم، ويذوب أعلاه وأسفله في خلفية الصفحة */
     '@media (max-width:759px){html:not([data-mzlight="1"]) body #view#view#view > .mz149-hero{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 93%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 93%,transparent 100%)!important;margin-top:-6px!important}}',
     'html body #view#view#view .mz149-btn{transition:transform .18s cubic-bezier(.3,1.4,.5,1),filter .18s ease!important}',
@@ -65,7 +116,6 @@
     /* الوضع الفاتح: نفس البانر بس كبطاقة بحواف دائرية مثل بقية البطاقات */
     '@media (max-width:759px){html[data-mzlight="1"] body #view#view#view > .mz149-hero{width:auto!important;margin:0 0 16px!important;border-radius:26px!important;box-shadow:0 18px 36px -22px rgba(0,0,0,.55)!important}}',
     '@media (min-width:760px){html body #view#view#view > .mz149-hero{width:auto!important;height:clamp(300px,40vw,520px)!important;margin:0 0 18px!important;border-radius:28px!important;-webkit-mask-image:none!important;mask-image:none!important}html body #view#view#view .mz149-slide{background-size:auto 100%!important}html body #view#view#view .mz149-h{right:48px!important;top:22%!important;font-size:44px!important;line-height:58px!important}html body #view#view#view .mz149-btn{right:48px!important;top:62%!important;width:200px!important;height:56px!important;border-radius:28px!important;font-size:19px!important;gap:14px!important}html body #view#view#view .mz149-btn svg{width:18px!important;height:18px!important}html body #view#view#view .mz149-dots{top:auto!important;bottom:22px!important;gap:8px!important}html body #view#view#view .mz149-dots i{width:9px!important;height:9px!important}html body #view#view#view .mz149-dots i.on{width:28px!important;height:9px!important}}',
-    '@media (min-width:760px){html body nav.nav:has(>#nav#nav#nav){left:50%!important;right:auto!important;width:480px!important;margin-left:-240px!important}}',
 
     /* ===== إصلاحات صغيرة ===== */
     /* النص العربي كان بخط Geist Mono فيطلع متقطّع */
@@ -95,22 +145,138 @@
   var ICON_SCAN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>';
   var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 
-  /* ------------------------------------------------------------ bottom bar */
-  function ensureScan() {
-    var nav = D.querySelector('nav.nav');
-    if (!nav) return;
-    if (nav.querySelector('#mz149Scan')) return;
-    var b = D.createElement('button');
-    b.id = 'mz149Scan';
-    b.type = 'button';
-    b.setAttribute('aria-label', isEn() ? 'Scan barcode' : 'مسح باركود');
-    b.innerHTML = ICON_SCAN;
-    b.addEventListener('click', function (e) {
-      e.preventDefault(); e.stopPropagation(); tap();
-      if (location.hash === '#/scan') { try { if (typeof startScan === 'function') startScan(); } catch (x) {} }
-      else location.hash = '#/scan';
+  /* ------------------------------------------------------------ bottom dock (liquid glass) */
+  function svg(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.9) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
+  var IC = {
+    search: svg('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>', 2.1),
+    home: svg('<path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/>'),
+    cats: svg('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'),
+    offers: svg('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4"/>'),
+    history: svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7.5V12l3 2"/>'),
+    gear: svg('<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', 1.7),
+    cart: svg('<path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>', 2),
+    chev: svg('<path d="M15 5l-7 7 7 7"/>', 2.4)
+  };
+  /* ترتيب من اليمين لليسار: بحث | الرئيسية | الأقسام | العروض | السجل | الإعدادات */
+  var TABS = [
+    { k: 'home', go: '#/', ar: 'الرئيسية', en: 'Home', ic: 'home' },
+    { k: 'cats', go: '#/cats', ar: 'الأقسام', en: 'Sections', ic: 'cats' },
+    { k: 'offers', go: '#/offers', ar: 'العروض', en: 'Offers', ic: 'offers' },
+    { k: 'history', go: '#/history', ar: 'السجل', en: 'History', ic: 'history' }
+  ];
+  function routeKey() {
+    var h = location.hash || '#/';
+    if (h === '#/' || h === '#' || h === '') return 'home';
+    if (h === '#/cats' || /^#\/(c|g|s)\//.test(h)) return 'cats';
+    if (h.indexOf('#/offers') === 0) return 'offers';
+    if (h.indexOf('#/history') === 0) return 'history';
+    if (h.indexOf('#/search') === 0) return 'search';
+    if (h.indexOf('#/settings') === 0 || h === '#/fav' || h === '#/add') return 'settings';
+    if (h.indexOf('#/family') === 0) return 'cart';
+    return '';
+  }
+  var dock = null, dockKey = '', cartAt = 0, cartSig = '';
+
+  function buildDock() {
+    var en = isEn();
+    var tabs = TABS.map(function (t, i) {
+      return '<a class="ti" data-k="' + t.k + '" href="' + t.go + '" style="right:calc(var(--sw) * ' + (i + 1) + ');width:var(--sw)" aria-label="' + (en ? t.en : t.ar) + '">' + IC[t.ic] + '<span>' + (en ? t.en : t.ar) + '</span></a>';
+    }).join('');
+    var el = D.createElement('div');
+    el.id = 'mzDock';
+    el.innerHTML =
+      '<a class="gl cart" href="#/family" aria-label="' + (en ? 'Cart' : 'السلة') + '"><span class="ci">' + IC.cart + '</span><span class="ct"><strong></strong><small></small></span><span class="cg">' + IC.chev + '</span></a>' +
+      '<div class="gl tabs"><span class="sel"></span>' + tabs + '</div>' +
+      '<div class="circ r" style="width:var(--sw)"><div class="gl"></div><a class="ti" data-k="search" href="#/search" aria-label="' + (en ? 'Search' : 'بحث') + '">' + IC.search + '<span>' + (en ? 'Search' : 'بحث') + '</span></a></div>' +
+      '<div class="circ l" style="width:var(--sw)"><div class="gl"></div><a class="ti" data-k="settings" href="#/settings" aria-label="' + (en ? 'Settings' : 'الإعدادات') + '">' + IC.gear + '<span>' + (en ? 'Settings' : 'الإعدادات') + '</span></a></div>';
+    el.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return;
+      e.preventDefault(); tap();
+      var go = a.getAttribute('href');
+      if (go === '#/search' && location.hash === '#/search') { try { var q = D.getElementById('q'); q && q.focus(); } catch (x) {} return; }
+      if (location.hash !== go) location.hash = go; else { var sc = D.getElementById('scroll'); if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' }); }
     });
-    nav.appendChild(b);
+    D.body.appendChild(el);
+    return el;
+  }
+
+  function sizeDock() {
+    if (!dock) return;
+    var w = dock.clientWidth || 388;
+    dock.style.setProperty('--sw', (w / 6).toFixed(2) + 'px');
+  }
+
+  function markDock() {
+    var k = routeKey();
+    if (k === dockKey) return;
+    dockKey = k;
+    var items = dock.querySelectorAll('.ti');
+    for (var i = 0; i < items.length; i++) items[i].classList.toggle('on', items[i].getAttribute('data-k') === k);
+    dock.querySelector('.circ.r').classList.toggle('on-sel', k === 'search');
+    dock.querySelector('.circ.l').classList.toggle('on-sel', k === 'settings');
+    dock.querySelector('.cart').classList.toggle('on', k === 'cart');
+    var sel = dock.querySelector('.tabs .sel'), idx = -1;
+    for (var j = 0; j < TABS.length; j++) if (TABS[j].k === k) idx = j;
+    if (idx < 0) { sel.style.opacity = '0'; return; }
+    sel.style.opacity = '1';
+    sel.style.width = 'calc(var(--sw) - 8px)';
+    sel.style.transform = 'translateX(calc(var(--sw) * ' + -(idx + 1) + ' - 4px))';
+  }
+
+  function cartInfo() {
+    var en = isEn(), out = { n: 0, t: en ? 'Cart' : 'السلة', s: en ? 'Empty — add products and compare' : 'فاضية — أضف منتجات وأقارنها لك' };
+    try {
+      var st = famState(), live = (st.cart || []).filter(function (it) { return !it.done; });
+      out.n = live.reduce(function (a, it) { return a + (it.qty || 1); }, 0);
+      if (live.length) {
+        var r = null; try { r = famStoreRank(st); } catch (e) {}
+        out.t = (en ? 'Cart · ' : 'السلة · ') + live.length + (en ? ' items' : (live.length > 10 || live.length < 3 ? ' منتج' : ' منتجات'));
+        out.s = r && r.best ? (en ? 'Cheapest: ' : 'الأرخص: ') + r.best.store + ' — ' + fmt(r.best.total) + (en ? ' SAR' : ' ر.س') : (en ? 'Tap to compare stores' : 'اضغط لمقارنة المتاجر');
+      }
+    } catch (e) {}
+    return out;
+  }
+  function paintCart(force) {
+    var now = Date.now();
+    if (!force && now - cartAt < 1500) return;
+    cartAt = now;
+    var c = cartInfo(), sig = c.n + '|' + c.t + '|' + c.s;
+    if (sig === cartSig) return;
+    cartSig = sig;
+    dock.querySelector('.cart strong').textContent = c.t;
+    dock.querySelector('.cart small').textContent = c.s;
+    var ci = dock.querySelector('.cart .ci'), b = ci.querySelector('b');
+    if (c.n > 0) { if (!b) { b = D.createElement('b'); ci.appendChild(b); } b.textContent = c.n > 99 ? '99+' : c.n; }
+    else if (b) b.remove();
+  }
+
+  var lastY = 0, lastT = null, scrollQueued = false, minState = false;
+  function setMin(v) { if (v === minState) return; minState = v; dock.classList.toggle('min', v); }
+  function onScroll(e) {
+    var t = e.target === D ? (D.scrollingElement || D.documentElement) : e.target;
+    if (!t || t.nodeType !== 1 || (t.id !== 'scroll' && t !== D.scrollingElement && t !== D.documentElement)) return;
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(function () {
+      scrollQueued = false;
+      var y = t.scrollTop || 0;
+      if (t !== lastT) { lastT = t; lastY = y; return; }
+      var dy = y - lastY;
+      if (y < 40) setMin(false);
+      else if (dy > 6 && y > 90) setMin(true);
+      else if (dy < -10) setMin(false);
+      if (Math.abs(dy) > 6 || y < 40) lastY = y;
+    });
+  }
+
+  function ensureDock() {
+    if (!D.body) return;
+    if (!dock || !D.body.contains(dock)) {
+      dock = buildDock(); dockKey = ''; cartSig = '';
+      sizeDock(); paintCart(true);
+    }
+    markDock();
+    paintCart(false);
   }
 
   /* ------------------------------------------------------------ hero (مطابق للتصميم) */
@@ -126,48 +292,94 @@
     { img: 'hero-3.webp', h: 'حليب طازج ..<br>بأقل سعر', en: 'Fresh milk..<br>lowest price', b: 'تسوّق الآن', ben: 'Shop now', go: '#/c/catalog-الألبان-والحليب' },
     { img: 'hero-4.webp', h: 'سناكاتك ..<br>بأسعار أقل', en: 'Your snacks..<br>for less', b: 'اكتشف العروض', ben: 'Explore deals', go: '#/c/catalog-الشيبس-والمقرمشات' }
   ];
-  var timer = null, HERO_SIG = 'v3';
+  var timer = null, HERO_SIG = 'v4';
   function brandDir() { return H.getAttribute('data-brand') === 'lavender' ? 'lavender' : 'emerald'; }
 
+  var dealsCache = null, dealsN = -1, dealsAt = 0;
+  function topDeals() {
+    var n = catalogSize();
+    if (dealsCache && dealsN === n && Date.now() - dealsAt < 600000) return dealsCache;
+    var out = [];
+    try {
+      var list = dealsSorted();
+      for (var i = 0; i < list.length && out.length < 6; i++) {
+        var l = list[i];
+        if (!l || !l.p || !l.p.img || !(l.spread > 0) || !(l.max > 0) || !l.c || l.c.length < 2) continue;
+        if (l.spread / l.max > 0.6) continue;          /* نفس فلتر صفحة العروض: نستبعد الفروقات غير المنطقية */
+        if (l.c[0].trust < 40) continue;
+        var hi = l.c[l.c.length - 1];
+        out.push({ g: l.p.g || l.p.id, title: l.p.title, img: l.p.img, lo: l.best.price, store: l.best.store, hi: l.max, hiStore: hi && hi.store, save: l.spread, n: l.c.length });
+      }
+    } catch (e) {}
+    dealsCache = out; dealsN = n; dealsAt = Date.now();
+    return out;
+  }
+  function dealSlide(d) {
+    var en = isEn(), cur = en ? 'SAR' : 'ر.س';
+    return '<div class="mz149-slide deal" data-g="' + esc(d.g) + '" role="link" aria-label="' + esc(d.title) + '"><div class="mz149-dl">' +
+      '<div class="mz149-dt">' +
+      '<span class="mz149-tag"><i></i>' + (en ? 'Biggest price gap' : 'أكبر فرق في السعر') + '</span>' +
+      '<h3 class="mz149-nm">' + esc(d.title) + '</h3>' +
+      '<div class="mz149-pp"><b>' + fmt(d.lo) + '</b><em>' + cur + '</em><s>' + fmt(d.hi) + '</s></div>' +
+      '<div class="mz149-st">' + (en ? 'Cheapest at' : 'الأرخص في') + '<strong>' + esc(d.store) + '</strong></div>' +
+      '<span class="mz149-btn"><span>' + (en ? 'Compare prices' : 'قارن الأسعار') + '</span>' + CHEV + '</span>' +
+      '</div>' +
+      '<div class="mz149-im"><img src="' + esc(d.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'"><span class="mz149-sv">' + (en ? 'Save ' : 'وفّر ') + fmt(d.save) + '</span></div>' +
+      '</div></div>';
+  }
   function heroHtml() {
-    var en = isEn(), base = heroBase() + 'hero/' + brandDir() + '/';
-    var slides = SLIDES.map(function (s, i) {
-      return '<div class="mz149-slide" data-go="' + esc(s.go) + '" style="background-image:url(\'' + base + s.img + '\')" role="link" aria-label="' + esc((en ? s.en : s.h).replace(/<br>/g, ' ')) + '">' +
-        '<h2 class="mz149-h">' + (en ? s.en : s.h) + '</h2>' +
-        '<a class="mz149-btn" href="' + esc(s.go) + '"><span>' + (en ? s.ben : s.b) + '</span>' + CHEV + '</a>' +
-        '</div>';
-    }).join('');
-    var dots = SLIDES.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('');
-    return '<div class="mz149-track">' + slides + '</div><div class="mz149-dots">' + dots + '</div>';
+    var en = isEn(), base = heroBase() + 'hero/' + brandDir() + '/', s0 = SLIDES[0];
+    var first = '<div class="mz149-slide" data-go="' + esc(s0.go) + '" style="background-image:url(\'' + base + s0.img + '\')" role="link" aria-label="' + esc((en ? s0.en : s0.h).replace(/<br>/g, ' ')) + '">' +
+      '<h2 class="mz149-h">' + (en ? s0.en : s0.h) + '</h2>' +
+      '<a class="mz149-btn" href="' + esc(s0.go) + '"><span>' + (en ? s0.ben : s0.b) + '</span>' + CHEV + '</a></div>';
+    var deals = topDeals();
+    var slides = [first].concat(deals.map(dealSlide));
+    var dots = slides.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('');
+    return '<div class="mz149-track">' + slides.join('') + '</div><div class="mz149-dots">' + dots + '</div><div class="mz149-bar"><i></i></div>';
   }
 
   function wire(hero) {
     var track = hero.querySelector('.mz149-track'); if (!track) return;
     var dots = hero.querySelectorAll('.mz149-dots i'), n = track.children.length, idx = 0, hold = 0;
     function cur() { var w = track.clientWidth || 1; return Math.max(0, Math.min(n - 1, Math.round(Math.abs(track.scrollLeft) / w))); }
-    function mark(i) { idx = i; for (var d = 0; d < dots.length; d++) dots[d].className = d === i ? 'on' : ''; }
+    var bar = hero.querySelector('.mz149-bar i');
+    function runBar() { if (!bar) return; bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }
+    function mark(i) { idx = i; for (var d = 0; d < dots.length; d++) dots[d].className = d === i ? 'on' : ''; runBar(); }
+    runBar();
     function go(i) { var w = track.clientWidth; var rtl = getComputedStyle(track).direction === 'rtl'; track.scrollTo({ left: (rtl ? -1 : 1) * i * w, behavior: 'smooth' }); }
     track.addEventListener('scroll', function () { var c = cur(); if (c !== idx) mark(c); }, { passive: true });
     ['touchstart', 'pointerdown'].forEach(function (ev) { track.addEventListener(ev, function () { hold = Date.now(); }, { passive: true }); });
     track.addEventListener('click', function (e) {
       var s = e.target.closest('.mz149-slide'); if (!s) return;
       e.preventDefault(); tap();
-      var g = s.getAttribute('data-go'); if (g) location.hash = g;
+      var g = s.getAttribute('data-go'); if (g) { location.hash = g; return; }
+      var pg = s.getAttribute('data-g'); if (pg) location.hash = '#/p/' + encodeURIComponent(pg);
     });
     if (timer) clearInterval(timer);
     timer = setInterval(function () {
       if (!D.body.contains(hero)) { clearInterval(timer); timer = null; return; }
-      if (D.hidden || Date.now() - hold < 7000) return;
+      if (D.hidden || Date.now() - hold < 7000) { if (bar && Date.now() - hold < 300) bar.classList.remove('run'); return; }
       go((idx + 1) % n);
     }, 5000);
   }
 
   function isHome() { var h = location.hash || '#/'; return h === '#/' || h === '#' || h === ''; }
 
+  function hideOldDeals(view) {
+    var hs = view.querySelectorAll('.sec h2');
+    for (var i = 0; i < hs.length; i++) {
+      var t = hs[i].textContent || '';
+      if (t.indexOf('أكبر فرق في السعر') < 0 && t.indexOf('Biggest price difference') < 0) continue;
+      var sec = hs[i].closest('.sec'); if (!sec || sec.style.display === 'none') continue;
+      sec.style.display = 'none';
+      var nx = sec.nextElementSibling; if (nx && nx.classList.contains('stack')) nx.style.display = 'none';
+    }
+  }
   function ensureHero() {
     if (!isHome()) return;
     var view = D.getElementById('view'); if (!view) return;
-    var sig = HERO_SIG + brandDir() + (isEn() ? 'en' : 'ar');
+    hideOldDeals(view);
+    var sig = HERO_SIG + brandDir() + (isEn() ? 'en' : 'ar') + topDeals().map(function (d) { return d.g; }).join('|');
     var hero = view.querySelector(':scope > .mz149-hero');
     if (hero && hero.__sig === sig) { if (view.firstElementChild !== hero) view.insertBefore(hero, view.firstChild); return; }
     if (!hero) {
@@ -183,7 +395,7 @@
 
   /* ------------------------------------------------------------ boot */
   var queued = false;
-  function tick() { queued = false; try { ensureScan(); } catch (e) {} try { ensureHero(); } catch (e) {} }
+  function tick() { queued = false; try { ensureDock(); } catch (e) {} try { ensureHero(); } catch (e) {} }
   function queue() { if (queued) return; queued = true; (window.requestAnimationFrame || setTimeout)(tick); }
 
   function boot() {
@@ -198,7 +410,11 @@
         }
       }).observe(D.body, { childList: true, subtree: true });
     } catch (e) {}
-    window.addEventListener('hashchange', queue);
+    window.addEventListener('hashchange', function () { queue(); if (dock) { setMin(false); } });
+    D.addEventListener('scroll', function (e) { if (dock) onScroll(e); }, { capture: true, passive: true });
+    window.addEventListener('resize', function () { sizeDock(); }, { passive: true });
+    window.addEventListener('storage', function () { if (dock) paintCart(true); });
+    D.addEventListener('visibilitychange', function () { if (!D.hidden && dock) paintCart(true); });
     try { new MutationObserver(queue).observe(H, { attributes: true, attributeFilter: ['data-brand', 'data-mzlight', 'lang'] }); } catch (e) {}
   }
 
