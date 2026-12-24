@@ -144,7 +144,8 @@
     Q + '.app{isolation:isolate;background-color:var(--m2-bg0)!important;background-image:radial-gradient(95% 55% at 100% -6%,var(--m2-g1),transparent 62%),radial-gradient(80% 50% at -10% 104%,var(--m2-g2),transparent 64%),radial-gradient(70% 40% at 20% 40%,var(--m2-g3),transparent 70%),linear-gradient(180deg,var(--m2-bg1),var(--m2-bg0) 70%)!important}',
     'html body{background:var(--m2-bg0)!important}',
     Q + '.app::after{display:none!important}',
-    '#mz52Veil{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;contain:strict;will-change:opacity}',
+    'html.mz52-hold .app,html.mz52-tx .app{isolation:isolate}',
+    '#mz52Veil{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;contain:strict;will-change:opacity}',
     'html.mz52-hold #mz52Veil{opacity:1}',
     'html.mz52-tx #mz52Veil{animation:mz52Veil .5s cubic-bezier(.45,0,.25,1) both}',
     '@keyframes mz52Veil{from{opacity:1}to{opacity:0}}',
@@ -276,10 +277,10 @@
 
   /* ---------- زجاج الشريط السفلي (#mzDock) — يعمل فوق mz-2149 الخاص بنا أو نسخة v130 ---------- */
   var dockCss = [
-    ':root{--g52-clear:rgba(255,255,255,.45);--g52-rim1:rgba(255,255,255,.85);--g52-rim2:rgba(255,255,255,.22);--g52-rim3:rgba(255,255,255,.08);--g52-ish:rgba(0,0,0,.10);--g52-sel:rgba(0,0,0,.05);--g52-drop:0 12px 30px -12px rgba(40,20,90,.28),0 2px 8px -3px rgba(0,0,0,.10)}',
+    ':root{--g52-clear:rgba(255,255,255,.58);--g52-rim1:rgba(255,255,255,.85);--g52-rim2:rgba(255,255,255,.22);--g52-rim3:rgba(255,255,255,.08);--g52-ish:rgba(0,0,0,.10);--g52-sel:rgba(0,0,0,.05);--g52-drop:0 12px 30px -12px rgba(40,20,90,.28),0 2px 8px -3px rgba(0,0,0,.10)}',
     'html:not([data-mzlight="1"]){--g52-clear:rgba(14,12,24,.26);--g52-rim1:rgba(255,255,255,.5);--g52-rim2:rgba(255,255,255,.16);--g52-rim3:rgba(255,255,255,.05);--g52-ish:rgba(0,0,0,.42);--g52-sel:rgba(255,255,255,.07);--g52-drop:0 14px 34px -12px rgba(0,0,0,.7),0 2px 8px -2px rgba(0,0,0,.35)}',
     /* داخل شبه صافٍ؛ التمويه الحقيقي + الانكسار يُضاف من JS كـbackdrop-filter على العنصر نفسه */
-    K + '.gl{background:var(--g52-clear)!important;background-image:none!important;border:0!important;-webkit-backdrop-filter:blur(8px) saturate(170%);backdrop-filter:blur(8px) saturate(170%);box-shadow:var(--g52-drop),inset 0 0 0 .5px var(--g52-rim2),inset 0 -10px 18px -12px var(--g52-ish),inset 0 8px 16px -14px rgba(255,255,255,.14)!important}',
+    K + '.gl{background:var(--g52-clear)!important;background-image:none!important;border:0!important;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:var(--g52-drop),inset 0 0 0 .5px var(--g52-rim2),inset 0 -10px 18px -12px var(--g52-ish),inset 0 8px 16px -14px rgba(255,255,255,.14)!important}',
     K + '.gl::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;opacity:1!important;background:linear-gradient(128deg,var(--g52-rim1) 0%,var(--g52-rim2) 16%,var(--g52-rim3) 40%,var(--g52-rim3) 62%,var(--g52-rim2) 84%,var(--g52-rim1) 100%)!important;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}',
     K + '.gl::after{opacity:.45!important}',
     K + '.tabs .sel{background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.18),var(--g52-sel) 62%)!important;box-shadow:inset 0 0 0 1px var(--g52-rim2),inset 0 1px 0 var(--g52-rim1),inset 0 -6px 12px -8px var(--g52-ish),0 4px 12px -6px rgba(0,0,0,.35)!important}',
@@ -365,7 +366,7 @@
       var w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
       if (w < 20 || h < 20) continue;
       var sig = w + 'x' + h; if (el.__m52 === sig) continue;
-      var v = 'url(#' + lgFilter(w, h) + ') saturate(1.5) brightness(1.04)';
+      var v = 'url(#' + lgFilter(w, h) + ') blur(7px) saturate(1.5) brightness(1.04)';
       el.style.setProperty('backdrop-filter', v, 'important');
       el.style.setProperty('-webkit-backdrop-filter', v, 'important');
       el.__m52 = sig;
