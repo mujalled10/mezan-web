@@ -64,13 +64,6 @@
     '#mzDock.min .circ.on-sel::after{inset:6px;border-radius:50%}',
     '#mzDock .gl.lg{background:var(--g-clear)}',
     ':root{--g-clear:rgba(255,255,255,.42)}html:not([data-mzlight="1"]){--g-clear:rgba(22,24,28,.36)}',
-    /* انتقال النهاري/الليلي: الخلفية تتلاشى ببطء والمحتوى يتبدّل بسرعة (View Transitions — لقطات GPU) */
-    'html.mzvt #view{view-transition-name:mzv}html.mzvt .hdr{view-transition-name:mzh}html.mzvt #mzDock{view-transition-name:mzd}',
-    'html.mzvt::view-transition-old(root){animation:mzvtFade .75s cubic-bezier(.4,0,.2,1) both}html.mzvt::view-transition-new(root){animation:none}',
-    'html.mzvt::view-transition-old(mzv),html.mzvt::view-transition-old(mzh),html.mzvt::view-transition-old(mzd){animation:mzvtFade .18s ease-out both}',
-    'html.mzvt::view-transition-new(mzv),html.mzvt::view-transition-new(mzh),html.mzvt::view-transition-new(mzd){animation:mzvtIn .18s ease-out both}',
-    'html.mzvt::view-transition-group(*){animation-duration:.18s}',
-    '@keyframes mzvtFade{to{opacity:0}}@keyframes mzvtIn{from{opacity:0}}',
     /* وضع الأداء المنخفض: بدون تمويه خلفي */
     'html[data-perf=low] #mzDock .gl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--g-bg2)!important}',
     '@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#mzDock .gl{background:var(--g-bg2)}}',
@@ -123,6 +116,7 @@
     'html body #view#view#view .mz149-bgi{position:absolute!important;inset:0!important;overflow:hidden!important;z-index:0!important}',
     'html body #view#view#view .mz149-bgi img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:left center!important;transform:scale(1.02)!important;transform-origin:22% 55%!important;display:block!important}',
     'html body #view#view#view .mz149-slide.art.on .mz149-bgi img{animation:mz149kb 7s ease-out both!important}',
+    'html body #view#view#view .mz149-hero.off .mz149-slide *{animation-play-state:paused!important}',
     '@keyframes mz149kb{from{transform:scale(1.02)}to{transform:scale(1.09) translate3d(1.5%,-1%,0)}}',
     'html body #view#view#view .mz149-slide.art .mz149-bgi::after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(270deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 38%,rgba(0,0,0,0) 62%)!important;pointer-events:none!important}',
     'html body #view#view#view .mz149-slide.art .mz149-dl{z-index:2!important}',
@@ -295,7 +289,8 @@
     if (el.style.backdropFilter || el.style.webkitBackdropFilter) el.classList.add('lg');
   }
   function lgAll() {
-    if (!dock) return;
+    /* v130: إن وُجدت طبقة mz-2152 فهي تتولى زجاج الشريط (الانكسار + المظهر) */
+    if (!dock || window.__mz2152lg) return;
     lgApply(dock.querySelector('.srch'), 'mzLGs');
     lgApply(dock.querySelector('.tabs'), 'mzLGt');
     var cs = dock.querySelectorAll('.circ .gl');
@@ -434,10 +429,14 @@
       var g = s.getAttribute('data-go'); if (g) { location.hash = g; return; }
       var pg = s.getAttribute('data-g'); if (pg) location.hash = '#/p/' + encodeURIComponent(pg);
     });
+    var vis = true;
+    if ('IntersectionObserver' in window) {
+      try { new IntersectionObserver(function (es) { vis = es[0].isIntersecting; hero.classList.toggle('off', !vis); }, { threshold: 0.15 }).observe(hero); } catch (e) {}
+    }
     if (timer) clearInterval(timer);
     timer = setInterval(function () {
       if (!D.body.contains(hero)) { clearInterval(timer); timer = null; return; }
-      if (D.hidden || Date.now() - hold < 7000) { if (bar && Date.now() - hold < 300) bar.classList.remove('run'); return; }
+      if (!vis || D.hidden || Date.now() - hold < 7000) { if (bar && Date.now() - hold < 300) bar.classList.remove('run'); return; }
       go((idx + 1) % n);
     }, 5000);
   }
@@ -474,17 +473,39 @@
 
   /* ------------------------------------------------------------ theme switch animation */
   function wrapTheme() {
+    /* v130: بدل startViewTransition (يلتقط لقطة للصفحة كاملة — ثقيل جداً في WebView ويسبّب
+       تهنيجاً بعد التبديل) نستخدم طبقة واحدة ثابتة بلون الخلفية الهدف: تظهر (opacity) ثم
+       يُبدَّل الثيم تحتها في ذروتها ثم تختفي. كلفة ثابتة: طبقة مركّبة واحدة. */
     var orig = window.setTheme;
     if (typeof orig !== 'function' || orig.__mz149) return;
+    var busy = 0;
     var w = function (k) {
       var self = this, args = arguments;
       var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-      if (!D.startViewTransition || reduce || H.getAttribute('data-perf') === 'low') return orig.apply(self, args);
-      H.classList.add('mzvt');
-      var t;
-      try { t = D.startViewTransition(function () { orig.apply(self, args); }); } catch (e) { H.classList.remove('mzvt'); return orig.apply(self, args); }
-      var done = function () { H.classList.remove('mzvt'); setTimeout(lgAll, 30); };
-      try { t.finished.then(done, done); } catch (e) { setTimeout(done, 900); }
+      /* v131: طبقة mz-2152 تتولى التلاشي المتقاطع عبر مراقبة سمات <html> */
+      if (window.__mz2152tx || reduce || busy || H.getAttribute('data-perf') === 'low') return orig.apply(self, args);
+      var dark = k === 'dark' || (k === 'system' && (function () { try { return matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; } })());
+      var lav = H.getAttribute('data-brand') === 'lavender';
+      var col = dark ? (lav ? '#0d0a1d' : '#05120e') : (lav ? '#f2eefc' : '#edf7f2');
+      var ov = D.getElementById('mzThemeVeil');
+      if (!ov) {
+        ov = D.createElement('div'); ov.id = 'mzThemeVeil'; ov.setAttribute('aria-hidden', 'true');
+        ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:0;will-change:opacity;transform:translateZ(0);transition:opacity .16s ease-out;contain:strict';
+        D.body.appendChild(ov);
+      }
+      busy = 1;
+      ov.style.background = col;
+      ov.style.transition = 'opacity .16s ease-out';
+      void ov.offsetWidth;
+      ov.style.opacity = '1';
+      setTimeout(function () {
+        try { orig.apply(self, args); } catch (e) {}
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          ov.style.transition = 'opacity .22s ease-in';
+          ov.style.opacity = '0';
+          setTimeout(function () { busy = 0; lgAll(); }, 240);
+        }); });
+      }, 170);
     };
     w.__mz149 = 1;
     window.setTheme = w;
