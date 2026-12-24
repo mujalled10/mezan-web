@@ -31,7 +31,7 @@
     '#mzDock .gl::after{content:"";position:absolute;left:8%;right:8%;top:0;height:46%;border-radius:0 0 50% 50%/0 0 100% 100%;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0));opacity:.9}',
     'html:not([data-mzlight="1"]) #mzDock .gl::after{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0))}',
     /* بطاقة السلة */
-    '#mzDock .srch{top:0;right:0;left:0;height:56px;border-radius:28px;display:flex;align-items:center;gap:10px;padding:0 8px 0 18px;color:var(--g-ink);transition:top .42s cubic-bezier(.2,.9,.25,1),left .42s cubic-bezier(.2,.9,.25,1),right .42s cubic-bezier(.2,.9,.25,1),height .42s cubic-bezier(.2,.9,.25,1)}',
+    '#mzDock .srch{top:0;right:70px;left:70px;height:58px;border-radius:29px;display:flex;align-items:center;gap:10px;padding:0 8px 0 14px;color:var(--g-ink);transform:translate3d(0,0,0);transition:transform .52s cubic-bezier(.32,.72,0,1);will-change:transform}',
     '#mzDock .srch .si{position:relative;z-index:3;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,var(--z9-acc),var(--z9-acc2));box-shadow:0 4px 12px -4px var(--z9-glow),inset 0 1px 0 rgba(255,255,255,.35)}',
     '#mzDock .srch .si svg{width:20px;height:20px}',
     '#mzDock .srch input{position:relative;z-index:3;flex:1;min-width:0;height:100%;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;color:var(--g-ink)!important;-webkit-text-fill-color:var(--g-ink)!important;font:500 15px/1.2 "Thmanyah Sans",system-ui,sans-serif!important;text-align:right;direction:rtl;-webkit-appearance:none;appearance:none}',
@@ -40,10 +40,9 @@
     '#mzDock .srch .sx{position:relative;z-index:3;flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--g-sel);color:var(--g-ink);display:none;place-items:center;padding:0}',
     '#mzDock .srch .sx svg{width:14px;height:14px}',
     '#mzDock .srch.has .sx{display:grid}',
-    '#mzDock.min .srch{top:65px;height:60px;right:70px;left:70px;border-radius:30px;padding:0 8px 0 14px}',
-    '#mzDock.typing .srch{top:65px;height:60px}',
+    '#mzDock.min .srch,#mzDock.typing .srch{transform:translate3d(0,66px,0)}',
     /* شريط التبويبات */
-    '#mzDock .tabs{bottom:0;right:0;left:0;height:62px;border-radius:31px;transition:opacity .28s ease,transform .38s cubic-bezier(.2,.9,.25,1)}',
+    '#mzDock .tabs{bottom:0;right:0;left:0;height:62px;border-radius:31px;transform-origin:50% 100%;transition:opacity .32s ease,transform .52s cubic-bezier(.32,.72,0,1)}',
     '#mzDock .tabs .sel{position:absolute;top:5px;height:52px;width:64px;right:0;border-radius:26px;background:var(--g-sel);z-index:2;transition:transform .42s cubic-bezier(.3,1.25,.4,1),width .3s ease,opacity .2s ease;will-change:transform}',
     '#mzDock .ti{position:absolute;bottom:0;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--g-ink);text-decoration:none;pointer-events:auto;z-index:3;border:0;background:none;padding:0;cursor:pointer}',
     '#mzDock .ti svg{width:23px;height:23px;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}',
@@ -52,17 +51,16 @@
     '#mzDock .ti.on span{color:var(--z9-acc);font-weight:700}',
     '#mzDock .ti:active svg{transform:scale(.86)}',
     /* البحث (يمين) والإعدادات (يسار): جزء من الشريط، وتتحول لدوائر زجاجية عند النزول */
-    '#mzDock .circ{position:absolute;bottom:0;width:64px;height:62px;border-radius:31px;pointer-events:auto;z-index:4;transition:width .42s cubic-bezier(.2,.9,.25,1),height .42s cubic-bezier(.2,.9,.25,1),bottom .42s cubic-bezier(.2,.9,.25,1)}',
-    '#mzDock .circ.r{right:0}#mzDock .circ.l{left:0}',
+    '#mzDock .circ{position:absolute;bottom:1px;width:60px;height:60px;border-radius:30px;pointer-events:auto;z-index:4;transition:opacity .3s ease,transform .52s cubic-bezier(.32,.72,0,1)}',
+    '#mzDock .circ.r{right:1px}#mzDock .circ.l{left:1px}',
     '#mzDock .circ .ti{position:relative;z-index:3;width:100%;height:100%}',
-    '#mzDock .circ .gl{inset:0;border-radius:inherit;opacity:0;transition:opacity .3s ease;pointer-events:none}',
+    '#mzDock .circ .gl{inset:0;border-radius:inherit;opacity:0;transition:opacity .35s ease;pointer-events:none}',
     '#mzDock .circ.on-sel::after{content:"";position:absolute;inset:5px 4px;border-radius:26px;background:var(--g-sel);z-index:2;pointer-events:none}',
     /* وضع الانكماش */
-    '#mzDock.min .tabs,#mzDock.typing .tabs,#mzDock.typing .circ{opacity:0;transform:scale(.94);pointer-events:none}',
+    '#mzDock.min .tabs,#mzDock.typing .tabs{opacity:0;transform:scale(.96) translate3d(0,6px,0);pointer-events:none}#mzDock.typing .circ{opacity:0;transform:scale(.8);pointer-events:none}',
     '#mzDock.min .tabs *{pointer-events:none!important}',
-    '#mzDock.min .circ{width:60px;height:60px;bottom:1px}',
     '#mzDock.min .circ .gl{opacity:1}',
-    '#mzDock.min .circ .ti span{opacity:0;position:absolute}',
+    '#mzDock .circ .ti span{transition:opacity .2s ease}#mzDock.min .circ .ti span{opacity:0}#mzDock .circ .ti svg{transition:transform .52s cubic-bezier(.32,.72,0,1)}#mzDock.min .circ .ti svg{transform:translate3d(0,7px,0)}',
     '#mzDock.min .circ.on-sel::after{inset:6px;border-radius:50%}',
     '#mzDock .gl.lg{background:var(--g-clear)}',
     ':root{--g-clear:rgba(255,255,255,.42)}html:not([data-mzlight="1"]){--g-clear:rgba(22,24,28,.36)}',
@@ -121,6 +119,19 @@
     '@keyframes mz149bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}',
     ':root{--z9-hglow:rgba(61,220,132,.28);--z9-hd1:#0a3a26}',
     'html[data-brand=lavender]{--z9-hglow:rgba(166,115,242,.34);--z9-hd1:#24164a}',
+    'html body #view#view#view .mz149-slide.art{background:var(--z9-hd1)!important}',
+    'html body #view#view#view .mz149-bgi{position:absolute!important;inset:0!important;overflow:hidden!important;z-index:0!important}',
+    'html body #view#view#view .mz149-bgi img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:left center!important;transform:scale(1.02)!important;transform-origin:22% 55%!important;display:block!important}',
+    'html body #view#view#view .mz149-slide.art.on .mz149-bgi img{animation:mz149kb 7s ease-out both!important}',
+    '@keyframes mz149kb{from{transform:scale(1.02)}to{transform:scale(1.09) translate3d(1.5%,-1%,0)}}',
+    'html body #view#view#view .mz149-slide.art .mz149-bgi::after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(270deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 38%,rgba(0,0,0,0) 62%)!important;pointer-events:none!important}',
+    'html body #view#view#view .mz149-slide.art .mz149-dl{z-index:2!important}',
+    'html body #view#view#view .mz149-slide.art .mz149-dt{width:48cqw!important}',
+    'html body #view#view#view .mz149-slide.art .mz149-sv{top:auto!important;bottom:13cqw!important;left:5cqw!important}',
+    'html body #view#view#view .mz149-slide.art.on .mz149-dt>*{animation:mz149up .6s cubic-bezier(.32,.72,0,1) both!important}',
+    'html body #view#view#view .mz149-slide.art.on .mz149-dt>*:nth-child(2){animation-delay:.06s!important}html body #view#view#view .mz149-slide.art.on .mz149-dt>*:nth-child(3){animation-delay:.12s!important}html body #view#view#view .mz149-slide.art.on .mz149-dt>*:nth-child(4){animation-delay:.18s!important}html body #view#view#view .mz149-slide.art.on .mz149-dt>*:nth-child(5){animation-delay:.24s!important}',
+    '@keyframes mz149up{from{opacity:0;transform:translate3d(-4cqw,0,0)}to{opacity:1;transform:none}}',
+    '@media (prefers-reduced-motion:reduce){html body #view#view#view .mz149-slide .mz149-bgi img,html body #view#view#view .mz149-slide .mz149-dt>*{animation:none!important}}',
     /* الوضع الليلي: البانر بعرض الشاشة كامل مثل التصميم، ويذوب أعلاه وأسفله في خلفية الصفحة */
     '@media (max-width:759px){html:not([data-mzlight="1"]) body #view#view#view > .mz149-hero{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 93%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 93%,transparent 100%)!important;margin-top:-6px!important}}',
     'html body #view#view#view .mz149-btn{transition:transform .18s cubic-bezier(.3,1.4,.5,1),filter .18s ease!important}',
@@ -194,15 +205,15 @@
   function buildDock() {
     var en = isEn();
     var tabs = TABS.map(function (t, i) {
-      return '<a class="ti" data-k="' + t.k + '" href="' + t.go + '" style="right:calc(var(--sw) * ' + (i + 1) + ');width:var(--sw)" aria-label="' + (en ? t.en : t.ar) + '">' + IC[t.ic] + '<span>' + (en ? t.en : t.ar) + '</span></a>';
+      return '<a class="ti" data-k="' + t.k + '" href="' + t.go + '" style="right:calc(62px + var(--sw) * ' + i + ');width:var(--sw)" aria-label="' + (en ? t.en : t.ar) + '">' + IC[t.ic] + '<span>' + (en ? t.en : t.ar) + '</span></a>';
     }).join('');
     var el = D.createElement('div');
     el.id = 'mzDock';
     el.innerHTML =
       '<label class="gl srch"><span class="si">' + IC.search + '</span><input id="mzDockQ" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="' + (en ? 'Search a product, brand or barcode…' : 'ابحث عن منتج أو باركود…') + '" aria-label="' + (en ? 'Search' : 'بحث') + '"><button class="sx" type="button" aria-label="' + (en ? 'Clear' : 'مسح') + '">' + IC.x + '</button></label>' +
       '<div class="gl tabs"><span class="sel"></span>' + tabs + '</div>' +
-      '<div class="circ r" style="width:var(--sw)"><div class="gl"></div><a class="ti" data-k="camera" href="#/photo" aria-label="' + (en ? 'Photo' : 'تصوير') + '">' + IC.camera + '<span>' + (en ? 'Photo' : 'تصوير') + '</span></a></div>' +
-      '<div class="circ l" style="width:var(--sw)"><div class="gl"></div><a class="ti" data-k="settings" href="#/settings" aria-label="' + (en ? 'Settings' : 'الإعدادات') + '">' + IC.gear + '<span>' + (en ? 'Settings' : 'الإعدادات') + '</span></a></div>';
+      '<div class="circ r"><div class="gl"></div><a class="ti" data-k="camera" href="#/photo" aria-label="' + (en ? 'Photo' : 'تصوير') + '">' + IC.camera + '<span>' + (en ? 'Photo' : 'تصوير') + '</span></a></div>' +
+      '<div class="circ l"><div class="gl"></div><a class="ti" data-k="settings" href="#/settings" aria-label="' + (en ? 'Settings' : 'الإعدادات') + '">' + IC.gear + '<span>' + (en ? 'Settings' : 'الإعدادات') + '</span></a></div>';
     el.addEventListener('click', function (e) {
       var a = e.target.closest('a'); if (!a) return;
       e.preventDefault(); tap();
@@ -288,13 +299,13 @@
     lgApply(dock.querySelector('.srch'), 'mzLGs');
     lgApply(dock.querySelector('.tabs'), 'mzLGt');
     var cs = dock.querySelectorAll('.circ .gl');
-    if (dock.classList.contains('min')) { lgApply(cs[0], 'mzLGr'); lgApply(cs[1], 'mzLGl'); }
+    lgApply(cs[0], 'mzLGr'); lgApply(cs[1], 'mzLGl');
   }
 
   function sizeDock() {
     if (!dock) return;
     var w = dock.clientWidth || 388;
-    dock.style.setProperty('--sw', (w / 6).toFixed(2) + 'px');
+    dock.style.setProperty('--sw', ((w - 124) / 4).toFixed(2) + 'px');
     setTimeout(lgAll, 50); setTimeout(lgAll, 520);
   }
 
@@ -310,11 +321,11 @@
     if (idx < 0) { sel.style.opacity = '0'; return; }
     sel.style.opacity = '1';
     sel.style.width = 'calc(var(--sw) - 8px)';
-    sel.style.transform = 'translateX(calc(var(--sw) * ' + -(idx + 1) + ' - 4px))';
+    sel.style.transform = 'translate3d(calc(-62px - var(--sw) * ' + idx + ' - 4px),0,0)';
   }
 
   var lastY = 0, lastT = null, scrollQueued = false, minState = false;
-  function setMin(v) { if (v === minState) return; minState = v; dock.classList.toggle('min', v); setTimeout(lgAll, 460); }
+  function setMin(v) { if (v === minState) return; minState = v; dock.classList.toggle('min', v); }
   function onScroll(e) {
     var t = e.target === D ? (D.scrollingElement || D.documentElement) : e.target;
     if (!t || t.nodeType !== 1 || (t.id !== 'scroll' && t !== D.scrollingElement && t !== D.documentElement)) return;
@@ -354,7 +365,7 @@
     { img: 'hero-3.webp', h: 'حليب طازج ..<br>بأقل سعر', en: 'Fresh milk..<br>lowest price', b: 'تسوّق الآن', ben: 'Shop now', go: '#/c/catalog-الألبان-والحليب' },
     { img: 'hero-4.webp', h: 'سناكاتك ..<br>بأسعار أقل', en: 'Your snacks..<br>for less', b: 'اكتشف العروض', ben: 'Explore deals', go: '#/c/catalog-الشيبس-والمقرمشات' }
   ];
-  var timer = null, HERO_SIG = 'v4';
+  var timer = null, HERO_SIG = 'v5';
   function brandDir() { return H.getAttribute('data-brand') === 'lavender' ? 'lavender' : 'emerald'; }
 
   var dealsCache = null, dealsN = -1, dealsAt = 0;
@@ -376,26 +387,32 @@
     dealsCache = out; dealsN = n; dealsAt = Date.now();
     return out;
   }
-  function dealSlide(d) {
-    var en = isEn(), cur = en ? 'SAR' : 'ر.س';
-    return '<div class="mz149-slide deal" data-g="' + esc(d.g) + '" role="link" aria-label="' + esc(d.title) + '"><div class="mz149-dl">' +
-      '<div class="mz149-dt">' +
+  var DEAL_ART = { 'expanded-26433': 1, 'expanded-18708': 1, 'expanded-22484': 1, 'expanded-22043': 1, 'expanded-48327': 1, 'expanded-27736': 1 };
+  function dealSlide(d, i) {
+    var en = isEn(), cur = en ? 'SAR' : 'ر.س', art = DEAL_ART[d.g];
+    var text = '<div class="mz149-dt">' +
       '<span class="mz149-tag"><i></i>' + (en ? 'Biggest price gap' : 'أكبر فرق في السعر') + '</span>' +
       '<h3 class="mz149-nm">' + esc(d.title) + '</h3>' +
       '<div class="mz149-pp"><b>' + fmt(d.lo) + '</b><em>' + cur + '</em><s>' + fmt(d.hi) + '</s></div>' +
       '<div class="mz149-st">' + (en ? 'Cheapest at' : 'الأرخص في') + '<strong>' + esc(d.store) + '</strong></div>' +
-      '<span class="mz149-btn"><span>' + (en ? 'Compare prices' : 'قارن الأسعار') + '</span>' + CHEV + '</span>' +
-      '</div>' +
-      '<div class="mz149-im"><img src="' + esc(d.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'"><span class="mz149-sv">' + (en ? 'Save ' : 'وفّر ') + fmt(d.save) + '</span></div>' +
-      '</div></div>';
+      '<span class="mz149-btn"><span>' + (en ? 'Compare prices' : 'قارن الأسعار') + '</span>' + CHEV + '</span></div>';
+    var save = '<span class="mz149-sv">' + (en ? 'Save ' : 'وفّر ') + fmt(d.save) + '</span>';
+    if (art) {
+      var src = heroBase() + 'hero/deals/' + d.g + '-' + brandDir() + '.webp';
+      return '<div class="mz149-slide deal art" data-g="' + esc(d.g) + '" role="link" aria-label="' + esc(d.title) + '">' +
+        '<div class="mz149-bgi"><img src="' + src + '" alt="" decoding="async"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '></div>' +
+        '<div class="mz149-dl">' + text + save + '</div></div>';
+    }
+    return '<div class="mz149-slide deal" data-g="' + esc(d.g) + '" role="link" aria-label="' + esc(d.title) + '"><div class="mz149-dl">' + text +
+      '<div class="mz149-im"><img src="' + esc(d.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' + save + '</div></div></div>';
   }
   function heroHtml() {
-    var en = isEn(), base = heroBase() + 'hero/' + brandDir() + '/', s0 = SLIDES[0];
-    var first = '<div class="mz149-slide" data-go="' + esc(s0.go) + '" style="background-image:url(\'' + base + s0.img + '\')" role="link" aria-label="' + esc((en ? s0.en : s0.h).replace(/<br>/g, ' ')) + '">' +
-      '<h2 class="mz149-h">' + (en ? s0.en : s0.h) + '</h2>' +
-      '<a class="mz149-btn" href="' + esc(s0.go) + '"><span>' + (en ? s0.ben : s0.b) + '</span>' + CHEV + '</a></div>';
     var deals = topDeals();
-    var slides = [first].concat(deals.map(dealSlide));
+    if (!deals.length) {
+      var en = isEn(), base = heroBase() + 'hero/' + brandDir() + '/', s0 = SLIDES[0];
+      return '<div class="mz149-track"><div class="mz149-slide" data-go="' + esc(s0.go) + '" style="background-image:url(\'' + base + s0.img + '\')"><h2 class="mz149-h">' + (en ? s0.en : s0.h) + '</h2><a class="mz149-btn" href="' + esc(s0.go) + '"><span>' + (en ? s0.ben : s0.b) + '</span>' + CHEV + '</a></div></div><div class="mz149-dots"><i class="on"></i></div><div class="mz149-bar"><i></i></div>';
+    }
+    var slides = deals.map(dealSlide);
     var dots = slides.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('');
     return '<div class="mz149-track">' + slides.join('') + '</div><div class="mz149-dots">' + dots + '</div><div class="mz149-bar"><i></i></div>';
   }
