@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="sp-boot">
-<head>
+<head><script id="mz153gov">/* mz-2154 early governor v2 (runs before every layer). Clamps only REPEATING BACKGROUND loops:
+   - exempt (never touched, keep running even when hidden): voice-recording clocks / auto-stop and the
+     family-chat reply poll (source matches EX);
+   - sub-second intervals run at their own rate for a 20 s grace window, so bounded startup checks,
+     retries and download-progress ticks finish at full speed; an interval still alive after 20 s is a
+     background loop and is moved to 1 s;
+   - non-exempt intervals do no work while the app is in the background. */
+(function(){try{var W=window,D=document;if(W.__mz153gov)return;W.__mz153gov=2;
+var si=W.setInterval,ci=W.clearInterval,ct=W.clearTimeout,st=W.setTimeout,map={},seq=9e6,
+EX=/frTime|FAMREC|famRec|famChat|recTime|stopAt|MediaRecorder|mediaRecorder|getUserMedia/,G=20000;
+var info=W.__mz154gov={n:0,ex:0,clamped:0,list:[]};
+W.setInterval=function(f,ms){var a=Array.prototype.slice.call(arguments,2);ms=+ms||0;
+ if(typeof f!=='function'){var code=String(f);f=function(){(0,eval)(code)}}
+ var src='';try{src=Function.prototype.toString.call(f)}catch(e){}
+ var ex=EX.test(src),id=++seq,r={ms:ms,ex:ex,n:0,src:src.slice(0,60)};info.n++;if(ex)info.ex++;if(info.list.length<60)info.list.push(r);
+ function run(){r.n++;return f.apply(W,a)}
+ function bg(){if(!ex&&D.hidden)return;return run()}
+ map[id]=si.call(W,ex?run:bg,ms);
+ if(!ex&&ms<1000){st.call(W,function(){if(!(id in map))return;ci.call(W,map[id]);map[id]=si.call(W,bg,1000);r.clamped=1;info.clamped++},G)}
+ return id};
+W.clearInterval=function(id){if(id in map){ci.call(W,map[id]);delete map[id];return}return ci.call(W,id)};
+W.clearTimeout=function(id){if(id in map){ci.call(W,map[id]);delete map[id];return}return ct.call(W,id)};
+}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6275,7 +6297,7 @@ html.mv-scroll .mz72-brand,
 html.mv-scroll .liveprice::after{
   animation-play-state:paused!important}
 </style>
-<script src="mezan-web-shim.js"></script><link rel="stylesheet" href="mezan-unified.css?v=125"><link rel="stylesheet" href="mezan-desktop.css?v=125"><script src="mezan-native-bridge.js?v=125"></script><script src="mz-unified.js?v=125" defer></script><script src="mz-2119.js?v=125" defer></script><script src="mz-2120.js?v=125" defer></script><script src="mz-2122.js?v=125" defer></script><script src="mz-2123.js?v=125" defer></script><script src="mz-2124.js?v=125" defer></script><script src="mz-2125.js?v=125" defer></script><script src="mz-2126.js?v=125" defer></script><script src="mz-2128.js?v=125" defer></script><script src="mz-2129.js?v=125" defer></script><script src="mz-2131.js?v=125" defer></script><script src="mz-2132.js?v=125" defer></script><script src="mz-2133.js?v=125" defer></script><script src="mz-2134.js?v=125" defer></script><script src="mz-2135.js?v=125" defer></script><script src="mz-2136.js?v=125" defer></script><script src="mz-2137.js?v=125" defer></script><script src="mz-2138.js?v=125" defer></script><script src="mz-2139.js?v=125" defer></script><script src="mz-2140.js?v=125" defer></script><script src="mz-2141.js?v=125" defer></script><script src="mz-2142.js?v=125" defer></script><script src="mz-2143.js?v=125" defer></script><script src="mz-2144.js?v=125" defer></script><script src="mz-2145.js?v=125" defer></script><script src="mz-2146.js?v=125" defer></script><script src="mz-2147.js?v=125" defer></script><script src="mz-2148-nutri.js?v=125" defer></script><script src="mz-2148.js?v=125" defer></script><script src="mezan-glass-loader.js?v=125" defer></script><script src="mz-2149.js?v=130" defer></script><script src="mz-2150.js?v=129" defer></script><script src="mz-2152.js?v=130" defer></script></head>
+<script src="mezan-web-shim.js"></script><link rel="stylesheet" href="mezan-unified.css?v=125"><link rel="stylesheet" href="mezan-desktop.css?v=125"><script src="mezan-native-bridge.js?v=125"></script><script src="mz-unified.js?v=125" defer></script><script src="mz-2119.js?v=125" defer></script><script src="mz-2120.js?v=125" defer></script><script src="mz-2122.js?v=125" defer></script><script src="mz-2123.js?v=125" defer></script><script src="mz-2124.js?v=125" defer></script><script src="mz-2125.js?v=125" defer></script><script src="mz-2126.js?v=125" defer></script><script src="mz-2128.js?v=125" defer></script><script src="mz-2129.js?v=125" defer></script><script src="mz-2131.js?v=125" defer></script><script src="mz-2132.js?v=125" defer></script><script src="mz-2133.js?v=125" defer></script><script src="mz-2134.js?v=125" defer></script><script src="mz-2135.js?v=125" defer></script><script src="mz-2136.js?v=125" defer></script><script src="mz-2137.js?v=125" defer></script><script src="mz-2138.js?v=125" defer></script><script src="mz-2139.js?v=125" defer></script><script src="mz-2140.js?v=125" defer></script><script src="mz-2141.js?v=125" defer></script><script src="mz-2142.js?v=125" defer></script><script src="mz-2143.js?v=125" defer></script><script src="mz-2144.js?v=125" defer></script><script src="mz-2145.js?v=125" defer></script><script src="mz-2146.js?v=125" defer></script><script src="mz-2147.js?v=125" defer></script><script src="mz-2148-nutri.js?v=125" defer></script><script src="mz-2148.js?v=125" defer></script><script src="mezan-glass-loader.js?v=125" defer></script><script src="mz-2149.js?v=130" defer></script><script src="mz-2150.js?v=129" defer></script><script src="mz-2154.js?v=133" defer></script></head>
 <body>
 <div id="splash" aria-hidden="true">
   <div class="mz74-grid" aria-hidden="true"></div>
